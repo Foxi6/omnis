@@ -1,0 +1,9 @@
+{
+  "name": "omnis",
+  "private": true,
+  "description": "OMNIS — bibliothèque numérique universelle (site statique)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

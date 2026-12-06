@@ -1,0 +1,109 @@
+/**
+ * OMNIS — icônes SVG (trait or, style gravure). Aucune dépendance au DOM.
+ * icone(nom, classe) renvoie une chaîne <svg> décorative (aria-hidden).
+ */
+
+const C = 32; // centre des icônes 64×64
+
+function engrenage() {
+  const n = 10, ro = 22, ri = 17.5, w = (Math.PI / n) * 0.48;
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i * 2 * Math.PI) / n;
+    for (const [ang, r] of [[a - w * 1.55, ri], [a - w, ro], [a + w, ro], [a + w * 1.55, ri]]) {
+      pts.push(`${(C + r * Math.cos(ang)).toFixed(2)} ${(C + r * Math.sin(ang)).toFixed(2)}`);
+    }
+  }
+  return `<path d="M${pts.join('L')}Z"/><circle cx="32" cy="32" r="9"/><circle cx="32" cy="32" r="3" fill="currentColor"/>`;
+}
+
+function laurier() {
+  const cx = 32, cy = 29, r = 21;
+  const pt = t => [cx + r * Math.cos((t * Math.PI) / 180), cy + r * Math.sin((t * Math.PI) / 180)];
+  const feuille = 'M0 0C2.6-2.6 2.6-6.4 0-9.5C-2.6-6.4-2.6-2.6 0 0Z';
+  let g = '';
+  const [sx, sy] = pt(96), [ex, ey] = pt(244);
+  g += `<path d="M${sx.toFixed(2)} ${sy.toFixed(2)}A${r} ${r} 0 0 1 ${ex.toFixed(2)} ${ey.toFixed(2)}" stroke-width="1.6"/>`;
+  for (let t = 104; t <= 240; t += 17) {
+    const [x, y] = pt(t);
+    const dx = -Math.sin((t * Math.PI) / 180), dy = Math.cos((t * Math.PI) / 180);
+    const base = (Math.atan2(dx, -dy) * 180) / Math.PI;
+    for (const tilt of [-42, 38]) {
+      g += `<path d="${feuille}" transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(base + tilt).toFixed(1)})" fill="currentColor" stroke="none"/>`;
+    }
+  }
+  const [tx, ty] = pt(246);
+  g += `<path d="${feuille}" transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) rotate(${(Math.atan2(-Math.sin((246 * Math.PI) / 180), -Math.cos((246 * Math.PI) / 180)) * 180) / Math.PI})" fill="currentColor" stroke="none"/>`;
+  return `<g>${g}</g><g transform="matrix(-1 0 0 1 64 0)">${g}</g>`;
+}
+
+const ICONES = {
+  sablier: {
+    d: `<path d="M15 8h34M15 56h34"/><path d="M18 8v48M46 8v48" stroke-width="1.4"/>
+        <path d="M21 8v3c0 10 10 13 10 21s-10 11-10 21v3M43 8v3c0 10-10 13-10 21s10 11 10 21v3"/>
+        <path d="M25 16h14c-1 5-5 8-7 11-2-3-6-6-7-11z" fill="currentColor" stroke="none"/>
+        <path d="M32 33v9" stroke-width="1.2" stroke-dasharray="1.6 2.2"/>
+        <path d="M24 54c1-5 4-8 8-9 4 1 7 4 8 9z" fill="currentColor" stroke="none"/>`,
+  },
+  atome: {
+    d: `<circle cx="32" cy="32" r="3.6" fill="currentColor"/>
+        <ellipse cx="32" cy="32" rx="24" ry="9"/>
+        <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(60 32 32)"/>
+        <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(-60 32 32)"/>`,
+  },
+  colonne: {
+    d: `<path d="M13 11h38"/>
+        <path d="M17 11c-5 0-7 3-7 6s3 5 6 4c2-1 2-3 0-4M47 11c5 0 7 3 7 6s-3 5-6 4c-2-1-2-3 0-4"/>
+        <path d="M18 18h28M20 21h24"/>
+        <path d="M21 21v29M43 21v29"/><path d="M26.5 23v26M32 23v26M37.5 23v26" stroke-width="1.3"/>
+        <path d="M18 50h28M14 55h36"/>`,
+  },
+  lyre: {
+    d: `<path d="M22 50h20"/>
+        <path d="M25 50c-8-6-12-14-10-24 1-6 4-10 8-12M39 50c8-6 12-14 10-24-1-6-4-10-8-12"/>
+        <path d="M23 14c-1-4-6-5-8-1M41 14c1-4 6-5 8-1"/>
+        <path d="M17 21h30"/>
+        <path d="M27 21v28M32 21v28M37 21v28" stroke-width="1.3"/>`,
+  },
+  engrenage: { d: engrenage() },
+  globe: {
+    d: `<circle cx="32" cy="27" r="16"/>
+        <path d="M32 11c-6 4-8 10-8 16s2 12 8 16c6-4 8-10 8-16s-2-12-8-16z" stroke-width="1.4"/>
+        <path d="M16 27h32M18.6 19h26.8M18.6 35h26.8" stroke-width="1.4"/>
+        <path d="M45 8.5a23 23 0 0 1-22 41" />
+        <path d="M32 49.5V54M23 56h18"/>`,
+  },
+  laurier: { d: laurier() },
+  livre: {
+    d: `<path d="M32 18c-6-4-14-5-22-4v32c8-1 16 0 22 4 6-4 14-5 22-4V14c-8-1-16 0-22 4z"/>
+        <path d="M32 18v32"/>
+        <path d="M16 22c4 0 8 1 11 2.5M16 29c4 0 8 1 11 2.5M16 36c4 0 8 1 11 2.5M48 22c-4 0-8 1-11 2.5M48 29c-4 0-8 1-11 2.5M48 36c-4 0-8 1-11 2.5" stroke-width="1.3"/>`,
+  },
+  boussole: {
+    d: `<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="17" stroke-width="1" opacity=".55"/>
+        <path d="M32 11l5 21-5 21-5-21z"/><path d="M32 11l5 21H27z" fill="currentColor" stroke="none"/>
+        <path d="M11 32l21-4 21 4-21 4z" stroke-width="1.3"/>
+        <circle cx="32" cy="32" r="2.4" fill="currentColor"/>`,
+  },
+  flambeau: {
+    d: `<path d="M26.5 31h11l-3 25h-5z"/><path d="M23 26h18l-2 5H25z"/>
+        <path d="M32 4c6 7 9 11 9 15a9 9 0 0 1-18 0c0-4 3-8 9-15z"/>
+        <path d="M32 12c3 4 4.5 6 4.5 8a4.5 4.5 0 0 1-9 0c0-2 1.5-4 4.5-8z" fill="currentColor" stroke="none"/>`,
+  },
+  // Icônes d'interface (24×24)
+  loupe: { vb: 24, sw: 1.8, d: `<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>` },
+  fleche: { vb: 24, sw: 1.8, d: `<path d="M4 12h15M13 6l6 6-6 6"/>` },
+  retour: { vb: 24, sw: 1.8, d: `<path d="M20 12H5M11 6l-6 6 6 6"/>` },
+  menu: { vb: 24, sw: 1.8, d: `<path d="M3 7h18M3 12h18M3 17h18"/>` },
+  fermer: { vb: 24, sw: 1.8, d: `<path d="M6 6l12 12M18 6L6 18"/>` },
+};
+
+export const NOMS_ICONES = Object.keys(ICONES);
+
+export function icone(nom, classe = '') {
+  const i = ICONES[nom];
+  if (!i) return '';
+  const vb = i.vb ?? 64;
+  const sw = i.sw ?? 2;
+  return `<svg class="icone ${classe}" viewBox="0 0 ${vb} ${vb}" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${i.d}</svg>`;
+}
