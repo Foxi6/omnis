@@ -129,7 +129,7 @@ const ICONES = {
 export const NOMS_ICONES = Object.keys(ICONES);
 
 export function icone(nom, classe = '') {
-  const i = ICONES[nom];
+  const i = Object.hasOwn(ICONES, nom) ? ICONES[nom] : null;
   if (!i) return '';
   const vb = i.vb ?? 64;
   const sw = i.sw ?? 2;

@@ -76,6 +76,19 @@ npx serve .
 - Titres des livres en vrai texte ; contrastes conformes AA.
 - Images WebP avec `srcset`, polices auto-hébergées (aucun appel à un service tiers).
 
+## Sécurité
+
+- Site 100 % statique : aucun secret, aucune clé d'API, aucun formulaire, aucun appel à un
+  service tiers (polices et images hébergées avec le site).
+- Politique de sécurité du contenu (CSP) dans chaque page : seuls les scripts, styles,
+  images et polices du site lui-même sont chargés ; aucun script en ligne.
+- Toutes les données affichées passent par `textContent` ou sont échappées ; les
+  paramètres d'URL (`?c=`, `#ancre`) ne servent qu'à chercher dans `data.js`.
+- `validerCategories` (`npm test`) refuse les identifiants, couleurs ou feuilles de
+  thème qui pourraient injecter du code : lancer les tests après chaque modification
+  de `data.js`.
+- Ne jamais mettre de jeton, mot de passe ou fichier `.env` dans ce dépôt : il est public.
+
 ## Publication
 
 Hébergé sur GitHub Pages depuis la branche `main` (racine du dépôt).

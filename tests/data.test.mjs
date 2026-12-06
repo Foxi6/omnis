@@ -25,6 +25,20 @@ test('validerCategories détecte les erreurs', () => {
   assert.ok(erreurs.some(e => e.includes('icone')));
 });
 
+test('validerCategories refuse ce qui pourrait injecter du code dans les pages', () => {
+  const base = { slug: 'b', titre: 'B', couleur: '#123456', icone: 'globe', etagere: 1, ordre: 1 };
+  const erreurs = validerCategories([{
+    ...base,
+    theme: { couleur: 'red;background:url(//evil.example)', accent: '#C5A16B', encre: '#101923', papier: '#F2EBDD', feuille: 'https://evil.example/x.css' },
+    sections: [{ id: 'x" onmouseover="alert(1)', titre: 'X', contenus: [{ id: 'y"><img src=x onerror=alert(1)>', titre: 'Y' }] }],
+  }], NOMS_ICONES);
+  assert.ok(erreurs.some(e => e.includes('id de rubrique invalide')), 'id de rubrique');
+  assert.ok(erreurs.some(e => e.includes('id de contenu invalide')), 'id de contenu');
+  assert.ok(erreurs.some(e => e.includes('theme.couleur')), 'couleur du thème');
+  assert.ok(erreurs.some(e => e.includes('theme.feuille')), 'feuille du thème');
+  assert.deepEqual(validerCategories([{ ...base, theme: { feuille: 'themes/moto.css' }, sections: [] }], NOMS_ICONES), [], 'feuille locale acceptée');
+});
+
 test('getCategorie retrouve une catégorie ou renvoie null', () => {
   assert.equal(getCategorie('moto').titre, 'Moto');
   assert.equal(getCategorie('militaire').titre, 'Équipement militaire et armes');

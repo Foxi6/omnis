@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Collection — OMNIS</title>
   <meta name="description" content="Une collection de la bibliothèque OMNIS.">
   <meta name="theme-color" content="#101923">
-  <script>try{var a=sessionStorage.getItem('omnis:arrivee');if(a){document.documentElement.classList.add('arrivee-'+a);sessionStorage.removeItem('omnis:arrivee');}}catch(e){}</script>
+  <script src="assets/js/arrivee.js"></script>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>

@@ -194,26 +194,40 @@ export function voisines(slug) {
 }
 
 /** Vérifie la cohérence des données ; renvoie la liste des erreurs (vide si tout va bien). */
+const IDENTIFIANT = /^[a-z0-9-]+$/;
+const COULEUR = /^#[0-9a-fA-F]{6}$/;
+
 export function validerCategories(list, nomsIcones = null) {
   const erreurs = [];
   const slugs = new Set();
   const idsContenus = new Set();
   list.forEach((c, i) => {
     const ref = `catégorie #${i + 1} (${c.slug ?? '?'})`;
-    if (!c.slug || !/^[a-z0-9-]+$/.test(c.slug)) erreurs.push(`${ref} : slug invalide`);
+    if (!c.slug || !IDENTIFIANT.test(c.slug)) erreurs.push(`${ref} : slug invalide`);
     else if (slugs.has(c.slug)) erreurs.push(`${ref} : slug en double`);
     slugs.add(c.slug);
     if (!c.titre || !String(c.titre).trim()) erreurs.push(`${ref} : titre manquant`);
-    if (!/^#[0-9a-fA-F]{6}$/.test(c.couleur ?? '')) erreurs.push(`${ref} : couleur invalide (format #rrggbb attendu)`);
+    if (!COULEUR.test(c.couleur ?? '')) erreurs.push(`${ref} : couleur invalide (format #rrggbb attendu)`);
     if (nomsIcones && !nomsIcones.includes(c.icone)) erreurs.push(`${ref} : icone inconnue « ${c.icone} »`);
     if (!Number.isInteger(c.etagere) || c.etagere < 1) erreurs.push(`${ref} : etagere doit être un entier ≥ 1`);
     if (!Number.isFinite(c.ordre)) erreurs.push(`${ref} : ordre manquant`);
+    // Les identifiants deviennent des ancres (#id) et des attributs HTML, les couleurs
+    // des valeurs CSS, la feuille un <link> : on n'accepte que des formes sûres.
+    const t = c.theme ?? {};
+    ['couleur', 'accent', 'encre', 'papier'].forEach(k => {
+      if (t[k] !== undefined && !COULEUR.test(t[k])) erreurs.push(`${ref} : theme.${k} invalide (format #rrggbb attendu)`);
+    });
+    if (t.feuille !== undefined && !/^themes\/[a-z0-9-]+\.css$/.test(t.feuille)) erreurs.push(`${ref} : theme.feuille invalide (chemin themes/<nom>.css attendu)`);
     if (!Array.isArray(c.sections)) erreurs.push(`${ref} : sections doit être un tableau`);
-    (c.sections ?? []).forEach(s => (s.contenus ?? []).forEach(ct => {
-      if (!ct.id) erreurs.push(`${ref} : contenu sans id`);
-      else if (idsContenus.has(ct.id)) erreurs.push(`${ref} : id de contenu en double « ${ct.id} »`);
-      idsContenus.add(ct.id);
-    }));
+    (c.sections ?? []).forEach(s => {
+      if (!IDENTIFIANT.test(s.id ?? '')) erreurs.push(`${ref} : id de rubrique invalide « ${s.id} » (minuscules, chiffres, tirets)`);
+      (s.contenus ?? []).forEach(ct => {
+        if (!ct.id) erreurs.push(`${ref} : contenu sans id`);
+        else if (!IDENTIFIANT.test(ct.id)) erreurs.push(`${ref} : id de contenu invalide « ${ct.id} » (minuscules, chiffres, tirets)`);
+        else if (idsContenus.has(ct.id)) erreurs.push(`${ref} : id de contenu en double « ${ct.id} »`);
+        idsContenus.add(ct.id);
+      });
+    });
   });
   return erreurs;
 }

@@ -147,7 +147,9 @@ function suivreSommaire() {
 
 /* ---------- Fiche ciblée par l'ancre (#id) : défilement + mise en lumière ---------- */
 function mettreEnLumiere() {
-  const id = decodeURIComponent(location.hash.slice(1));
+  // Une ancre mal encodée (#%E0…) ferait échouer decodeURIComponent : on l'ignore.
+  let id = '';
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
   if (!id) return;
   const el = document.getElementById(id);
   if (!el) return;
