@@ -1,0 +1,152 @@
+/* ==========================================================================
+   OMNIS — gabarit de page catégorie
+   Personnalisation : chaque catégorie définit --cat-couleur, --cat-accent,
+   --cat-encre, --cat-papier (via data.js) et peut charger themes/<slug>.css,
+   qui cible body[data-category="<slug>"].
+   ========================================================================== */
+
+.page-categorie {
+  --cat-couleur: #273747;
+  --cat-accent: #C5A16B;
+  --cat-encre: #101923;
+  --cat-papier: #F2EBDD;
+  background: var(--cat-papier);
+  color: var(--cat-encre);
+}
+.page-categorie main { padding-top: 68px; }
+
+/* ---------- En-tête : page de titre ---------- */
+.cat-entete {
+  position: relative; overflow: hidden;
+  padding: clamp(2rem, 5vw, 3.4rem) 0 clamp(3rem, 7vw, 5rem);
+  background:
+    radial-gradient(ellipse 60% 80% at 85% 10%, rgba(255, 255, 255, .55), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(183, 165, 139, .3), transparent 70%),
+    var(--cat-papier);
+  border-bottom: 1px solid rgba(122, 90, 46, .22);
+}
+.cat-entete__bandeau {
+  position: absolute; inset: 0 0 auto 0; height: 10px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .25), transparent 20%, transparent 80%, rgba(0, 0, 0, .25)), var(--grain), var(--cat-couleur);
+  box-shadow: 0 1px 0 var(--cat-accent);
+}
+.page-categorie main .fil-ariane li, .page-categorie main .fil-ariane a { color: #4a4f57; }
+.page-categorie main .fil-ariane [aria-current='page'] { color: var(--bronze); }
+.page-categorie main .fil-ariane li + li::before { border-color: var(--bronze); }
+.cat-entete__grille { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-top: clamp(1.8rem, 4vw, 3rem); }
+.cat-entete__medaillon {
+  width: clamp(110px, 16vw, 180px); aspect-ratio: 3 / 4; border-radius: 6px 10px 10px 6px;
+  display: grid; place-items: center; color: #d9b97f;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .45), rgba(255, 255, 255, .08) 8%, transparent 16%, rgba(0, 0, 0, .1) 85%, rgba(0, 0, 0, .35)),
+    var(--grain), var(--cat-couleur);
+  box-shadow: inset 0 0 0 6px rgba(0, 0, 0, .18), inset 0 0 0 7px rgba(214, 180, 120, .7), inset 0 0 0 10px rgba(0, 0, 0, .15), inset 0 0 0 11px rgba(214, 180, 120, .35),
+    0 20px 40px -12px rgba(16, 25, 35, .45);
+}
+.cat-entete__medaillon .icone { width: 52%; height: auto; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .6)); }
+.cat-entete .surtitre { color: var(--bronze); margin-bottom: .7rem; }
+.cat-entete h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); color: var(--cat-encre); letter-spacing: .04em; margin-bottom: .1em; }
+.cat-entete__sous-titre { font-family: var(--f-titre); font-size: clamp(1.05rem, 2vw, 1.35rem); color: var(--bronze); letter-spacing: .04em; margin-bottom: 1rem; }
+.cat-entete__description { max-width: 62ch; font-size: 1.05rem; color: #3a414b; }
+.cat-entete__stats { display: flex; gap: 1.6rem; list-style: none; padding: 0; margin: 1.3rem 0 0; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: #5a5f66; }
+.cat-entete__stats b { font-family: var(--f-titre); font-size: 1.35rem; color: var(--cat-encre); margin-right: .35rem; letter-spacing: 0; }
+@media (max-width: 640px) {
+  .cat-entete__grille { grid-template-columns: 1fr; justify-items: start; }
+  .cat-entete__medaillon { width: 92px; }
+}
+
+/* ---------- Corps : sommaire + sections ---------- */
+.cat-corps { display: grid; grid-template-columns: 250px 1fr; gap: clamp(2rem, 5vw, 4rem); padding-block: clamp(2.5rem, 6vw, 4.5rem); align-items: start; }
+.sommaire { position: sticky; top: 92px; }
+.sommaire__boite { border-left: 1px solid rgba(122, 90, 46, .35); padding-left: 1.2rem; }
+.sommaire h2 { font-family: var(--f-texte); font-size: .72rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--bronze); margin-bottom: 1rem; }
+.sommaire ol { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: .2rem; }
+.sommaire ol a {
+  position: relative; display: flex; gap: .8rem; padding: .45rem 0; text-decoration: none; font-size: .95rem; color: #3a414b; transition: color .25s;
+}
+.sommaire ol a span { font-family: var(--f-titre); font-size: .8rem; color: rgba(122, 90, 46, .7); padding-top: .12rem; }
+.sommaire ol a::before { content: ''; position: absolute; left: calc(-1.2rem - 1px); top: 20%; bottom: 20%; width: 2px; background: var(--cat-couleur); transform: scaleY(0); transition: transform .3s var(--ease-sortie); }
+.sommaire ol a:hover, .sommaire ol a[aria-current] { color: var(--cat-encre); }
+.sommaire ol a[aria-current]::before { transform: scaleY(1); }
+.sommaire__retour { display: inline-flex; align-items: center; gap: .5rem; font-size: .86rem; color: var(--bronze); text-decoration: none; }
+.sommaire__retour .icone { width: 16px; height: 16px; }
+.sommaire__retour:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.cat-section + .cat-section { margin-top: clamp(2.6rem, 5vw, 3.8rem); }
+.cat-section h2 { display: flex; align-items: baseline; gap: .9rem; font-size: clamp(1.5rem, 2.8vw, 2.1rem); color: var(--cat-encre); padding-bottom: .7rem; border-bottom: 1px solid rgba(122, 90, 46, .25); margin-bottom: 1.4rem; }
+.cat-section__num { font-size: .9rem; color: var(--bronze); letter-spacing: .1em; }
+
+.fiches { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+.fiche {
+  position: relative; display: flex; flex-direction: column;
+  padding: 1.3rem 1.3rem 1.1rem;
+  background: rgba(255, 255, 255, .55);
+  border: 1px solid rgba(122, 90, 46, .2); border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 10px 24px -18px rgba(16, 25, 35, .5);
+  transition: transform .35s var(--ease-sortie), box-shadow .35s, border-color .35s;
+  outline: none;
+}
+.fiche::before { content: ''; position: absolute; left: -1px; top: 14px; bottom: 14px; width: 3px; border-radius: 0 2px 2px 0; background: var(--cat-couleur); }
+.fiche:hover { transform: translateY(-3px); border-color: rgba(122, 90, 46, .4); box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 18px 30px -18px rgba(16, 25, 35, .55); }
+.fiche__type { font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze); margin: 0 0 .55rem; }
+.fiche__titre { font-size: 1.16rem; color: var(--cat-encre); margin-bottom: .5rem; letter-spacing: .02em; }
+.fiche__resume { font-size: .93rem; color: #444a52; margin-bottom: 1.1rem; }
+.fiche__meta { margin: auto 0 0; display: flex; justify-content: space-between; align-items: center; font-size: .78rem; color: #6a6e74; }
+.fiche__statut { padding: .15rem .55rem; border: 1px solid rgba(102, 113, 88, .5); border-radius: 99px; color: #4f5843; font-size: .7rem; letter-spacing: .06em; }
+.fiche--en-lumiere { animation: fiche-lumiere 2.4s var(--ease-noble); }
+@keyframes fiche-lumiere {
+  0%, 30% { border-color: var(--cat-accent); box-shadow: 0 0 0 3px rgba(197, 161, 107, .45), 0 18px 40px -16px rgba(197, 161, 107, .7); }
+  100% { box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 10px 24px -18px rgba(16, 25, 35, .5); }
+}
+@media (max-width: 860px) {
+  .cat-corps { grid-template-columns: 1fr; }
+  .sommaire { position: static; }
+}
+
+/* ---------- Précédente / suivante ---------- */
+.cat-voisines { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+.cat-voisine {
+  display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; text-decoration: none;
+  border: 1px solid rgba(122, 90, 46, .25); border-radius: 4px; background: rgba(255, 255, 255, .4);
+  transition: border-color .3s, background .3s;
+}
+.cat-voisine:hover { border-color: var(--bronze); background: rgba(255, 255, 255, .7); }
+.cat-voisine--suiv { flex-direction: row-reverse; text-align: right; }
+.cat-voisine__cuir {
+  flex: none; width: 44px; height: 58px; display: grid; place-items: center; color: #d4b278; border-radius: 3px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .5), rgba(255, 255, 255, .1) 25%, rgba(0, 0, 0, .4)), var(--cuir);
+}
+.cat-voisine__cuir .icone { width: 28px; height: 28px; }
+.cat-voisine small { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--bronze); }
+.cat-voisine strong { font-family: var(--f-titre); font-size: 1.2rem; color: var(--cat-encre); letter-spacing: .03em; }
+@media (max-width: 560px) { .cat-voisines { grid-template-columns: 1fr; } }
+
+/* ---------- Autres collections ---------- */
+.autres { background: linear-gradient(180deg, #151d27, var(--nuit)); color: var(--ivoire); padding-block: clamp(3.5rem, 8vw, 5.5rem); text-align: center; }
+.autres h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
+.autres__etagere {
+  display: flex; justify-content: center; align-items: flex-end; gap: 4px; flex-wrap: wrap;
+  margin: 2rem auto 2.4rem; padding: 26px 22px 0; max-width: 760px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .6), rgba(0, 0, 0, .1) 40%, rgba(0, 0, 0, .3)), #1a100a;
+  box-shadow: inset 0 14px 18px -10px rgba(0, 0, 0, .8);
+  border-bottom: 18px solid #3a2414;
+  position: relative;
+}
+.autres__etagere::after { content: ''; position: absolute; left: 0; right: 0; bottom: -18px; height: 1px; background: rgba(214, 180, 120, .7); transform: translateY(-17px); }
+
+/* ---------- Collection introuvable ---------- */
+.cat-introuvable { padding: clamp(2rem, 6vw, 4rem) 0 clamp(4rem, 10vw, 7rem); }
+.cat-introuvable__boite { max-width: 620px; margin: clamp(2rem, 6vw, 4rem) auto 0; text-align: center; }
+.cat-introuvable__boite > .icone { width: 72px; height: 72px; margin: 0 auto 1.2rem; color: var(--bronze); }
+.cat-introuvable__boite .surtitre { color: var(--bronze); }
+.cat-introuvable__boite h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--nuit); }
+.cat-introuvable__boite p:not(.surtitre) { color: #3c434d; margin-bottom: 1.8rem; }
+
+/* ---------- Arrivée depuis l'ouverture d'un livre ---------- */
+.arrivee-voile { position: fixed; inset: 0; z-index: 1400; pointer-events: none; opacity: 0; background: var(--cat-papier); }
+@media (prefers-reduced-motion: no-preference) {
+  .arrivee-livre .arrivee-voile { animation: voile-page .7s .05s var(--ease-noble) both; }
+  .arrivee-livre .cat-entete__grille { animation: entete-monte 1s .2s var(--ease-sortie) both; }
+}
+@keyframes voile-page { from { opacity: 1; } to { opacity: 0; } }
+@keyframes entete-monte { from { opacity: 0; transform: translateY(22px); } }

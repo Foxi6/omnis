@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OMNIS — Un lieu dédié à la connaissance</title>
+  <meta name="description" content="OMNIS, bibliothèque numérique universelle : explorer, comprendre et transmettre. Découvrez une bibliothèque où les connaissances prennent vie.">
+  <meta name="theme-color" content="#101923">
+  <meta property="og:title" content="OMNIS — Un lieu dédié à la connaissance">
+  <meta property="og:description" content="Explorer, comprendre et transmettre. Découvrez une bibliothèque où les connaissances prennent vie.">
+  <meta property="og:image" content="assets/img/temple-1660.webp">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/temple-1660.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/omnis.css">
+  <link rel="stylesheet" href="assets/css/accueil.css">
+  <script type="module" src="assets/js/accueil.js"></script>
+</head>
+<body class="page-accueil">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="nav" data-nav>
+    <div class="nav__barre">
+      <a class="nav__logo" href="index.html" aria-label="OMNIS — accueil">
+        <img src="assets/img/logo-chouette-or.webp" alt="" width="264" height="240">
+        <span>OMNIS</span>
+      </a>
+      <nav class="nav__liens" id="menu-principal" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#top" aria-current="page">Accueil</a></li>
+          <li><a href="#concept">Le concept</a></li>
+          <li><a href="#collections">Les collections</a></li>
+          <li><a href="#apropos">À propos</a></li>
+        </ul>
+        <a class="btn-or btn-or--petit" href="bibliotheque.html" data-entrer>Accéder à la bibliothèque
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </nav>
+      <button class="nav__outil" type="button" data-ouvrir-recherche aria-label="Rechercher (Ctrl+K)" title="Rechercher (Ctrl+K)">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      </button>
+      <button class="nav__outil nav__burger" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- ========== HERO : le Parthénon ========== -->
+    <section class="hero" id="top" aria-labelledby="hero-titre">
+      <div class="hero__parallaxe" aria-hidden="true">
+        <div class="hero__scene" data-scene-temple>
+          <img class="hero__image" src="assets/img/temple-1660.webp"
+               srcset="assets/img/temple-830.webp 830w, assets/img/temple-1660.webp 1660w"
+               sizes="max(100vw, 228vh)" width="1664" height="732" alt="" fetchpriority="high" decoding="async">
+          <span class="hero__lueur hero__lueur--porte" style="--x:50.5%;--y:73%;--t:30%"></span>
+          <span class="hero__lueur hero__lueur--feu" style="--x:13.2%;--y:80%;--t:13%;--d:-.4s"></span>
+          <span class="hero__lueur hero__lueur--feu" style="--x:87.9%;--y:80%;--t:13%;--d:-1.3s"></span>
+          <span class="hero__lueur hero__lueur--feu" style="--x:24%;--y:71%;--t:7%;--d:-.9s"></span>
+          <span class="hero__lueur hero__lueur--feu" style="--x:76.4%;--y:71%;--t:7%;--d:-2.1s"></span>
+          <div class="hero__poussiere" data-poussiere></div>
+        </div>
+      </div>
+      <div class="hero__voile" aria-hidden="true"></div>
+
+      <div class="hero__contenu">
+        <p class="surtitre">Bibliothèque universelle</p>
+        <h1 id="hero-titre">Un lieu dédié à la connaissance.</h1>
+        <p class="hero__texte">Explorer, comprendre et transmettre. Découvrez une bibliothèque où les connaissances prennent vie.</p>
+        <a class="btn-or btn-or--grand" href="bibliotheque.html" data-entrer>Accéder à la bibliothèque
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+      <a class="hero__defiler" href="#concept"><span>Découvrir</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- ========== LE CONCEPT ========== -->
+    <section class="section espace-clair concept" id="concept" aria-labelledby="concept-titre">
+      <div class="frise concept__frise" aria-hidden="true"></div>
+      <div class="conteneur concept__intro">
+        <p class="surtitre">Le concept</p>
+        <h2 id="concept-titre">Le savoir mérite un lieu.</h2>
+        <div class="ornement" aria-hidden="true"><i></i></div>
+        <p class="concept__chapeau">OMNIS rassemble les connaissances de tous les domaines dans un lieu unique, pensé comme une grande bibliothèque. Chaque savoir y trouve sa place&nbsp;: classé, relié aux autres et prêt à être consulté.</p>
+        <p>Notre ambition&nbsp;: organiser les connaissances, en faciliter la consultation et encourager la découverte. On y vient chercher une réponse&nbsp;; on en repart avec l'envie d'en apprendre davantage.</p>
+      </div>
+
+      <ol class="conteneur piliers">
+        <li class="pilier">
+          <span class="pilier__chapiteau" aria-hidden="true"></span>
+          <div class="pilier__fut">
+            <span class="pilier__num" aria-hidden="true">I</span>
+            <span class="pilier__icone" data-icone="boussole"></span>
+            <h3>Explorer</h3>
+            <p>Découvrir de nouveaux domaines et se laisser guider de rayon en rayon, au gré de sa curiosité.</p>
+          </div>
+          <span class="pilier__base" aria-hidden="true"></span>
+        </li>
+        <li class="pilier">
+          <span class="pilier__chapiteau" aria-hidden="true"></span>
+          <div class="pilier__fut">
+            <span class="pilier__num" aria-hidden="true">II</span>
+            <span class="pilier__icone" data-icone="livre"></span>
+            <h3>Comprendre</h3>
+            <p>Accéder à des connaissances structurées, claires et reliées entre elles pour aller à l'essentiel.</p>
+          </div>
+          <span class="pilier__base" aria-hidden="true"></span>
+        </li>
+        <li class="pilier">
+          <span class="pilier__chapiteau" aria-hidden="true"></span>
+          <div class="pilier__fut">
+            <span class="pilier__num" aria-hidden="true">III</span>
+            <span class="pilier__icone" data-icone="flambeau"></span>
+            <h3>Transmettre</h3>
+            <p>Préserver et partager les connaissances afin qu'elles continuent de vivre et de circuler.</p>
+          </div>
+          <span class="pilier__base" aria-hidden="true"></span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ========== LES COLLECTIONS ========== -->
+    <section class="section collections" id="collections" aria-labelledby="collections-titre">
+      <div class="conteneur collections__entete">
+        <p class="surtitre">Les collections</p>
+        <h2 id="collections-titre">Des rayons pour chaque domaine du savoir.</h2>
+        <p>Un aperçu des ouvrages qui vous attendent dans la bibliothèque. Choisissez un livre pour l'ouvrir, ou entrez dans le temple pour parcourir tous les rayonnages.</p>
+      </div>
+      <div class="conteneur collections__meuble">
+        <div class="meuble-apercu">
+          <div class="meuble-apercu__corniche" aria-hidden="true"></div>
+          <nav aria-label="Aperçu des collections"><div class="rayonnage" data-apercu></div></nav>
+          <noscript>
+            <ul class="liste-secours">
+              <li><a href="categorie.html?c=histoire">Histoire</a></li>
+              <li><a href="categorie.html?c=sciences">Sciences</a></li>
+              <li><a href="categorie.html?c=philosophie">Philosophie</a></li>
+              <li><a href="categorie.html?c=arts">Arts</a></li>
+              <li><a href="categorie.html?c=technologie">Technologie</a></li>
+              <li><a href="categorie.html?c=geographie">Géographie</a></li>
+            </ul>
+          </noscript>
+        </div>
+        <p class="collections__note">Collections de démonstration — les catégories définitives seront dévoilées prochainement.</p>
+      </div>
+      <div class="collections__actions">
+        <a class="btn-or" href="bibliotheque.html" data-entrer>Parcourir la bibliothèque
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+
+    <!-- ========== À PROPOS ========== -->
+    <section class="section espace-clair apropos" id="apropos" aria-labelledby="apropos-titre">
+      <div class="conteneur apropos__grille">
+        <div class="apropos__embleme">
+          <img src="assets/img/logo-complet-encre.webp" alt="Emblème d'OMNIS : la chouette d'Athéna posée sur un rameau d'olivier devant un temple" width="335" height="360" loading="lazy" decoding="async">
+        </div>
+        <div class="apropos__texte">
+          <p class="surtitre">À propos</p>
+          <h2 id="apropos-titre">Sous le regard d'Athéna.</h2>
+          <p><strong>Omnis</strong> signifie «&nbsp;tout&nbsp;» en latin. Le projet est né d'une conviction&nbsp;: la connaissance gagne à être rassemblée, ordonnée et rendue accessible à tous.</p>
+          <p>Placée sous le signe d'Athéna, déesse de la sagesse, et de sa chouette, symbole de connaissance et de discernement, la bibliothèque s'inspire des grands lieux de savoir de l'Antiquité pour offrir une expérience moderne, élégante et intemporelle.</p>
+          <p class="apropos__note">Le site est en construction&nbsp;: les collections présentées sont des exemples.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION FINALE ========== -->
+    <section class="finale" aria-labelledby="finale-titre">
+      <svg class="finale__ciel" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <g class="finale__etoiles" data-etoiles></g>
+      </svg>
+      <div class="finale__contenu conteneur">
+        <p class="surtitre">Le seuil du temple</p>
+        <h2 id="finale-titre">Votre exploration commence ici.</h2>
+        <a class="btn-or btn-or--grand" href="bibliotheque.html" data-entrer>Entrer dans OMNIS
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <svg class="finale__scene" viewBox="0 130 1600 670" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="f-halo" cx="800" cy="470" r="340" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#e9c88c" stop-opacity=".42"/>
+            <stop offset=".35" stop-color="#c5a16b" stop-opacity=".14"/>
+            <stop offset="1" stop-color="#c5a16b" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="f-cella" cx="800" cy="470" r="300" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ffe2a6"/>
+            <stop offset=".45" stop-color="#d9a95e"/>
+            <stop offset="1" stop-color="#5a3b1a"/>
+          </radialGradient>
+          <radialGradient id="f-feu">
+            <stop offset="0" stop-color="#ffc56e" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#ff9a3a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="f-colonne" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0b121a"/>
+            <stop offset=".35" stop-color="#1f2c3a"/>
+            <stop offset=".6" stop-color="#16212d"/>
+            <stop offset="1" stop-color="#090e14"/>
+          </linearGradient>
+          <linearGradient id="f-brume" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#101923" stop-opacity="0"/>
+            <stop offset="1" stop-color="#101923" stop-opacity=".95"/>
+          </linearGradient>
+        </defs>
+        <rect y="-200" width="1600" height="1000" fill="url(#f-halo)"/>
+        <path d="M0 640 C220 600 360 615 520 596 C640 582 700 590 800 588 C930 586 1040 576 1170 594 C1330 616 1450 600 1600 618 V800 H0Z" fill="#0b1118"/>
+        <path d="M0 700 C260 668 420 676 600 662 C700 655 760 650 800 650 C860 650 960 656 1060 664 C1240 678 1380 670 1600 690 V800 H0Z" fill="#070b10"/>
+        <!-- Temple -->
+        <g class="finale__temple" stroke="#C5A16B" stroke-linejoin="round">
+          <rect x="530" y="352" width="540" height="232" fill="url(#f-cella)" stroke="none" opacity=".9"/>
+          <rect x="764" y="420" width="72" height="164" fill="#fff1cf" stroke="none" opacity=".85"/>
+          <g fill="url(#f-colonne)" stroke-width="1.2">
+            <g data-colonnes></g>
+          </g>
+          <path d="M468 262 L800 172 L1132 262 Z" fill="#0d151e" stroke-width="1.6"/>
+          <path d="M506 254 L800 188 L1094 254 Z" fill="none" stroke-width=".8" opacity=".7"/>
+          <path d="M790 172 l10 -14 10 14 M462 262 l-4 -14 16 6 M1138 262 l4 -14 -16 6" fill="none" stroke-width="1.2"/>
+          <rect x="466" y="262" width="668" height="12" fill="#101a24" stroke-width="1.2"/>
+          <rect x="478" y="274" width="644" height="26" fill="#0d151e" stroke-width="1"/>
+          <g data-triglyphes stroke-width=".9"></g>
+          <rect x="478" y="300" width="644" height="24" fill="#111b26" stroke-width="1.2"/>
+          <rect x="482" y="572" width="636" height="12" fill="#121b26" stroke-width="1"/>
+          <rect x="470" y="584" width="660" height="12" fill="#101823" stroke-width="1"/>
+          <rect x="458" y="596" width="684" height="14" fill="#0e161f" stroke-width="1"/>
+        </g>
+        <g class="finale__feux">
+          <circle class="finale__feu" cx="430" cy="584" r="56" fill="url(#f-feu)"/>
+          <circle class="finale__feu" cx="1170" cy="584" r="56" fill="url(#f-feu)"/>
+          <path d="M414 594 h32 l-6 14 h-20z M1154 594 h32 l-6 14 h-20z" fill="#2a2016" stroke="#C5A16B" stroke-width="1"/>
+          <path class="finale__flamme" d="M430 594 c-9-8-6-18 0-28 c6 10 9 20 0 28z M1170 594 c-9-8-6-18 0-28 c6 10 9 20 0 28z" fill="#f2c27a"/>
+        </g>
+        <g fill="#05080c">
+          <path d="M300 640 c-14-40-10-100 6-150 c14 50 18 110 6 150z"/>
+          <path d="M340 636 c-10-30-8-74 4-110 c11 36 13 80 4 110z"/>
+          <path d="M1270 640 c-14-40-10-100 6-150 c14 50 18 110 6 150z"/>
+          <path d="M1236 640 c-10-30-8-70 4-104 c11 34 13 74 4 104z"/>
+          <path d="M150 660 c-12-34-9-86 5-128 c12 42 15 94 5 128z"/>
+          <path d="M1430 666 c-12-34-9-86 5-128 c12 42 15 94 5 128z"/>
+        </g>
+        <rect y="560" width="1600" height="240" fill="url(#f-brume)"/>
+      </svg>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="frise" aria-hidden="true"></div>
+    <div class="conteneur pied__grille">
+      <div class="pied__marque">
+        <img src="assets/img/logo-complet-or.webp" alt="OMNIS" width="344" height="360" loading="lazy" decoding="async">
+        <p class="pied__devise">« Omnis, une bibliothèque pour tous les savoirs. »</p>
+      </div>
+      <nav aria-label="Explorer">
+        <h2>Explorer</h2>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="bibliotheque.html">La bibliothèque</a></li>
+          <li><a href="#collections">Les collections</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="OMNIS">
+        <h2>OMNIS</h2>
+        <ul>
+          <li><a href="#concept">Le concept</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#" data-ouvrir-recherche>Rechercher</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="conteneur pied__bas"><p>© <span data-annee>2026</span> OMNIS · Site en construction — collections de démonstration.</p></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collection — OMNIS</title>
+  <meta name="description" content="Une collection de la bibliothèque OMNIS.">
+  <meta name="theme-color" content="#101923">
+  <script>try{var a=sessionStorage.getItem('omnis:arrivee');if(a){document.documentElement.classList.add('arrivee-'+a);sessionStorage.removeItem('omnis:arrivee');}}catch(e){}</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/omnis.css">
+  <link rel="stylesheet" href="assets/css/categorie.css">
+  <script type="module" src="assets/js/categorie.js"></script>
+</head>
+<body class="page-categorie">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="nav nav--opaque" data-nav>
+    <div class="nav__barre">
+      <a class="nav__logo" href="index.html" aria-label="OMNIS — accueil">
+        <img src="assets/img/logo-chouette-or.webp" alt="" width="264" height="240">
+        <span>OMNIS</span>
+      </a>
+      <nav class="nav__liens" id="menu-principal" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="index.html#concept">Le concept</a></li>
+          <li><a href="index.html#collections">Les collections</a></li>
+          <li><a href="index.html#apropos">À propos</a></li>
+        </ul>
+        <a class="btn-or btn-or--petit" href="bibliotheque.html">La bibliothèque
+          <svg class="icone" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 18c-6-4-14-5-22-4v32c8-1 16 0 22 4 6-4 14-5 22-4V14c-8-1-16 0-22 4z"/><path d="M32 18v32"/></svg></a>
+      </nav>
+      <button class="nav__outil" type="button" data-ouvrir-recherche aria-label="Rechercher (Ctrl+K)" title="Rechercher (Ctrl+K)">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      </button>
+      <button class="nav__outil nav__burger" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu" data-categorie>
+    <!-- Gabarit commun à toutes les catégories : rempli depuis assets/js/data.js -->
+    <header class="cat-entete">
+      <div class="cat-entete__bandeau" aria-hidden="true"></div>
+      <div class="conteneur">
+        <nav class="fil-ariane" aria-label="Fil d'Ariane">
+          <ol>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="bibliotheque.html">Bibliothèque</a></li>
+            <li><span aria-current="page" data-cat-fil>Collection</span></li>
+          </ol>
+        </nav>
+        <div class="cat-entete__grille">
+          <div class="cat-entete__medaillon" data-cat-icone aria-hidden="true"></div>
+          <div class="cat-entete__texte">
+            <p class="surtitre">Collection<span class="cat-demo" data-cat-demo hidden> · démonstration</span></p>
+            <h1 data-cat-titre>Chargement…</h1>
+            <p class="cat-entete__sous-titre" data-cat-sous-titre></p>
+            <p class="cat-entete__description" data-cat-description></p>
+            <ul class="cat-entete__stats" data-cat-stats></ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="cat-corps conteneur">
+      <aside class="sommaire" aria-labelledby="sommaire-titre">
+        <div class="sommaire__boite">
+          <h2 id="sommaire-titre">Sommaire</h2>
+          <ol data-sommaire></ol>
+          <a class="sommaire__retour" href="bibliotheque.html">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+            Retour à la bibliothèque</a>
+        </div>
+      </aside>
+      <div class="cat-sections" data-sections>
+        <noscript><p>Cette page a besoin de JavaScript pour afficher la collection. <a href="bibliotheque.html">Retour à la bibliothèque</a>.</p></noscript>
+      </div>
+    </div>
+
+    <nav class="cat-voisines conteneur" aria-label="Collections voisines" data-voisines></nav>
+
+    <section class="autres" aria-labelledby="autres-titre">
+      <div class="conteneur">
+        <p class="surtitre">Rayonnages</p>
+        <h2 id="autres-titre">Autres collections</h2>
+        <nav class="autres__etagere" aria-label="Autres collections" data-autres></nav>
+        <a class="btn-or" href="bibliotheque.html">Retour à la bibliothèque
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <div class="arrivee-voile" aria-hidden="true"></div>
+
+  <footer class="pied">
+    <div class="frise" aria-hidden="true"></div>
+    <div class="conteneur pied__grille">
+      <div class="pied__marque">
+        <img src="assets/img/logo-complet-or.webp" alt="OMNIS" width="344" height="360" loading="lazy" decoding="async">
+        <p class="pied__devise">« Omnis, une bibliothèque pour tous les savoirs. »</p>
+      </div>
+      <nav aria-label="Explorer">
+        <h2>Explorer</h2>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="bibliotheque.html">La bibliothèque</a></li>
+          <li><a href="bibliotheque.html#index-collections">Index des collections</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="OMNIS">
+        <h2>OMNIS</h2>
+        <ul>
+          <li><a href="index.html#concept">Le concept</a></li>
+          <li><a href="index.html#apropos">À propos</a></li>
+          <li><a href="#" data-ouvrir-recherche>Rechercher</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="conteneur pied__bas"><p>© <span data-annee>2026</span> OMNIS · Site en construction — collections de démonstration.</p></div>
+  </footer>
+</body>
+</html>

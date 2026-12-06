@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/omnis/">
+  <title>Page introuvable — OMNIS</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#101923">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="stylesheet" href="assets/css/omnis.css">
+  <style>
+    .perdu { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 6rem var(--marge) 4rem;
+      background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(197, 161, 107, .14), transparent 70%), var(--nuit); }
+    .perdu img { width: 120px; margin: 0 auto 1.6rem; }
+    .perdu h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+    .perdu p:not(.surtitre) { color: var(--ivoire-texte); max-width: 44ch; margin: 0 auto 2rem; }
+    .perdu .actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+  </style>
+</head>
+<body>
+  <main class="perdu">
+    <div>
+      <img src="assets/img/logo-chouette-or.webp" alt="" width="264" height="240">
+      <p class="surtitre">Erreur 404</p>
+      <h1>Cette salle n'existe pas.</h1>
+      <p>Même la chouette d'Athéna ne trouve pas cette page. Elle a peut-être changé de rayon.</p>
+      <div class="actions">
+        <a class="btn-or" href="bibliotheque.html">Accéder à la bibliothèque</a>
+        <a class="btn-fantome" href="index.html">Retour à l'accueil</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

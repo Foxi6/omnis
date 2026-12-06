@@ -1,0 +1,72 @@
+# OMNIS — bibliothèque numérique universelle
+
+Site vitrine et bibliothèque immersive d'OMNIS : on entre dans un temple du savoir,
+on découvre une grande bibliothèque antique et on ouvre les livres-collections.
+
+**Étape 1** : page d'accueil, identité visuelle, bibliothèque et rayonnages,
+animation d'ouverture des livres, gabarit de page catégorie.
+
+## Structure
+
+```
+index.html            Accueil (le Parthénon) + transition des portes
+bibliotheque.html     Bibliothèque principale (rayonnages)
+categorie.html        Gabarit commun des catégories (?c=<slug>)
+404.html              Page introuvable
+assets/css/           omnis.css (identité commune) + une feuille par page
+assets/js/            data.js (collections), livre.js (livres), site.js (navigation, recherche)…
+assets/img/           Images (temple, intérieur, logos)
+assets/fonts/         Cinzel et Inter (auto-hébergées, licence OFL)
+themes/               Feuilles de style propres à chaque catégorie (voir themes/README.md)
+tests/                Tests de la logique (données, recherche)
+```
+
+Aucune dépendance, aucune compilation : ce sont des fichiers statiques.
+
+## Modifier les collections
+
+Tout se passe dans **`assets/js/data.js`**. Les six catégories actuelles sont des
+**données de démonstration**. Pour chaque catégorie : titre, couleur du cuir,
+icône, étagère et position dans la bibliothèque, rubriques et contenus.
+
+- Ajouter une catégorie : copier un bloc existant, changer le `slug` et les textes.
+- Icônes disponibles : `sablier`, `atome`, `colonne`, `lyre`, `engrenage`, `globe`,
+  `livre`, `boussole`, `flambeau`, `laurier` (voir `assets/js/icones.js`).
+- Vérifier les données : `npm test` (ou `node --test tests/`).
+
+Les livres se rangent automatiquement : livres décoratifs ajoutés pour remplir les
+étagères, nouvelles étagères créées si besoin, disposition adaptée au mobile.
+
+## Personnaliser une catégorie
+
+Voir [`themes/README.md`](themes/README.md) : couleurs dans `data.js`, feuille
+`themes/<slug>.css` chargée automatiquement, ciblage par `body[data-category]`.
+
+## Remplacer les illustrations
+
+Le hero et la bibliothèque utilisent `assets/img/temple-*.webp` et
+`assets/img/interieur-*.webp`, tirées de la planche d'intention (≈ 830 px de large,
+agrandies). Pour une meilleure netteté sur grand écran, remplacez-les par des
+versions haute définition **en conservant le même cadrage et les mêmes noms**
+(versions 1660 px et 830 px de large).
+
+## Prévisualiser en local
+
+Le site est servi sous `/omnis/` sur GitHub Pages ; toutes les URLs sont relatives.
+N'importe quel serveur statique convient, par exemple :
+
+```
+npx serve .
+```
+
+## Accessibilité et performances
+
+- Navigation complète au clavier (livres, recherche `Ctrl+K` ou `/`, menu mobile).
+- Préférence « réduire les animations » respectée : navigation directe, sans transition.
+- Chaque animation a une sortie de secours : la navigation a toujours lieu.
+- Titres des livres en vrai texte ; contrastes conformes AA.
+- Images WebP avec `srcset`, polices auto-hébergées (aucun appel à un service tiers).
+
+## Publication
+
+Hébergé sur GitHub Pages depuis la branche `main` (racine du dépôt).
