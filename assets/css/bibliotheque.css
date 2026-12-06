@@ -144,17 +144,16 @@ body.page-bibliotheque { background: #0b0806; }
 .index-liste small { display: block; font-size: .82rem; color: rgba(242, 235, 221, .68); }
 .index-liste em { display: block; font-style: normal; font-size: .74rem; letter-spacing: .08em; color: var(--or); margin-top: .2rem; }
 
-/* ---------- Arrivée depuis les portes du temple ---------- */
-.arrivee-voile { position: fixed; inset: 0; z-index: 1400; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 55%, #fff8ea, #f6e7c6 45%, #e8d3a6 100%); }
+/* ---------- Arrivée depuis les portes du temple ----------
+   La transition s'achève sur cette même salle, au même cadrage : le fond reste
+   immobile, seuls la navigation et le meuble apparaissent. */
 @media (prefers-reduced-motion: no-preference) {
   .meuble { animation: meuble-apparait .8s var(--ease-sortie) both; }
-  .arrivee-portes .arrivee-voile { animation: voile-dissipe 1.2s .05s var(--ease-noble) both; }
-  .arrivee-portes .salle__fond img { animation: salle-avancee 2.4s var(--ease-sortie) both; }
-  .arrivee-portes .meuble { animation: meuble-monte 1.5s 1.05s var(--ease-sortie) both; }
-  .arrivee-portes .salle__haut { animation: meuble-apparait 1s .9s both; }
+  .arrivee-portes .nav { animation: fondu-entrant .9s .15s var(--ease-sortie) both; }
+  .arrivee-portes .meuble { animation: meuble-monte 1.4s .2s var(--ease-sortie) both; }
+  .arrivee-portes .salle__haut { animation: meuble-apparait 1s .1s both; }
 }
-@keyframes voile-dissipe { from { opacity: 1; } to { opacity: 0; } }
-@keyframes salle-avancee { from { transform: scale(1.22); filter: brightness(1.5) saturate(.8) blur(6px); } to { transform: scale(1); filter: brightness(.78) saturate(1.05) contrast(1.04) blur(0); } }
+@keyframes fondu-entrant { from { opacity: 0; } }
 @keyframes meuble-monte { from { opacity: 0; transform: translateY(14vh) scale(.94); } to { opacity: 1; transform: none; } }
 @keyframes meuble-apparait { from { opacity: 0; transform: translateY(16px); } }
 @media (prefers-reduced-motion: reduce) { .salle__lueur { animation: none; } }

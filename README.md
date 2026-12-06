@@ -14,7 +14,7 @@ bibliotheque.html     Bibliothèque principale (rayonnages)
 categorie.html        Gabarit commun des catégories (?c=<slug>)
 404.html              Page introuvable
 assets/css/           omnis.css (identité commune) + une feuille par page
-assets/js/            data.js (collections), livre.js (livres), mouvement.js (animation d'ouverture), site.js (navigation, recherche)…
+assets/js/            data.js (collections), livre.js (livres), mouvement.js (animation d'ouverture), pages.js (texte imprimé des livres), site.js (navigation, recherche)…
 assets/img/           Images (temple, intérieur, logos)
 assets/fonts/         Cinzel et Inter (auto-hébergées, licence OFL)
 themes/               Feuilles de style propres à chaque catégorie (voir themes/README.md)
@@ -68,6 +68,11 @@ npx serve .
 - Chaque animation a une sortie de secours : la navigation a toujours lieu.
 - L'ouverture des livres suit une seule ligne de temps (`assets/js/mouvement.js`) :
   les gestes se chevauchent, sans arrêt entre les étapes (vérifié par `npm test`).
+- Les pages des livres ouverts sont composées à partir de `data.js` (`assets/js/pages.js`) :
+  avant-propos, un chapitre par rubrique, sommaire et page de titre. Le texte est découpé
+  ligne à ligne, calibré dans le navigateur sur la police réelle.
+- Le passage des portes du temple se fait sans éclair : on avance dans la salle, qui
+  devient le fond de la bibliothèque.
 - Titres des livres en vrai texte ; contrastes conformes AA.
 - Images WebP avec `srcset`, polices auto-hébergées (aucun appel à un service tiers).
 

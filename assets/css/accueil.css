@@ -204,10 +204,22 @@
   translate: -50% -50%;
   transform-origin: 50% 58%;
 }
-.portes__au-dela, .portes__battants { position: absolute; left: 35%; top: 18.9%; width: 30%; height: 76.7%; }
-.portes__au-dela { overflow: hidden; background: #f3d9a4; }
-.portes__au-dela img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; filter: brightness(1.15) saturate(1.1) blur(1px); transform: scale(1.4); }
-.portes__eclat { position: absolute; inset: -20%; background: radial-gradient(ellipse 50% 60% at 50% 55%, #fff8e6, rgba(255, 226, 160, .85) 35%, rgba(255, 190, 100, .25) 65%, transparent 80%); opacity: .5; mix-blend-mode: screen; }
+/* La grande salle, derrière la porte : mêmes réglages que le fond de bibliotheque.html
+   (.salle__fond), pour que le changement de page soit invisible. */
+.portes__salle { position: absolute; inset: 0; overflow: hidden; background: #0b0806; transform-origin: 50% 100%; }
+.portes__salle img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 42%;
+  filter: brightness(.78) saturate(1.05) contrast(1.04);
+}
+.portes__salle::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 8, 6, .7) 0%, rgba(10, 8, 6, .05) 22%, rgba(10, 8, 6, .1) 45%, rgba(10, 8, 6, .72) 100%),
+    radial-gradient(ellipse 80% 70% at 50% 35%, transparent 40%, rgba(5, 4, 3, .6) 100%);
+}
+.portes__eclat, .portes__battants { position: absolute; left: 35%; top: 18.9%; width: 30%; height: 76.7%; }
+.portes__eclat { pointer-events: none; opacity: 0; mix-blend-mode: screen; background: radial-gradient(ellipse 60% 55% at 50% 55%, rgba(255, 226, 170, .7), rgba(255, 200, 120, .22) 55%, transparent 78%); }
 .portes__battants { display: flex; perspective: 1600px; }
 .portes__battant { position: relative; width: 50%; height: 100%; transform-style: preserve-3d; }
 .portes__battant svg { width: 100%; height: 100%; display: block; }
@@ -219,7 +231,6 @@
 }
 .portes__cadre { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .portes__feu { animation: hero-feu 2.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 80%; }
-.portes__flash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 55%, #fff8ea, #f6e7c6 45%, #e8d3a6 100%); }
 .portes__passer {
   position: absolute; right: 1.2rem; bottom: 1.2rem; z-index: 2;
   font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(242, 235, 221, .65);

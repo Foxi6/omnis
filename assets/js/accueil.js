@@ -3,6 +3,7 @@ import { initSite, mouvementReduit, naviguer, enNavigation, preparerArrivee, auR
 import { icone } from './icones.js';
 import { CATEGORIES } from './data.js';
 import { rayonnageAdaptatif, brancherLivres, aleatoire } from './livre.js';
+import { courbe } from './mouvement.js';
 
 initSite();
 
@@ -167,25 +168,65 @@ function cadreSVG() {
   </svg>`;
 }
 
+/**
+ * Avancée à travers la porte, sans éclair : la grande salle est un calque placé
+ * derrière l'encadrement, cadré exactement comme le fond de la bibliothèque.
+ * L'encadrement (proche) grandit vite et sort de l'écran ; la salle (lointaine)
+ * grandit peu et s'immobilise sur le cadrage final. La page suivante s'affiche
+ * avec la même image : le changement de page est invisible.
+ * Renvoie les images clés de l'encadrement et de la salle, échantillonnées.
+ */
+function avanceeDansLaSalle(echelleFinale) {
+  const vw = innerWidth, vh = innerHeight;
+  // Géométrie de la scène (16/9, couvre l'écran) et de l'ouverture de la porte, sans transformation.
+  const W = Math.max(vw, (vh * 16) / 9), H = (W * 9) / 16;
+  const gauche = (vw - W) / 2, haut = (vh - H) / 2;
+  const ox = gauche + 0.5 * W, oy = haut + 0.58 * H; // transform-origin de .portes__scene
+  const porte = { g: gauche + 0.35 * W, h: haut + 0.189 * H, d: gauche + 0.65 * W };
+  // Échelle minimale de la salle (ancrée en bas au centre) pour remplir l'ouverture à l'échelle s.
+  const besoin = s => {
+    const h = Math.max(0, oy + s * (porte.h - oy));
+    const g = Math.max(0, ox + s * (porte.g - ox));
+    const d = Math.min(vw, ox + s * (porte.d - ox));
+    return Math.min(1, Math.max((vh - h) / vh, 1 - (2 * g) / vw, (2 * d) / vw - 1));
+  };
+  const avance = courbe(0.5, 0, 0.3, 1);
+  const pose = courbe(0.3, 0.1, 0.3, 1);
+  const N = 72;
+  const echelles = Array.from({ length: N + 1 }, (_, n) => 1 + (echelleFinale - 1) * avance(n / N));
+  let fin = echelles.findIndex(s => besoin(s) >= 1);
+  if (fin <= 0) fin = N;
+  const depart = Math.min(1, besoin(1) + 0.02);
+  const cadre = [], salle = [];
+  echelles.forEach((s, n) => {
+    const base = depart + (1 - depart) * pose(Math.min(1, n / fin));
+    cadre.push({ transform: `scale(${s.toFixed(4)})` });
+    salle.push({ transform: `scale(${Math.max(base, besoin(s)).toFixed(4)})` });
+  });
+  return { cadre, salle };
+}
+
 function entrerDansLeTemple(href) {
   if (enNavigation() || document.querySelector('.portes')) return;
   if (mouvementReduit() || !Element.prototype.animate) { naviguer(href); return; }
   preparerArrivee('portes');
-  const secours = setTimeout(() => naviguer(href), 3400);
+  const secours = setTimeout(() => naviguer(href), 4200);
 
   const ov = document.createElement('div');
   ov.className = 'portes';
   ov.setAttribute('aria-hidden', 'true');
   ov.innerHTML = `
+    <div class="portes__salle">
+      <img src="assets/img/interieur-1660.webp" srcset="assets/img/interieur-830.webp 830w, assets/img/interieur-1660.webp 1660w" sizes="max(100vw, 178vh)" alt="">
+    </div>
     <div class="portes__scene">
-      <div class="portes__au-dela"><img src="assets/img/interieur-830.webp" alt=""><div class="portes__eclat"></div></div>
+      <div class="portes__eclat"></div>
       <div class="portes__battants">
         <div class="portes__battant portes__battant--g">${battantSVG()}</div>
         <div class="portes__battant portes__battant--d">${battantSVG()}</div>
       </div>
       ${cadreSVG()}
     </div>
-    <div class="portes__flash"></div>
     <span class="portes__passer">Cliquer pour passer</span>`;
   document.body.append(ov);
   document.body.classList.add('en-transition');
@@ -210,11 +251,16 @@ function entrerDansLeTemple(href) {
   const ouverture = { duration: 1000, delay: tPortes, easing: 'cubic-bezier(.6,.02,.3,1)' };
   anim(g, [{ transform: 'rotateY(0deg)', '--ombre': 0 }, { transform: 'rotateY(-104deg)', '--ombre': 0.55 }], ouverture);
   anim(d, [{ transform: 'rotateY(0deg)', '--ombre': 0 }, { transform: 'rotateY(104deg)', '--ombre': 0.55 }], ouverture);
-  anim(ov.querySelector('.portes__eclat'), [{ opacity: 0.35 }, { opacity: 1 }], { duration: 800, delay: tPortes + 100, easing: 'ease-in' });
-  anim(sc, [{ transform: 'scale(1)' }, { transform: 'scale(1.42)' }], { duration: 1050, delay: tPortes + 260, easing: 'cubic-bezier(.5,0,.6,1)' });
-  const flash = anim(ov.querySelector('.portes__flash'), [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: tPortes + 820, easing: 'ease-in' });
+  // Lumière douce dans l'ouverture (jamais d'éclair), qui s'efface quand on entre.
+  anim(ov.querySelector('.portes__eclat'), [{ opacity: 0 }, { opacity: 0.55, offset: 0.4 }, { opacity: 0 }], { duration: 1700, delay: tPortes, easing: 'ease-in-out' });
 
-  flash.finished.then(() => { clearTimeout(secours); naviguer(href); }).catch(() => {});
+  const tAvance = tPortes + 380, dAvance = 1350;
+  const { cadre, salle } = avanceeDansLaSalle(3.6);
+  anim(sc, cadre, { duration: dAvance, delay: tAvance });
+  const arrivee = anim(ov.querySelector('.portes__salle'), salle, { duration: dAvance, delay: tAvance, fill: 'both' });
+  anim(ov.querySelector('.portes__battants'), [{ opacity: 1 }, { opacity: 1, offset: 0.55 }, { opacity: 0 }], { duration: dAvance, delay: tAvance });
+
+  arrivee.finished.then(() => { clearTimeout(secours); naviguer(href); }).catch(() => {});
 
   auRetour(() => {
     animations.forEach(a => a.cancel());
