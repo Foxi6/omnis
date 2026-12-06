@@ -8,8 +8,12 @@
 import { icone } from './icones.js';
 import { getCategorie, categoriesOrdonnees } from './data.js';
 import { mouvementReduit, naviguer, enNavigation, preparerArrivee, auRetour } from './site.js';
+import { DUREE_OUVERTURE, NB_FEUILLES, etatOuverture, ombre } from './mouvement.js';
 
 const echapper = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/** Longueur qui fixe la taille du titre de tranche : celle du mot le plus long (le titre passe à la ligne entre les mots). */
+export const longueurTitre = titre => Math.max(6, ...String(titre).trim().split(/\s+/).map(m => [...m].length));
 
 const FLEURON = `<svg class="icone" viewBox="0 0 40 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 1l4 6-4 6-4-6z" fill="currentColor"/><path d="M2 7h11M27 7h11"/><circle cx="9" cy="7" r="1.4" fill="currentColor"/><circle cx="31" cy="7" r="1.4" fill="currentColor"/></svg>`;
 
@@ -21,7 +25,7 @@ export function creerDos(cat, { taille = 'normal' } = {}) {
   a.dataset.slug = cat.slug;
   a.setAttribute('aria-label', `${cat.titre}${cat.sousTitre ? ' — ' + cat.sousTitre : ''}`);
   a.style.setProperty('--cuir', cat.couleur);
-  a.style.setProperty('--long', String(Math.max(6, [...cat.titre].length)));
+  a.style.setProperty('--long', String(longueurTitre(cat.titre)));
   a.innerHTML = `
     <span class="livre__dos">
       <span class="livre__nerf"></span><span class="livre__nerf"></span>
@@ -34,14 +38,16 @@ export function creerDos(cat, { taille = 'normal' } = {}) {
   return a;
 }
 
-/** Réduit la taille des titres qui débordent de leur cartouche. */
+/** Réduit la taille des titres dont un mot déborde du cartouche (titre vertical sur les mini-livres). */
 export function ajusterTitres(racine = document) {
-  racine.querySelectorAll('.livre:not(.livre--mini) .livre__titre').forEach(t => {
+  racine.querySelectorAll('.livre .livre__titre').forEach(t => {
     t.style.fontSize = '';
-    const dispo = t.parentElement.clientWidth - 4;
-    if (dispo > 0 && t.scrollWidth > dispo) {
+    const vertical = t.closest('.livre--mini') !== null;
+    const dispo = (vertical ? t.parentElement.clientHeight : t.parentElement.clientWidth) - 4;
+    const besoin = vertical ? t.scrollHeight : t.scrollWidth;
+    if (dispo > 0 && besoin > dispo) {
       const taille = parseFloat(getComputedStyle(t).fontSize);
-      t.style.fontSize = `${Math.max(7, Math.floor(taille * dispo / t.scrollWidth * 10) / 10)}px`;
+      t.style.fontSize = `${Math.max(7, Math.floor(taille * dispo / besoin * 10) / 10)}px`;
     }
   });
 }
@@ -157,31 +163,34 @@ export async function ouvrirLivre(lien) {
   preparerArrivee('livre');
   if (!cat || mouvementReduit() || !Element.prototype.animate) { naviguer(href); return; }
 
-  const secours = setTimeout(() => naviguer(href), 2800);
+  const D = DUREE_OUVERTURE;
+  const secours = setTimeout(() => naviguer(href), D + 1300);
   const r = lien.getBoundingClientRect();
   const T = Math.max(40, r.width), H = r.height, W = Math.round(H * 0.72);
   const vw = innerWidth, vh = innerHeight;
   const k = Math.min(Math.min(vh * 0.62, 470) / H, (vw * 0.9) / (2 * W));
   const dosHTML = lien.querySelector('.livre__dos').outerHTML;
   const titre = echapper(cat.titre);
+  const zFeuille = i => T / 2 - (1.5 + i * 0.6);
+  const OMBRE = '<i class="livre3d__ombre"></i>';
 
   const ov = document.createElement('div');
   ov.className = 'ouverture';
   ov.setAttribute('aria-hidden', 'true');
   ov.style.setProperty('--papier', cat.theme?.papier ?? '#F2EBDD');
-  const feuilles = [0, 1, 2].map(i => `<div class="livre3d__feuille" style="transform:translateZ(calc(var(--T) / 2 - ${1.5 + i * 0.6}px))"><div class="livre3d__recto"></div><div class="livre3d__verso"></div></div>`).join('');
+  const feuilles = Array.from({ length: NB_FEUILLES }, (_, i) => `<div class="livre3d__feuille" style="transform:translateZ(${zFeuille(i)}px)"><div class="livre3d__recto">${OMBRE}</div><div class="livre3d__verso">${OMBRE}</div></div>`).join('');
   ov.innerHTML = `
     <div class="ouverture__voile"></div>
     <div class="livre3d" style="--W:${W}px;--H:${H}px;--T:${T}px;--cuir:${cat.couleur};width:${W}px;height:${H}px">
       <div class="livre3d__dos-plat"></div>
       <div class="livre3d__pages"></div>
       <div class="livre3d__dessus"></div>
-      <div class="livre3d__tranche" style="--l:${T}px;--h:${H}px;--long:${Math.max(6, [...cat.titre].length)}">${dosHTML}</div>
+      <div class="livre3d__tranche" style="--l:${T}px;--h:${H}px;--long:${longueurTitre(cat.titre)}">${dosHTML}</div>
       <div class="livre3d__page-titre">${icone(cat.icone)}<small>Collection</small><b>${titre}</b></div>
       ${feuilles}
       <div class="livre3d__plat">
-        <div class="livre3d__recto"><img src="assets/img/logo-chouette-or.webp" alt=""><b>${titre}</b></div>
-        <div class="livre3d__verso"></div>
+        <div class="livre3d__recto"><img src="assets/img/logo-chouette-or.webp" alt=""><b>${titre}</b>${OMBRE}</div>
+        <div class="livre3d__verso">${OMBRE}</div>
       </div>
     </div>
     <div class="ouverture__papier"></div>`;
@@ -194,38 +203,40 @@ export async function ouvrirLivre(lien) {
   document.addEventListener('keydown', echap);
   auRetour(() => { ov.remove(); lien.classList.remove('est-sorti'); document.removeEventListener('keydown', echap); });
 
+  /* Une seule ligne de temps : la chorégraphie (mouvement.js) est échantillonnée image
+     par image, puis confiée au navigateur. Tous les éléments partent au même instant et
+     les gestes se chevauchent : aucun à-coup entre la sortie, l'ouverture et les pages. */
   const livre = ov.querySelector('.livre3d');
   const plat = ov.querySelector('.livre3d__plat');
-  const pose = (cx, cy, z, ry, s = 1) => `translate3d(${cx - W / 2}px, ${cy - H / 2}px, ${z}px) rotateY(${ry}deg) scale(${s})`;
-  const x0 = r.left + T / 2, y0 = r.top + H / 2;
-  const cx = vw / 2, cy = vh / 2;
-  const cxOuvert = cx + (k * W) / 2;
+  const lesFeuilles = [...ov.querySelectorAll('.livre3d__feuille')];
+  const pose = e => `translate3d(${(e.x - W / 2).toFixed(2)}px, ${(e.y - H / 2).toFixed(2)}px, ${e.z.toFixed(2)}px) rotateY(${e.ry.toFixed(3)}deg) scale(${e.s.toFixed(4)})`;
+  const params = { x0: r.left + T / 2, y0: r.top + H / 2, cx: vw / 2, cy: vh / 2, W, k };
 
-  const voile = ov.querySelector('.ouverture__voile').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, fill: 'forwards', easing: 'ease-out' });
-  const trajet = livre.animate([
-    { transform: pose(x0, y0, -W / 2, 90), offset: 0 },
-    { transform: pose(x0, y0 - 6, -W / 2 + 90, 90), offset: 0.22, easing: 'cubic-bezier(.45,0,.2,1)' },
-    { transform: pose((x0 + cx) / 2, (y0 + cy) / 2, 60, 52, (1 + k) / 2), offset: 0.62, easing: 'cubic-bezier(.3,0,.2,1)' },
-    { transform: pose(cx, cy, 0, 0, k), offset: 1 },
-  ], { duration: 760, fill: 'forwards' });
-  await trajet.finished.catch(() => {});
-
-  const ouvrir = plat.animate([{ transform: 'translateZ(calc(var(--T) / 2)) rotateY(0deg)' }, { transform: 'translateZ(calc(var(--T) / 2)) rotateY(-176deg)' }],
-    { duration: 420, easing: 'cubic-bezier(.5,0,.25,1)', fill: 'forwards' });
-  livre.animate([{ transform: pose(cx, cy, 0, 0, k) }, { transform: pose(cxOuvert, cy, 0, 0, k) }], { duration: 420, easing: 'cubic-bezier(.5,0,.25,1)', fill: 'forwards' });
-  const tours = [...ov.querySelectorAll('.livre3d__feuille')].map((f, i) => {
-    const z = 1.5 + i * 0.6;
-    return f.animate([
-      { transform: `translateZ(calc(var(--T) / 2 - ${z}px)) rotateY(0deg)` },
-      { transform: `translateZ(calc(var(--T) / 2 - ${z}px)) rotateY(${-171 + i * 3}deg)` },
-    ], { duration: 340, delay: 170 + i * 95, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'forwards' });
-  });
-  await Promise.all([ouvrir.finished, ...tours.map(t => t.finished)]).catch(() => {});
-
-  const zoom = livre.animate([{ transform: pose(cxOuvert, cy, 0, 0, k) }, { transform: pose(cx, cy, 120, 0, k * 2.4) }],
-    { duration: 380, easing: 'cubic-bezier(.6,0,.4,1)', fill: 'forwards' });
-  ov.querySelector('.ouverture__papier').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 110, easing: 'ease-in', fill: 'forwards' });
-  await zoom.finished.catch(() => {});
+  const N = Math.round(D / (1000 / 60));
+  const images = { livre: [], plat: [], ombrePlat: [], feuilles: lesFeuilles.map(() => []), ombres: lesFeuilles.map(() => []), voile: [], papier: [] };
+  for (let n = 0; n <= N; n++) {
+    const e = etatOuverture((n / N) * D, params);
+    images.livre.push({ transform: pose(e) });
+    images.plat.push({ transform: `translateZ(${T / 2}px) rotateY(${e.couverture.toFixed(3)}deg)` });
+    images.ombrePlat.push({ opacity: ombre(e.couverture, 0.42) });
+    e.feuilles.forEach((a, i) => {
+      images.feuilles[i].push({ transform: `translateZ(${zFeuille(i)}px) rotateY(${a.toFixed(3)}deg)` });
+      images.ombres[i].push({ opacity: ombre(a, 0.3) });
+    });
+    images.voile.push({ opacity: e.voile });
+    images.papier.push({ opacity: e.papier });
+  }
+  const jouer = (el, frames) => el.animate(frames, { duration: D, fill: 'forwards' });
+  const ombres = el => [...el.querySelectorAll(':scope > * > .livre3d__ombre')];
+  const anims = [
+    jouer(livre, images.livre),
+    jouer(plat, images.plat),
+    ...ombres(plat).map(o => jouer(o, images.ombrePlat)),
+    ...lesFeuilles.flatMap((f, i) => [jouer(f, images.feuilles[i]), ...ombres(f).map(o => jouer(o, images.ombres[i]))]),
+    jouer(ov.querySelector('.ouverture__voile'), images.voile),
+    jouer(ov.querySelector('.ouverture__papier'), images.papier),
+  ];
+  await Promise.all(anims.map(a => a.finished)).catch(() => {});
   clearTimeout(secours);
   naviguer(href);
 }

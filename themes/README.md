@@ -9,7 +9,7 @@ bibliothèque) ; seule l'apparence change.
 1. **Couleurs** — dans `assets/js/data.js`, l'objet `theme` de la catégorie :
 
    ```js
-   theme: { couleur: '#1d2d4b', accent: '#C5A16B', encre: '#101923', papier: '#F2EBDD' }
+   theme: { couleur: '#6b1f26', accent: '#C5A16B', encre: '#101923', papier: '#F2EBDD' }
    ```
 
    Ces valeurs deviennent les variables CSS `--cat-couleur`, `--cat-accent`,
@@ -22,10 +22,10 @@ bibliothèque) ; seule l'apparence change.
    feuille dédiée, préfixez vos règles :
 
    ```css
-   body[data-category="histoire"] .cat-entete {
-     background: url('../assets/img/histoire-fond.webp') center / cover;
+   body[data-category="moto"] .cat-entete {
+     background: url('../assets/img/moto-fond.webp') center / cover;
    }
-   body[data-category="histoire"] .fiche { border-radius: 0; }
+   body[data-category="moto"] .fiche { border-radius: 0; }
    ```
 
 ## Éléments disponibles

@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import { CATEGORIES, getCategorie, validerCategories, voisines } from '../assets/js/data.js';
 import { NOMS_ICONES } from '../assets/js/icones.js';
 
-test('six catégories de démonstration, slugs uniques', () => {
-  assert.equal(CATEGORIES.length, 6);
+test('les quatre collections d’OMNIS, slugs uniques', () => {
+  assert.equal(CATEGORIES.length, 4);
   const slugs = CATEGORIES.map(c => c.slug);
   assert.equal(new Set(slugs).size, slugs.length);
-  assert.deepEqual(slugs.sort(), ['arts', 'geographie', 'histoire', 'philosophie', 'sciences', 'technologie']);
+  assert.deepEqual(slugs.sort(), ['avion', 'militaire', 'moto', 'musique']);
 });
 
-test('les données de démonstration sont valides', () => {
+test('les données des collections sont valides', () => {
   assert.deepEqual(validerCategories(CATEGORIES, NOMS_ICONES), []);
 });
 
@@ -26,7 +26,8 @@ test('validerCategories détecte les erreurs', () => {
 });
 
 test('getCategorie retrouve une catégorie ou renvoie null', () => {
-  assert.equal(getCategorie('histoire').titre, 'Histoire');
+  assert.equal(getCategorie('moto').titre, 'Moto');
+  assert.equal(getCategorie('militaire').titre, 'Équipement militaire et armes');
   assert.equal(getCategorie('inconnu'), null);
   assert.equal(getCategorie(''), null);
   assert.equal(getCategorie(null), null);

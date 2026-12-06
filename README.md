@@ -14,7 +14,7 @@ bibliotheque.html     Bibliothèque principale (rayonnages)
 categorie.html        Gabarit commun des catégories (?c=<slug>)
 404.html              Page introuvable
 assets/css/           omnis.css (identité commune) + une feuille par page
-assets/js/            data.js (collections), livre.js (livres), site.js (navigation, recherche)…
+assets/js/            data.js (collections), livre.js (livres), mouvement.js (animation d'ouverture), site.js (navigation, recherche)…
 assets/img/           Images (temple, intérieur, logos)
 assets/fonts/         Cinzel et Inter (auto-hébergées, licence OFL)
 themes/               Feuilles de style propres à chaque catégorie (voir themes/README.md)
@@ -25,13 +25,16 @@ Aucune dépendance, aucune compilation : ce sont des fichiers statiques.
 
 ## Modifier les collections
 
-Tout se passe dans **`assets/js/data.js`**. Les six catégories actuelles sont des
-**données de démonstration**. Pour chaque catégorie : titre, couleur du cuir,
-icône, étagère et position dans la bibliothèque, rubriques et contenus.
+Tout se passe dans **`assets/js/data.js`**. Les quatre collections sont : Moto, Avion,
+Équipement militaire et armes, Instruments de musique. Leurs rubriques et contenus sont
+encore des **exemples** (`CONTENUS_EXEMPLES = true` affiche « en préparation » sur les
+pages). Pour chaque catégorie : titre, couleur du cuir, icône, étagère et position dans
+la bibliothèque, rubriques et contenus.
 
 - Ajouter une catégorie : copier un bloc existant, changer le `slug` et les textes.
-- Icônes disponibles : `sablier`, `atome`, `colonne`, `lyre`, `engrenage`, `globe`,
-  `livre`, `boussole`, `flambeau`, `laurier` (voir `assets/js/icones.js`).
+- Icônes disponibles : `moto`, `avion`, `casque`, `lyre`, `sablier`, `atome`, `colonne`,
+  `engrenage`, `globe`, `livre`, `boussole`, `flambeau`, `laurier` (voir `assets/js/icones.js`).
+- Les titres longs passent à la ligne entre les mots sur la tranche du livre.
 - Vérifier les données : `npm test` (ou `node --test tests/`).
 
 Les livres se rangent automatiquement : livres décoratifs ajoutés pour remplir les
@@ -45,10 +48,9 @@ Voir [`themes/README.md`](themes/README.md) : couleurs dans `data.js`, feuille
 ## Remplacer les illustrations
 
 Le hero et la bibliothèque utilisent `assets/img/temple-*.webp` et
-`assets/img/interieur-*.webp`, tirées de la planche d'intention (≈ 830 px de large,
-agrandies). Pour une meilleure netteté sur grand écran, remplacez-les par des
-versions haute définition **en conservant le même cadrage et les mêmes noms**
-(versions 1660 px et 830 px de large).
+`assets/img/interieur-*.webp` (originaux 1672 × 941, exportés en 1660 et 830 px de
+large). Pour les remplacer, gardez **le même cadrage et les mêmes noms**. Si le cadrage
+change, ajustez la position des lueurs (porte, braseros) dans `index.html`.
 
 ## Prévisualiser en local
 
@@ -64,6 +66,8 @@ npx serve .
 - Navigation complète au clavier (livres, recherche `Ctrl+K` ou `/`, menu mobile).
 - Préférence « réduire les animations » respectée : navigation directe, sans transition.
 - Chaque animation a une sortie de secours : la navigation a toujours lieu.
+- L'ouverture des livres suit une seule ligne de temps (`assets/js/mouvement.js`) :
+  les gestes se chevauchent, sans arrêt entre les étapes (vérifié par `npm test`).
 - Titres des livres en vrai texte ; contrastes conformes AA.
 - Images WebP avec `srcset`, polices auto-hébergées (aucun appel à un service tiers).
 

@@ -4,9 +4,9 @@
  * attribut data-category) et rend l'en-tête, le sommaire, les fiches et la navigation.
  */
 import { initSite } from './site.js';
-import { CATEGORIES, DEMONSTRATION, getCategorie, voisines, categoriesOrdonnees } from './data.js';
+import { CATEGORIES, CONTENUS_EXEMPLES, getCategorie, voisines, categoriesOrdonnees } from './data.js';
 import { icone } from './icones.js';
-import { creerDos, brancherLivres } from './livre.js';
+import { creerDos, brancherLivres, ajusterTitres } from './livre.js';
 
 initSite();
 
@@ -46,7 +46,7 @@ function afficherCategorie(c) {
   texte('[data-cat-sous-titre]', c.sousTitre ?? '');
   texte('[data-cat-description]', c.description ?? '');
   $('[data-cat-icone]').innerHTML = icone(c.icone);
-  $('[data-cat-demo]').hidden = !DEMONSTRATION;
+  $('[data-cat-demo]').hidden = !CONTENUS_EXEMPLES;
 
   const nbContenus = c.sections.reduce((n, s) => n + s.contenus.length, 0);
   $('[data-cat-stats]').innerHTML =
@@ -104,6 +104,8 @@ function afficherCategorie(c) {
     autres.append(creerDos(o, { taille: 'mini' }));
   }
   brancherLivres(autres);
+  ajusterTitres(autres);
+  document.fonts?.ready.then(() => ajusterTitres(autres));
 
   suivreSommaire();
   mettreEnLumiere();

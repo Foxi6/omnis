@@ -1,14 +1,15 @@
 /**
  * OMNIS — données des collections.
  *
- * ⚠️ DONNÉES DE DÉMONSTRATION : ces six catégories (reprises de la planche d'intention)
- * ne sont pas les catégories définitives. Pour modifier la bibliothèque, il suffit
- * d'éditer ce tableau : ajouter, retirer ou renommer une catégorie, changer sa couleur
- * de cuir, son icône ou sa place dans les rayonnages.
+ * Les quatre collections ci-dessous sont celles d'OMNIS. Les rubriques et contenus de
+ * chaque collection sont encore des exemples (voir CONTENUS_EXEMPLES) : remplacez-les
+ * au fur et à mesure. Pour modifier la bibliothèque, il suffit d'éditer ce tableau :
+ * ajouter, retirer ou renommer une collection, changer sa couleur de cuir, son icône
+ * ou sa place dans les rayonnages.
  *
  * Champs d'une catégorie :
  *  - slug        identifiant d'URL (minuscules, chiffres, tirets) → categorie.html?c=<slug>
- *  - titre       nom affiché sur la tranche du livre
+ *  - titre       nom affiché sur la tranche du livre (passe à la ligne entre les mots)
  *  - sousTitre   accroche courte
  *  - description texte d'introduction de la page catégorie
  *  - couleur     couleur du cuir de la reliure (hexadécimal)
@@ -17,199 +18,154 @@
  *  - ordre       position du livre sur son étagère (de gauche à droite)
  *  - theme       personnalisation de la page catégorie :
  *                  couleur / accent / encre / papier → variables CSS --cat-*
- *                  feuille (facultatif) → chemin d'une feuille CSS propre, ex. 'themes/histoire.css'
+ *                  feuille (facultatif) → chemin d'une feuille CSS propre, ex. 'themes/moto.css'
  *  - sections    rubriques de la page, chacune avec ses contenus { id, titre, resume, type, duree }
  */
 
-export const DEMONSTRATION = true;
+/** true tant que les rubriques et contenus des collections sont des exemples. */
+export const CONTENUS_EXEMPLES = true;
+
+const theme = couleur => ({ couleur, accent: '#C5A16B', encre: '#101923', papier: '#F2EBDD' });
 
 export const CATEGORIES = [
   {
-    slug: 'histoire',
-    titre: 'Histoire',
-    sousTitre: 'Les âges et les civilisations',
+    slug: 'moto',
+    titre: 'Moto',
+    sousTitre: 'Deux roues et un moteur',
     description:
-      "Des premières cités aux sociétés contemporaines, parcourez les grandes périodes qui ont façonné le monde, leurs acteurs et leurs héritages.",
-    couleur: '#1d2d4b',
-    icone: 'sablier',
-    etagere: 1,
-    ordre: 1,
-    theme: { couleur: '#1d2d4b', accent: '#C5A16B', encre: '#101923', papier: '#F2EBDD' },
-    sections: [
-      {
-        id: 'antiquite',
-        titre: 'Antiquité',
-        contenus: [
-          { id: 'histoire-cites-grecques', titre: 'Les cités grecques', resume: "Athènes, Sparte et l'invention de la cité comme communauté politique.", type: 'Dossier', duree: '14 min' },
-          { id: 'histoire-alexandrie', titre: "La bibliothèque d'Alexandrie", resume: 'Ambition, fonctionnement et légende du plus célèbre lieu de savoir antique.', type: 'Article', duree: '9 min' },
-          { id: 'histoire-rome', titre: "Rome, de la République à l'Empire", resume: "Les étapes d'une transformation politique majeure.", type: 'Chronologie', duree: '11 min' },
-        ],
-      },
-      {
-        id: 'moyen-age',
-        titre: 'Moyen Âge',
-        contenus: [
-          { id: 'histoire-scriptoria', titre: 'Les scriptoria monastiques', resume: 'Copier, enluminer et transmettre les textes.', type: 'Article', duree: '8 min' },
-          { id: 'histoire-universites', titre: 'Naissance des universités', resume: 'Bologne, Paris, Oxford : un nouveau rapport au savoir.', type: 'Dossier', duree: '12 min' },
-        ],
-      },
-      {
-        id: 'epoque-moderne',
-        titre: 'Époque moderne',
-        contenus: [
-          { id: 'histoire-imprimerie', titre: "L'imprimerie et la diffusion des idées", resume: 'Comment le livre imprimé a changé la circulation des connaissances.', type: 'Article', duree: '10 min' },
-          { id: 'histoire-lumieres', titre: 'Le siècle des Lumières', resume: "Raison, critique et encyclopédisme au XVIIIe siècle.", type: 'Dossier', duree: '15 min' },
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'sciences',
-    titre: 'Sciences',
-    sousTitre: 'Comprendre la nature',
-    description:
-      "Observer, mesurer, expérimenter : découvrez les grandes disciplines scientifiques, leurs méthodes et les questions qu'elles explorent encore.",
+      "Histoire, mécanique et grandes familles de motos : tout ce qu'il faut savoir sur la motocyclette, des premières machines aux modèles d'aujourd'hui.",
     couleur: '#6b1f26',
-    icone: 'atome',
+    icone: 'moto',
     etagere: 1,
-    ordre: 2,
-    theme: { couleur: '#6b1f26', accent: '#C5A16B', encre: '#101923', papier: '#F2EBDD' },
-    sections: [
-      {
-        id: 'physique',
-        titre: 'Physique',
-        contenus: [
-          { id: 'sciences-lumiere', titre: 'La nature de la lumière', resume: 'Onde ou particule ? Histoire d’un débat fondateur.', type: 'Article', duree: '10 min' },
-          { id: 'sciences-gravitation', titre: 'La gravitation', resume: 'De la chute des corps à la courbure de l’espace-temps.', type: 'Dossier', duree: '13 min' },
-        ],
-      },
-      {
-        id: 'vivant',
-        titre: 'Sciences du vivant',
-        contenus: [
-          { id: 'sciences-cellule', titre: 'La cellule', resume: 'L’unité élémentaire de tout être vivant.', type: 'Fiche', duree: '6 min' },
-          { id: 'sciences-evolution', titre: "L'évolution des espèces", resume: 'Sélection naturelle, adaptation et diversité du vivant.', type: 'Dossier', duree: '14 min' },
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'philosophie',
-    titre: 'Philosophie',
-    sousTitre: "L'amour de la sagesse",
-    description:
-      "Penser le vrai, le juste et le beau : une introduction aux grands courants, aux auteurs et aux questions qui traversent l'histoire de la pensée.",
-    couleur: '#1e3d31',
-    icone: 'colonne',
-    etagere: 1,
-    ordre: 3,
-    theme: { couleur: '#1e3d31', accent: '#C5A16B', encre: '#101923', papier: '#F2EBDD' },
-    sections: [
-      {
-        id: 'antiques',
-        titre: 'Penseurs antiques',
-        contenus: [
-          { id: 'philosophie-socrate', titre: 'Socrate et la maïeutique', resume: "« Connais-toi toi-même » : l'art de questionner.", type: 'Article', duree: '8 min' },
-          { id: 'philosophie-platon', titre: 'Platon et le monde des Idées', resume: "L'allégorie de la caverne et la théorie des Formes.", type: 'Dossier', duree: '12 min' },
-          { id: 'philosophie-aristote', titre: 'Aristote, le savoir organisé', resume: 'Logique, éthique et classification des connaissances.', type: 'Dossier', duree: '13 min' },
-        ],
-      },
-      {
-        id: 'notions',
-        titre: 'Grandes notions',
-        contenus: [
-          { id: 'philosophie-verite', titre: 'La vérité', resume: 'Peut-on atteindre une connaissance certaine ?', type: 'Fiche', duree: '7 min' },
-          { id: 'philosophie-liberte', titre: 'La liberté', resume: 'Libre arbitre, déterminisme et responsabilité.', type: 'Fiche', duree: '7 min' },
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'arts',
-    titre: 'Arts',
-    sousTitre: 'Formes, sons et récits',
-    description:
-      "Peinture, sculpture, musique, architecture, littérature : explorez les œuvres et les mouvements qui expriment la sensibilité humaine.",
-    couleur: '#3c2452',
-    icone: 'lyre',
-    etagere: 2,
     ordre: 1,
-    theme: { couleur: '#3c2452', accent: '#C5A16B', encre: '#101923', papier: '#F2EBDD' },
+    theme: theme('#6b1f26'),
     sections: [
       {
-        id: 'beaux-arts',
-        titre: 'Beaux-arts',
+        id: 'histoire',
+        titre: 'Histoire de la moto',
         contenus: [
-          { id: 'arts-sculpture-grecque', titre: 'La sculpture grecque', resume: "Du style archaïque à l'idéal classique.", type: 'Dossier', duree: '11 min' },
-          { id: 'arts-perspective', titre: 'La perspective à la Renaissance', resume: "Quand la peinture apprend à représenter l'espace.", type: 'Article', duree: '9 min' },
+          { id: 'moto-premieres-machines', titre: 'Les premières motocyclettes', resume: 'Des premiers deux-roues à moteur de la fin du XIXe siècle aux machines de série.', type: 'Article', duree: '9 min' },
+          { id: 'moto-grandes-marques', titre: 'Les grands constructeurs', resume: 'Marques historiques et écoles nationales de la moto.', type: 'Dossier', duree: '12 min' },
         ],
       },
-      {
-        id: 'musique',
-        titre: 'Musique',
-        contenus: [
-          { id: 'arts-modes-grecs', titre: 'Les modes musicaux grecs', resume: 'Harmonie, gammes et éthos dans la musique antique.', type: 'Article', duree: '8 min' },
-          { id: 'arts-orchestre', titre: "Naissance de l'orchestre", resume: 'Instruments, ensembles et grandes formes.', type: 'Fiche', duree: '6 min' },
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'technologie',
-    titre: 'Technologie',
-    sousTitre: "L'art de concevoir",
-    description:
-      "Outils, machines, réseaux : comprenez comment les inventions naissent, fonctionnent et transforment nos façons de vivre et de connaître.",
-    couleur: '#6e3d1c',
-    icone: 'engrenage',
-    etagere: 2,
-    ordre: 2,
-    theme: { couleur: '#6e3d1c', accent: '#C5A16B', encre: '#101923', papier: '#F2EBDD' },
-    sections: [
       {
         id: 'mecanique',
         titre: 'Mécanique',
         contenus: [
-          { id: 'technologie-anticythere', titre: "La machine d'Anticythère", resume: 'Le plus ancien calculateur astronomique connu.', type: 'Article', duree: '9 min' },
-          { id: 'technologie-vapeur', titre: 'La machine à vapeur', resume: "L'énergie qui a lancé la révolution industrielle.", type: 'Dossier', duree: '12 min' },
+          { id: 'moto-moteurs', titre: 'Les architectures moteur', resume: 'Monocylindre, bicylindre, quatre cylindres : caractère et usages.', type: 'Fiche', duree: '7 min' },
+          { id: 'moto-partie-cycle', titre: 'Transmission et partie-cycle', resume: 'Boîte de vitesses, transmission finale, cadre et suspensions.', type: 'Fiche', duree: '8 min' },
         ],
       },
       {
-        id: 'information',
-        titre: 'Information',
+        id: 'familles',
+        titre: 'Familles de motos',
         contenus: [
-          { id: 'technologie-ecriture', titre: "De l'écriture au code", resume: 'Une histoire des supports de l’information.', type: 'Dossier', duree: '14 min' },
-          { id: 'technologie-reseaux', titre: 'Les réseaux', resume: 'Comment les machines communiquent entre elles.', type: 'Fiche', duree: '7 min' },
+          { id: 'moto-familles', titre: 'Roadster, sportive, trail, custom…', resume: 'Les grandes familles de motos et ce qui les distingue.', type: 'Dossier', duree: '10 min' },
         ],
       },
     ],
   },
   {
-    slug: 'geographie',
-    titre: 'Géographie',
-    sousTitre: 'Lire le monde',
+    slug: 'avion',
+    titre: 'Avion',
+    sousTitre: 'La conquête du ciel',
     description:
-      "Territoires, paysages, climats et sociétés : apprenez à lire les cartes et à comprendre l'organisation de l'espace terrestre.",
-    couleur: '#1f4253',
-    icone: 'globe',
-    etagere: 2,
-    ordre: 3,
-    theme: { couleur: '#1f4253', accent: '#C5A16B', encre: '#101923', papier: '#F2EBDD' },
+      "Des pionniers aux avions de ligne : découvrez comment l'homme a appris à voler, les principes du vol et les grandes familles d'appareils.",
+    couleur: '#1d3354',
+    icone: 'avion',
+    etagere: 1,
+    ordre: 2,
+    theme: theme('#1d3354'),
     sections: [
       {
-        id: 'physique',
-        titre: 'Géographie physique',
+        id: 'histoire',
+        titre: "Histoire de l'aviation",
         contenus: [
-          { id: 'geographie-climats', titre: 'Les climats du monde', resume: 'Zones climatiques, saisons et grands équilibres.', type: 'Carte', duree: '8 min' },
-          { id: 'geographie-reliefs', titre: 'Reliefs et paysages', resume: "Comment se forment montagnes, vallées et littoraux.", type: 'Dossier', duree: '11 min' },
+          { id: 'avion-pionniers', titre: 'Les pionniers', resume: "Des premiers vols motorisés du début du XXe siècle aux grandes traversées.", type: 'Article', duree: '10 min' },
+          { id: 'avion-aviation-commerciale', titre: "L'essor de l'aviation commerciale", resume: "Comment l'avion est devenu un moyen de transport de masse.", type: 'Dossier', duree: '12 min' },
         ],
       },
       {
-        id: 'cartographie',
-        titre: 'Cartographie',
+        id: 'principes',
+        titre: 'Principes du vol',
         contenus: [
-          { id: 'geographie-ptolemee', titre: 'La carte de Ptolémée', resume: "Représenter le monde connu dans l'Antiquité.", type: 'Article', duree: '9 min' },
-          { id: 'geographie-projections', titre: 'Les projections cartographiques', resume: 'Pourquoi aucune carte plane n’est parfaitement fidèle.', type: 'Fiche', duree: '6 min' },
+          { id: 'avion-portance', titre: 'La portance', resume: "Pourquoi une aile permet à un avion de voler.", type: 'Fiche', duree: '6 min' },
+          { id: 'avion-propulsion', titre: 'Hélices et réacteurs', resume: 'Les grandes familles de propulsion aéronautique.', type: 'Fiche', duree: '8 min' },
+        ],
+      },
+      {
+        id: 'appareils',
+        titre: "Types d'appareils",
+        contenus: [
+          { id: 'avion-familles', titre: "Les familles d'avions", resume: "Avions de ligne, d'affaires, de tourisme, hydravions…", type: 'Dossier', duree: '9 min' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'militaire',
+    titre: 'Équipement militaire et armes',
+    sousTitre: 'Armes et équipements à travers les âges',
+    description:
+      "De l'hoplite grec au soldat moderne : l'histoire des armes, des protections et de l'équipement militaire, et ce qu'ils racontent de leur époque.",
+    couleur: '#3a4530',
+    icone: 'casque',
+    etagere: 2,
+    ordre: 1,
+    theme: theme('#3a4530'),
+    sections: [
+      {
+        id: 'antiquite',
+        titre: 'Équipement antique',
+        contenus: [
+          { id: 'militaire-hoplite', titre: "L'équipement de l'hoplite", resume: 'Casque, bouclier rond et lance du fantassin grec.', type: 'Article', duree: '9 min' },
+          { id: 'militaire-legionnaire', titre: 'Le légionnaire romain', resume: 'Armement et protection du soldat de Rome.', type: 'Dossier', duree: '11 min' },
+        ],
+      },
+      {
+        id: 'armes',
+        titre: 'Histoire des armes',
+        contenus: [
+          { id: 'militaire-armes-blanches', titre: 'Les armes blanches', resume: 'Épées, lances et haches à travers les âges.', type: 'Dossier', duree: '12 min' },
+          { id: 'militaire-poudre', titre: "L'arrivée de la poudre", resume: 'Comment les armes à feu ont transformé les champs de bataille.', type: 'Article', duree: '10 min' },
+        ],
+      },
+      {
+        id: 'protections',
+        titre: 'Protections',
+        contenus: [
+          { id: 'militaire-armures', titre: 'Armures et protections', resume: "De la cotte de mailles aux protections d'aujourd'hui.", type: 'Fiche', duree: '8 min' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'musique',
+    titre: 'Instruments de musique',
+    sousTitre: 'Les voix de la musique',
+    description:
+      'Cordes, vents, percussions : explorez les familles d’instruments, leur fonctionnement et leur histoire, depuis la lyre antique.',
+    couleur: '#3c2452',
+    icone: 'lyre',
+    etagere: 2,
+    ordre: 2,
+    theme: theme('#3c2452'),
+    sections: [
+      {
+        id: 'familles',
+        titre: "Familles d'instruments",
+        contenus: [
+          { id: 'musique-cordes', titre: 'Les cordes', resume: 'Frottées, pincées ou frappées : violon, guitare, harpe, piano.', type: 'Dossier', duree: '11 min' },
+          { id: 'musique-vents', titre: 'Les vents', resume: 'Bois et cuivres : du souffle au son.', type: 'Dossier', duree: '10 min' },
+          { id: 'musique-percussions', titre: 'Les percussions', resume: 'Tambours, timbales et instruments à lames.', type: 'Fiche', duree: '7 min' },
+        ],
+      },
+      {
+        id: 'antiquite',
+        titre: 'Instruments antiques',
+        contenus: [
+          { id: 'musique-lyre', titre: 'La lyre et la cithare', resume: 'Les instruments à cordes de la Grèce antique.', type: 'Article', duree: '8 min' },
+          { id: 'musique-aulos', titre: "L'aulos", resume: 'L’instrument à vent double des Grecs.', type: 'Fiche', duree: '6 min' },
         ],
       },
     ],

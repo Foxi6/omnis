@@ -11,11 +11,11 @@ test('normaliser retire accents, majuscules et espaces superflus', () => {
 });
 
 test('la recherche ignore accents et majuscules', () => {
-  const r = rechercher(index, 'geographie');
-  assert.equal(r[0].href, 'categorie.html?c=geographie');
+  const r = rechercher(index, 'equipement');
+  assert.equal(r[0].href, 'categorie.html?c=militaire');
   assert.equal(r[0].genre, 'categorie');
-  assert.deepEqual(rechercher(index, 'HISTOIRE'), rechercher(index, 'histoire'));
-  assert.deepEqual(rechercher(index, 'Géographie'), rechercher(index, 'geographie'));
+  assert.deepEqual(rechercher(index, 'MOTO'), rechercher(index, 'moto'));
+  assert.deepEqual(rechercher(index, 'Équipement'), rechercher(index, 'equipement'));
 });
 
 test('requête vide ou blanche : aucun résultat', () => {
@@ -41,5 +41,5 @@ test('les catégories passent avant les contenus et la limite est respectée', (
 });
 
 test('plusieurs mots : tous doivent correspondre', () => {
-  assert.deepEqual(rechercher(index, 'histoire zzzzintrouvable'), []);
+  assert.deepEqual(rechercher(index, 'moto zzzzintrouvable'), []);
 });
