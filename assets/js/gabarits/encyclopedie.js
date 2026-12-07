@@ -13,6 +13,7 @@ import { CONTENUS_EXEMPLES } from '../data.js';
 import { icone } from '../icones.js';
 import { remplirVoisines } from '../composants/voisines.js';
 import { creerImage, creerCredit } from '../composants/photos.js';
+import { rendreCatalogue } from './catalogue.js';
 
 const FEUILLE = 'assets/css/encyclopedie.css';
 const TAILLES_ENTETE = '(min-width: 1024px) 860px, 100vw';
@@ -137,9 +138,17 @@ class Encyclopedie {
     let actuelle = null;
     try { actuelle = decodeURIComponent(location.hash); } catch { /* ancre mal encodée : remplacée */ }
     if (actuelle !== voulue) history.replaceState(history.state, '', `${location.pathname}${location.search}${voulue}`);
+    const precedente = this.route;
     this.route = route;
     this.racine.dataset.vue = route.vue;
     this.majSommaire();
+
+    // D'un modèle à l'autre dans le catalogue : seules la moto et sa fiche changent.
+    if (route.vue === 'catalogue' && precedente?.vue === 'catalogue' && this.catalogue) {
+      this.catalogue.aller(route);
+      return;
+    }
+    if (route.vue !== 'catalogue') { this.catalogue = null; this.modeleCourant = null; }
 
     let vue;
     if (route.vue === 'chapitre') vue = this.vueChapitre(this.chapitre(route.chapitre));
@@ -151,7 +160,7 @@ class Encyclopedie {
     this.majCredits(route.vue === 'catalogue' ? this.clesPhotosCatalogue() : this.clesPhotosCollection());
     if (!reduitMouvement()) vue.classList.add('enc-vue--fondu');
     this.zone.replaceChildren(vue);
-    document.title = [this.titreVue(route), this.cat.titre, 'OMNIS'].filter(Boolean).join(' — ');
+    this.majTitre();
 
     if (navigation) {
       const haut = this.racine.getBoundingClientRect().top;
@@ -166,15 +175,19 @@ class Encyclopedie {
   titreVue(route) {
     if (route.vue === 'chapitre') return this.chapitre(route.chapitre)?.titre;
     if (route.vue === 'article') return this.collection.articles.find(a => a.id === route.article)?.titre;
-    if (route.vue === 'catalogue') return this.chapitre(route.chapitre)?.titre;
+    if (route.vue === 'catalogue') return [this.modeleCourant?.nom, this.chapitre(route.chapitre)?.titre].filter(Boolean).join(' — ');
     return '';
+  }
+
+  majTitre() {
+    document.title = [this.titreVue(this.route), this.cat.titre, 'OMNIS'].filter(Boolean).join(' — ');
   }
 
   majSommaire() {
     const { vue, chapitre: actif, article } = this.route;
     const surAccueil = vue === 'accueil';
-    this.lienAccueil.toggleAttribute('aria-current', surAccueil);
     if (surAccueil) this.lienAccueil.setAttribute('aria-current', 'true');
+    else this.lienAccueil.removeAttribute('aria-current');
 
     for (const [id, { li, a }] of this.liensChapitres) {
       li.querySelector('.enc-sommaire__rubriques')?.remove();
@@ -305,11 +318,12 @@ class Encyclopedie {
 
   /* ---------- Vue : catalogue (interface « Famille des motos ») ---------- */
   vueCatalogue(route) {
-    const c = this.chapitre(route.chapitre);
-    return el('article', { class: 'enc-vue enc-catalogue' },
-      el('a', { class: 'enc-retour enc-retour--sommaire', href: '#' }, el('span', { html: icone('retour') }), 'Retour au sommaire'),
-      el('h1', { tabindex: '-1', text: c.titre }),
-      el('p', { class: 'enc-chapitre__intro', text: 'Catalogue en cours de mise en page.' }));
+    this.catalogue = rendreCatalogue(this.collection, this.details, route, {
+      chapitre: this.chapitre(route.chapitre),
+      demo: CONTENUS_EXEMPLES,
+      titrer: m => { this.modeleCourant = m; this.majTitre(); },
+    });
+    return this.catalogue.element;
   }
 
   /* ---------- Crédits photographiques (repliables) ---------- */

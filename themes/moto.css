@@ -17,3 +17,10 @@ body[data-category="moto"] .enc-entete h1 {
 body[data-category="moto"] .enc-carte__photo,
 body[data-category="moto"] .enc-entete__photo-cadre,
 body[data-category="moto"] .enc-chapitre__photo-cadre { border-bottom: 2px solid var(--enc-gris); }
+
+/* Catalogue : photos posées sur un fond graphite, filet métallique comme sous les photos. */
+body[data-category="moto"] .gal__scene { border-bottom: 2px solid var(--enc-gris); }
+body[data-category="moto"] .cat-fam__nom {
+  background: linear-gradient(180deg, var(--cat-encre) 62%, #2b3440);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
