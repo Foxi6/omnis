@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { COLLECTION_MOTO, chargerDetails } from '../assets/data/moto/index.js';
 import { validerCollection, sectionsDepuisCollection, entreesRechercheModeles } from '../assets/js/collection.js';
 
@@ -70,8 +71,22 @@ test('la collection Moto couvre les neuf marques et les sept types demandés', (
   assert.equal(representes.size, 9, 'chaque marque a au moins un modèle');
 });
 
-test('la collection Moto est valide avec ses photos et ses fiches', { todo: 'photos et fiches remplies à la Task 2' }, async () => {
+test('la collection Moto est valide avec ses photos et ses fiches', async () => {
   assert.deepEqual(validerCollection(COLLECTION_MOTO, await chargerDetails()), []);
+});
+
+test('chaque photo de la collection Moto existe sur le disque dans chacune de ses largeurs', async () => {
+  const { photos } = await chargerDetails();
+  const racine = new URL('../', import.meta.url);
+  const manquants = Object.values(photos)
+    .flatMap(p => p.largeurs.map(l => `${p.fichier}-${l}.webp`))
+    .filter(chemin => !existsSync(new URL(chemin, racine)));
+  assert.deepEqual(manquants, []);
+  assert.ok(Object.keys(photos).length > 0);
+});
+
+test('chaque modèle a au moins deux vues photographiques', () => {
+  COLLECTION_MOTO.modeles.forEach(m => assert.ok(Object.keys(m.vues).length >= 2, m.id));
 });
 
 test('sections dérivées : un chapitre par rubrique documentaire, le catalogue exclu', () => {
