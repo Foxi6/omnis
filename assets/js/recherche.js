@@ -10,7 +10,7 @@ export function normaliser(s) {
     .trim();
 }
 
-/** Construit l'index : une entrée par catégorie et par contenu. */
+/** Construit l'index : une entrée par catégorie, par contenu et par entrée supplémentaire (ex. modèles). */
 export function construireIndex(categories) {
   const index = [];
   for (const c of categories) {
@@ -33,6 +33,16 @@ export function construireIndex(categories) {
           texte: normaliser([ct.titre, ct.resume, ct.type, s.titre, c.titre].join(' ')),
         });
       }
+    }
+    for (const x of c.extraRecherche ?? []) {
+      index.push({
+        genre: 'contenu',
+        titre: x.titre,
+        contexte: x.contexte,
+        href: `categorie.html?c=${c.slug}#${x.ancre}`,
+        titreN: normaliser(x.titre),
+        texte: normaliser(x.texte),
+      });
     }
   }
   return index;

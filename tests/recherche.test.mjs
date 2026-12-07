@@ -32,6 +32,11 @@ test('un contenu renvoie vers sa catégorie avec une ancre', () => {
   assert.equal(trouve.href, `categorie.html?c=${CATEGORIES[0].slug}#${contenu.id}`);
 });
 
+test('un modèle de moto se trouve par la recherche et ouvre sa fiche', () => {
+  const r = rechercher(index, 'tracer');
+  assert.ok(r.some(x => x.href.endsWith('#famille/yamaha-tracer-9-gt')), JSON.stringify(r));
+});
+
 test('les catégories passent avant les contenus et la limite est respectée', () => {
   const r = rechercher(index, 'a', 5);
   assert.ok(r.length <= 5);

@@ -20,7 +20,17 @@
  *                  couleur / accent / encre / papier → variables CSS --cat-*
  *                  feuille (facultatif) → chemin d'une feuille CSS propre, ex. 'themes/moto.css'
  *  - sections    rubriques de la page, chacune avec ses contenus { id, titre, resume, type, duree }
+ *  - gabarit     (facultatif) interface dédiée, parmi GABARITS ; ses données vivent dans assets/data/<slug>/
+ *  - pied        (facultatif) { illustration } : image du bandeau bas propre à la collection
+ *  - rayonnage   (facultatif) false pour masquer « Autres collections » en bas de page
+ *  - extraRecherche (facultatif) entrées de recherche supplémentaires { titre, contexte, ancre, texte }
  */
+
+import { COLLECTION_MOTO } from '../data/moto/index.js';
+import { sectionsDepuisCollection, entreesRechercheModeles } from './collection.js';
+
+/** Gabarits de page disponibles (assets/js/gabarits/<nom>.js). */
+export const GABARITS = ['encyclopedie'];
 
 /** true tant que les rubriques et contenus des collections sont des exemples. */
 export const CONTENUS_EXEMPLES = true;
@@ -33,37 +43,18 @@ export const CATEGORIES = [
     titre: 'Moto',
     sousTitre: 'Deux roues et un moteur',
     description:
-      "Histoire, mécanique et grandes familles de motos : tout ce qu'il faut savoir sur la motocyclette, des premières machines aux modèles d'aujourd'hui.",
+      "Découvrir la moto pas à pas : ce qu'elle est, son histoire, sa place au quotidien et en compétition, puis ses grandes familles, ses constructeurs et ses modèles.",
     couleur: '#6b1f26',
     icone: 'moto',
     etagere: 1,
     ordre: 1,
     theme: theme('#6b1f26'),
-    sections: [
-      {
-        id: 'histoire',
-        titre: 'Histoire de la moto',
-        contenus: [
-          { id: 'moto-premieres-machines', titre: 'Les premières motocyclettes', resume: 'Des premiers deux-roues à moteur de la fin du XIXe siècle aux machines de série.', type: 'Article', duree: '9 min' },
-          { id: 'moto-grandes-marques', titre: 'Les grands constructeurs', resume: 'Marques historiques et écoles nationales de la moto.', type: 'Dossier', duree: '12 min' },
-        ],
-      },
-      {
-        id: 'mecanique',
-        titre: 'Mécanique',
-        contenus: [
-          { id: 'moto-moteurs', titre: 'Les architectures moteur', resume: 'Monocylindre, bicylindre, quatre cylindres : caractère et usages.', type: 'Fiche', duree: '7 min' },
-          { id: 'moto-partie-cycle', titre: 'Transmission et partie-cycle', resume: 'Boîte de vitesses, transmission finale, cadre et suspensions.', type: 'Fiche', duree: '8 min' },
-        ],
-      },
-      {
-        id: 'familles',
-        titre: 'Familles de motos',
-        contenus: [
-          { id: 'moto-familles', titre: 'Roadster, sportive, trail, custom…', resume: 'Les grandes familles de motos et ce qui les distingue.', type: 'Dossier', duree: '10 min' },
-        ],
-      },
-    ],
+    // Collection à interface dédiée : chapitres, articles et catalogue dans assets/data/moto/.
+    gabarit: 'encyclopedie',
+    pied: { illustration: 'assets/img/moto/pied-chouette-moto.svg' },
+    rayonnage: false,
+    sections: sectionsDepuisCollection(COLLECTION_MOTO),
+    extraRecherche: entreesRechercheModeles(COLLECTION_MOTO, 'Moto'),
   },
   {
     slug: 'avion',
@@ -218,6 +209,9 @@ export function validerCategories(list, nomsIcones = null) {
       if (t[k] !== undefined && !COULEUR.test(t[k])) erreurs.push(`${ref} : theme.${k} invalide (format #rrggbb attendu)`);
     });
     if (t.feuille !== undefined && !/^themes\/[a-z0-9-]+\.css$/.test(t.feuille)) erreurs.push(`${ref} : theme.feuille invalide (chemin themes/<nom>.css attendu)`);
+    if (c.gabarit !== undefined && !GABARITS.includes(c.gabarit)) erreurs.push(`${ref} : gabarit inconnu « ${c.gabarit} »`);
+    if (c.pied !== undefined && !/^assets\/img\/[a-z0-9/-]+\.(svg|webp|png)$/.test(c.pied?.illustration ?? '')) erreurs.push(`${ref} : pied.illustration invalide (image locale assets/img/… attendue)`);
+    if (c.rayonnage !== undefined && typeof c.rayonnage !== 'boolean') erreurs.push(`${ref} : rayonnage doit valoir true ou false`);
     if (!Array.isArray(c.sections)) erreurs.push(`${ref} : sections doit être un tableau`);
     (c.sections ?? []).forEach(s => {
       if (!IDENTIFIANT.test(s.id ?? '')) erreurs.push(`${ref} : id de rubrique invalide « ${s.id} » (minuscules, chiffres, tirets)`);

@@ -39,6 +39,15 @@ test('validerCategories refuse ce qui pourrait injecter du code dans les pages',
   assert.deepEqual(validerCategories([{ ...base, theme: { feuille: 'themes/moto.css' }, sections: [] }], NOMS_ICONES), [], 'feuille locale acceptée');
 });
 
+test('validerCategories contrôle le gabarit, l’illustration du pied de page et le rayonnage', () => {
+  const base = { slug: 'c', titre: 'C', couleur: '#123456', icone: 'globe', etagere: 1, ordre: 1, sections: [] };
+  assert.deepEqual(validerCategories([{ ...base, gabarit: 'encyclopedie', pied: { illustration: 'assets/img/moto/pied.svg' }, rayonnage: false }], NOMS_ICONES), []);
+  const e = validerCategories([{ ...base, gabarit: 'inconnu', pied: { illustration: 'https://x/y.svg' }, rayonnage: 'non' }], NOMS_ICONES);
+  assert.ok(e.some(x => x.includes('gabarit')), 'gabarit');
+  assert.ok(e.some(x => x.includes('pied.illustration')), 'illustration');
+  assert.ok(e.some(x => x.includes('rayonnage')), 'rayonnage');
+});
+
 test('getCategorie retrouve une catégorie ou renvoie null', () => {
   assert.equal(getCategorie('moto').titre, 'Moto');
   assert.equal(getCategorie('militaire').titre, 'Équipement militaire et armes');
