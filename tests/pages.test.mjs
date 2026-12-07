@@ -60,3 +60,19 @@ test('pages du livre : six faces, sommaire complet, texte échappé', () => {
   assert.ok(!pageTitre.includes('<b>&</b>'));
   assert.ok(pageTitre.includes('Avions &lt;b&gt;&amp;&lt;/b&gt; co'));
 });
+
+test('sommaire du livre : les fiches sont listées si elles tiennent, sinon les chapitres seuls', () => {
+  const fiches = sommaire => (sommaire.match(/class="est-fiche"/g) ?? []).length;
+  // Grille réelle du livre (20 lignes, quelle que soit la taille) : 17 lignes pour la liste.
+  const grille = { cpl: 36, lignes: 20 };
+  for (const slug of ['avion', 'militaire', 'musique']) {
+    const cat = CATEGORIES.find(c => c.slug === slug);
+    const total = cat.sections.reduce((n, s) => n + s.contenus.length, 0);
+    assert.equal(fiches(pagesDuLivre(cat, grille).faces[5]), total, `${slug} : fiches conservées`);
+  }
+  const moto = CATEGORIES.find(c => c.slug === 'moto');
+  const sommaire = pagesDuLivre(moto, grille).faces[5];
+  assert.equal(fiches(sommaire), 0);
+  moto.sections.forEach(s => assert.ok(sommaire.includes(s.titre.replace(/'/g, '&#39;')), `sommaire : ${s.titre}`));
+  assert.ok(fiches(pagesDuLivre(moto, { cpl: 36, lignes: 30 }).faces[5]) > 0, 'grande page : fiches listées');
+});

@@ -159,11 +159,17 @@ export function pagesDuLivre(cat, { cpl, lignes, iconeHTML = '', logo = 'assets/
     <em>« Omnis, une bibliothèque pour tous les savoirs. »</em>
   </div>`;
 
+  // Le titre « Sommaire » prend 3 lignes ; une entrée de chapitre en prend 1,35 (marge
+  // au-dessus), une fiche 1. Si les fiches ne tiennent pas toutes, seuls les chapitres sont listés.
+  const sections = cat.sections ?? [];
+  const nbFiches = sections.reduce((n, s) => n + (s.contenus?.length ?? 0), 0);
+  const nbEntrees = 1 + sections.length + (debuts.note !== undefined ? 1 : 0);
+  const avecFiches = nbEntrees * 1.35 + nbFiches <= lignes - 3;
   const lignesSommaire = [`<li><span>Avant-propos</span><i></i><span>${numeroDe(debuts['avant-propos'] ?? 0)}</span></li>`];
-  (cat.sections ?? []).forEach((s, i) => {
+  sections.forEach((s, i) => {
     const page = debuts[s.id];
     lignesSommaire.push(`<li><span><em>${romain(i + 1)}.</em> ${echapper(s.titre)}</span><i></i><span>${page === undefined ? '—' : numeroDe(page)}</span></li>`);
-    (s.contenus ?? []).forEach(c => lignesSommaire.push(`<li class="est-fiche"><span>${echapper(c.titre)}</span></li>`));
+    if (avecFiches) (s.contenus ?? []).forEach(c => lignesSommaire.push(`<li class="est-fiche"><span>${echapper(c.titre)}</span></li>`));
   });
   if (debuts.note !== undefined) lignesSommaire.push(`<li><span>Note de l'éditeur</span><i></i><span>${numeroDe(debuts.note)}</span></li>`);
   const sommaire = `<div class="page-livre page-livre--sommaire">

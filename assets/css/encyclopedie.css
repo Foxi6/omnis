@@ -22,6 +22,8 @@
 .enc[data-vue='catalogue'] .enc-grille { grid-template-columns: minmax(0, 1fr); }
 .enc[data-vue='catalogue'] .enc-sommaire { display: none; }
 .enc-contenu { min-width: 0; container-type: inline-size; }
+/* L'attribut hidden l'emporte sur les display du style commun (voisines, crédits, listes). */
+.enc [hidden] { display: none !important; }
 
 /* ---------- Sommaire ---------- */
 .enc-sommaire { position: sticky; top: 92px; }
@@ -197,7 +199,6 @@
 /* ---------- Catalogue : filtres et modèles | moto et galerie | fiche technique ---------- */
 .enc-retour--sommaire { margin-bottom: 1.4rem; }
 .enc[data-vue='catalogue'] .enc-grille { width: min(1400px, 100% - 2 * var(--marge)); }
-.cat-fam [hidden] { display: none !important; }
 .cat-fam h1 { font-size: clamp(1.9rem, 3.8vw, 2.7rem); }
 .cat-fam__entete { margin-bottom: clamp(1.6rem, 3vw, 2.4rem); }
 .cat-fam__grille {

@@ -2,7 +2,8 @@
 
 Chaque catégorie aura plus tard sa propre direction artistique. Le gabarit
 `categorie.html` reste commun (navigation, typographies, recherche, accès à la
-bibliothèque) ; seule l'apparence change.
+bibliothèque) ; seule l'apparence change. Une collection peut aussi adopter un
+**gabarit** complet, comme Moto (voir plus bas).
 
 ## Trois niveaux de personnalisation
 
@@ -40,3 +41,47 @@ bibliothèque) ; seule l'apparence change.
 | `.fiche` | une fiche de contenu |
 | `.cat-voisines` | précédente / suivante |
 | `.autres` | autres collections (mini-livres) |
+
+## Gabarit « encyclopédie » (collection Moto)
+
+Une collection présentée comme un beau livre : sommaire de chapitres, cartes, articles et,
+au besoin, un catalogue de modèles avec filtres, galerie et fiches techniques. Le code est
+générique (`assets/js/gabarits/encyclopedie.js`, `assets/css/encyclopedie.css`) ; tout ce
+qui est propre à une collection vit dans ses données et sa feuille de thème.
+
+### Adopter le gabarit pour une autre collection
+
+1. **Données** : créer `assets/data/<slug>/index.js` sur le modèle de `assets/data/moto/`.
+   Il exporte `COLLECTION` (`entete: { photo }`, `chapitres`, `articles` ; pour un
+   catalogue, `constructeurs`, `types`, `modeles`) et `chargerDetails()`, qui renvoie
+   `{ fiches, photos }` (chargés à la demande). Un chapitre avec `vue: 'catalogue'` ouvre
+   le catalogue ; les autres listent leurs articles.
+2. **`assets/js/data.js`**, dans le bloc de la collection :
+
+   ```js
+   gabarit: 'encyclopedie',
+   sections: sectionsDepuisCollection(COLLECTION_X),          // livre 3D et recherche
+   extraRecherche: entreesRechercheModeles(COLLECTION_X, 'X'), // facultatif : modèles
+   pied: { illustration: 'assets/img/<slug>/pied.svg' },       // facultatif : bandeau bas
+   rayonnage: false,                                           // facultatif : sans « Autres collections »
+   ```
+
+3. **Thème** : `themes/<slug>.css` peut définir `--enc-sombre` (fond des photos et
+   encadrés) et `--enc-gris` (filets) sur `body[data-category="<slug>"]`, en plus des
+   couleurs `--cat-*` de `data.js`.
+4. `npm test` puis vérifier la page : si le gabarit ne se charge pas, la collection
+   s'affiche avec la présentation commune.
+
+### Éléments du gabarit
+
+| Classe | Rôle |
+|---|---|
+| `.enc-sommaire` | sommaire des chapitres (repliable sur mobile) |
+| `.enc-entete` | en-tête de la collection (titre, présentation, grande photo) |
+| `.enc-carte` | carte de chapitre sur l'accueil de la collection |
+| `.enc-fiche` | fiche d'article dans un chapitre |
+| `.enc-article` | vue d'un article |
+| `.cat-fam` | catalogue : `.cat-fam__gauche` (filtres, modèles), `.cat-fam__moto`, `.cat-fam__fiche` |
+| `.gal` | galerie photo (flèches, miniatures, légende et crédit) |
+| `.fiche-tech`, `.jauge` | fiche technique et jauges |
+| `.enc-credits` | crédits photographiques repliables |

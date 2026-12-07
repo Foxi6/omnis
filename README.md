@@ -13,12 +13,15 @@ index.html            Accueil (le Parthénon) + transition des portes
 bibliotheque.html     Bibliothèque principale (rayonnages)
 categorie.html        Gabarit commun des catégories (?c=<slug>)
 404.html              Page introuvable
-assets/css/           omnis.css (identité commune) + une feuille par page
+assets/css/           omnis.css (identité commune) + une feuille par page ; encyclopedie.css (gabarit de collection)
 assets/js/            data.js (collections), livre.js (livres), mouvement.js (animation d'ouverture), pages.js (texte imprimé des livres), site.js (navigation, recherche)…
-assets/img/           Images (temple, intérieur, logos)
+assets/js/gabarits/   Gabarits de collection : encyclopedie.js (sommaire, chapitres, articles), catalogue.js, routage.js (ancres)
+assets/js/composants/ Briques des gabarits : galerie, fiche technique, filtres, jauges, photos, collections voisines
+assets/data/<slug>/   Données d'une collection à gabarit (Moto : chapitres, articles, modèles, fiches, photos)
+assets/img/           Images (temple, intérieur, logos) ; assets/img/moto/ : photos Wikimedia Commons et bandeau bas
 assets/fonts/         Cinzel et Inter (auto-hébergées, licence OFL)
 themes/               Feuilles de style propres à chaque catégorie (voir themes/README.md)
-tests/                Tests de la logique (données, recherche)
+tests/                Tests de la logique (données, recherche, livre, filtres, jauges, fiches)
 ```
 
 Aucune dépendance, aucune compilation : ce sont des fichiers statiques.
@@ -36,14 +39,49 @@ la bibliothèque, rubriques et contenus.
   `engrenage`, `globe`, `livre`, `boussole`, `flambeau`, `laurier` (voir `assets/js/icones.js`).
 - Les titres longs passent à la ligne entre les mots sur la tranche du livre.
 - Vérifier les données : `npm test` (ou `node --test tests/`).
+- La collection **Moto** utilise le gabarit `encyclopedie` : ses chapitres, articles et
+  modèles sont dans `assets/data/moto/` (voir ci-dessous). Ses rubriques du livre 3D et ses
+  entrées de recherche en sont tirées automatiquement.
 
 Les livres se rangent automatiquement : livres décoratifs ajoutés pour remplir les
 étagères, nouvelles étagères créées si besoin, disposition adaptée au mobile.
 
+## Collection Moto : chapitres, articles et catalogue
+
+La page Moto est un beau livre : sommaire des cinq chapitres à gauche, contenu au centre
+qui change sans quitter la page. Les vues suivent l'ancre de l'adresse (le bouton Retour
+fonctionne) : `#chapitre-<id>`, `#<id-article>`, `#famille`, `#famille/<id-modèle>`.
+Les fichiers de `assets/data/moto/` documentent chacun leurs champs en tête.
+
+- **Chapitre ou article** : `chapitres.js` et `articles.js`. Un article garde
+  `demo: true` tant qu'il n'est pas rédigé (marqué « démo » sur la page).
+- **Ajouter un modèle** au catalogue « Famille des motos » :
+  1. `modeles.js` : un objet `{ id, nom, constructeur, type, generation, annees: { debut, fin },
+     miniature, vues }` (`fin: null` si la moto est toujours produite). Le constructeur et
+     le type doivent exister dans `constructeurs.js` et `types.js` (les filtres se
+     mettent à jour seuls).
+  2. Ses photos dans `photos.js` (ci-dessous), une clé par vue : `profil-gauche`,
+     `profil-droit`, `avant`, `arriere`, `trois-quarts`. Seules les vues fournies sont
+     affichées ; deux vues suffisent.
+  3. Sa fiche dans `fiches-techniques.js`, sous le même `id`.
+  4. `npm test` : `validerCollection` signale un identifiant inconnu, une photo non déclarée, une fiche ou une source manquante.
+- **Ajouter une photo** : choisir une photo sous licence libre (Wikimedia Commons), l'exporter
+  en WebP sans métadonnées à 400, 800 et 1600 px de large, nommées
+  `<fichier>-<largeur>.webp` (ex. `assets/img/moto/modeles/<id>/profil-gauche-800.webp`),
+  puis la déclarer dans `photos.js` avec `fichier`, `largeurs`, `alt`, `auteur`,
+  `licence`, `licenceUrl` et `source` (page Commons). Auteur et licence sont affichés
+  dans la légende et les crédits : ils sont obligatoires.
+- **Ajouter une fiche technique** : aucune valeur inventée. Chaque valeur vient d'une
+  source citée (`sources`, avec la date du relevé `releve`) ; une valeur introuvable est
+  omise et s'affiche « Non renseigné ». Les jauges situent chaque valeur entre la plus
+  petite et la plus grande du catalogue ; les poids ne sont comparés qu'entre motos pesées
+  de la même façon (`mesure`). « À retenir » (`aRetenir`) résume la moto en quelques phrases.
+
 ## Personnaliser une catégorie
 
 Voir [`themes/README.md`](themes/README.md) : couleurs dans `data.js`, feuille
-`themes/<slug>.css` chargée automatiquement, ciblage par `body[data-category]`.
+`themes/<slug>.css` chargée automatiquement, ciblage par `body[data-category]`, et
+comment une autre collection adopte le gabarit `encyclopedie` de Moto.
 
 ## Remplacer les illustrations
 
