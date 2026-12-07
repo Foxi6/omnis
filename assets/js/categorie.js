@@ -2,6 +2,8 @@
  * OMNIS — gabarit de page catégorie.
  * Lit ?c=<slug>, applique le thème de la catégorie (variables --cat-*, feuille dédiée,
  * attribut data-category) et rend l'en-tête, le sommaire, les fiches et la navigation.
+ * Une collection qui déclare un gabarit (data.js, champ « gabarit ») confie son contenu
+ * central à assets/js/gabarits/<nom>.js ; les bandeaux haut et bas restent ceux de la page.
  */
 import { initSite } from './site.js';
 import { CATEGORIES, CONTENUS_EXEMPLES, getCategorie, voisines, categoriesOrdonnees } from './data.js';
@@ -9,6 +11,11 @@ import { icone } from './icones.js';
 import { creerDos, brancherLivres, ajusterTitres } from './livre.js';
 
 initSite();
+
+/** Gabarits de collection, chargés à la demande (noms acceptés : GABARITS dans data.js). */
+const CHARGEURS_GABARITS = {
+  encyclopedie: () => import('./gabarits/encyclopedie.js'),
+};
 
 const $ = sel => document.querySelector(sel);
 const texte = (sel, valeur) => { const el = $(sel); if (el) el.textContent = valeur; };
@@ -36,11 +43,36 @@ function appliquerTheme(c) {
 }
 
 /* ---------- Rendu ---------- */
-function afficherCategorie(c) {
+async function afficherCategorie(c) {
   appliquerTheme(c);
   document.title = `${c.titre} — OMNIS`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', `${c.titre} : ${c.sousTitre}. ${c.description}`);
+  appliquerPied(c);
 
+  const charger = CHARGEURS_GABARITS[c.gabarit];
+  if (charger) {
+    try {
+      const { afficher } = await charger();
+      await afficher(c, $('[data-categorie]'));
+      return;
+    } catch (e) {
+      // Gabarit injoignable : la collection reste lisible avec la présentation commune.
+      console.error(`Gabarit « ${c.gabarit} » indisponible`, e);
+    }
+  }
+  afficherClassique(c);
+}
+
+/* Bandeau bas propre à la collection (illustration) et rayonnage « Autres collections ». */
+function appliquerPied(c) {
+  const illustration = $('[data-pied-illustration]');
+  if (illustration && c.pied?.illustration) illustration.src = c.pied.illustration;
+  const autres = $('[data-autres-section]');
+  if (autres) autres.hidden = c.rayonnage === false;
+}
+
+/* Présentation commune : en-tête, sommaire, fiches, voisines, autres collections. */
+function afficherClassique(c) {
   texte('[data-cat-fil]', c.titre);
   texte('[data-cat-titre]', c.titre);
   texte('[data-cat-sous-titre]', c.sousTitre ?? '');
@@ -99,7 +131,7 @@ function afficherCategorie(c) {
 
   // Autres collections (mini-livres)
   const autres = $('[data-autres]');
-  for (const o of categoriesOrdonnees(CATEGORIES)) {
+  for (const o of c.rayonnage === false ? [] : categoriesOrdonnees(CATEGORIES)) {
     if (o.slug === c.slug) continue;
     autres.append(creerDos(o, { taille: 'mini' }));
   }
