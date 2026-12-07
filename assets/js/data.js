@@ -22,6 +22,7 @@
  *  - sections    rubriques de la page, chacune avec ses contenus { id, titre, resume, type, duree }
  *  - gabarit     (facultatif) interface dédiée, parmi GABARITS ; ses données vivent dans assets/data/<slug>/
  *  - pied        (facultatif) { illustration } : image du bandeau bas propre à la collection
+ *                  (chouette sur l'objet de la collection, assets/img/pieds/<slug>.webp)
  *  - rayonnage   (facultatif) false pour masquer « Autres collections » en bas de page
  *  - extraRecherche (facultatif) entrées de recherche supplémentaires { titre, contexte, ancre, texte }
  */
@@ -48,10 +49,11 @@ export const CATEGORIES = [
     icone: 'moto',
     etagere: 1,
     ordre: 1,
-    theme: { ...theme('#6b1f26'), feuille: 'themes/moto.css' },
+    // Page sombre : le papier (fond de page, voile d'arrivée, fin de l'ouverture du livre) est bleu nuit.
+    theme: { ...theme('#6b1f26'), papier: '#0b0f14', feuille: 'themes/moto.css' },
     // Collection à interface dédiée : chapitres, articles et catalogue dans assets/data/moto/.
     gabarit: 'encyclopedie',
-    pied: { illustration: 'assets/img/moto/pied-chouette-moto.svg' },
+    pied: { illustration: 'assets/img/pieds/moto.webp' },
     rayonnage: false,
     sections: sectionsDepuisCollection(COLLECTION_MOTO),
     extraRecherche: entreesRechercheModeles(COLLECTION_MOTO, 'Moto'),
@@ -67,6 +69,7 @@ export const CATEGORIES = [
     etagere: 1,
     ordre: 2,
     theme: theme('#1d3354'),
+    pied: { illustration: 'assets/img/pieds/avion.webp' },
     sections: [
       {
         id: 'histoire',
@@ -104,6 +107,7 @@ export const CATEGORIES = [
     etagere: 2,
     ordre: 1,
     theme: theme('#3a4530'),
+    pied: { illustration: 'assets/img/pieds/militaire.webp' },
     sections: [
       {
         id: 'antiquite',
@@ -141,6 +145,7 @@ export const CATEGORIES = [
     etagere: 2,
     ordre: 2,
     theme: theme('#3c2452'),
+    pied: { illustration: 'assets/img/pieds/musique.webp' },
     sections: [
       {
         id: 'familles',

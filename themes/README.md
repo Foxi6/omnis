@@ -62,13 +62,17 @@ qui est propre à une collection vit dans ses données et sa feuille de thème.
    gabarit: 'encyclopedie',
    sections: sectionsDepuisCollection(COLLECTION_X),          // livre 3D et recherche
    extraRecherche: entreesRechercheModeles(COLLECTION_X, 'X'), // facultatif : modèles
-   pied: { illustration: 'assets/img/<slug>/pied.svg' },       // facultatif : bandeau bas
+   pied: { illustration: 'assets/img/pieds/<slug>.webp' },     // logo du bandeau bas
    rayonnage: false,                                           // facultatif : sans « Autres collections »
    ```
 
 3. **Thème** : `themes/<slug>.css` peut définir `--enc-sombre` (fond des photos et
    encadrés) et `--enc-gris` (filets) sur `body[data-category="<slug>"]`, en plus des
-   couleurs `--cat-*` de `data.js`.
+   couleurs `--cat-*` de `data.js`. Pour une page sombre, il redéfinit sur
+   `body[data-category="<slug>"] .enc` les couleurs du gabarit (`--enc-texte`,
+   `--enc-titre`, `--enc-libelle`, `--enc-accent`, `--enc-filet`, `--enc-carte`,
+   `--enc-panneau`, `--enc-inverse-fond`…, liste au début de `encyclopedie.css`) et
+   met un `papier` sombre dans `data.js` (voir `themes/moto.css`).
 4. `npm test` puis vérifier la page : si le gabarit ne se charge pas, la collection
    s'affiche avec la présentation commune.
 

@@ -67,7 +67,14 @@ async function afficherCategorie(c) {
 /* Bandeau bas propre à la collection (illustration) et rayonnage « Autres collections ». */
 function appliquerPied(c) {
   const illustration = $('[data-pied-illustration]');
-  if (illustration && c.pied?.illustration) illustration.src = c.pied.illustration;
+  if (illustration && c.pied?.illustration) {
+    // Proportions propres à chaque illustration : la taille vient de la feuille de style.
+    illustration.removeAttribute('width');
+    illustration.removeAttribute('height');
+    illustration.classList.add('pied__illustration');
+    illustration.src = c.pied.illustration;
+    illustration.alt = `OMNIS — ${c.titre}`;
+  }
   const autres = $('[data-autres-section]');
   if (autres) autres.hidden = c.rayonnage === false;
 }

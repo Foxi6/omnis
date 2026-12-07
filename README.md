@@ -18,7 +18,7 @@ assets/js/            data.js (collections), livre.js (livres), mouvement.js (an
 assets/js/gabarits/   Gabarits de collection : encyclopedie.js (sommaire, chapitres, articles), catalogue.js, routage.js (ancres)
 assets/js/composants/ Briques des gabarits : galerie, fiche technique, filtres, jauges, photos, collections voisines
 assets/data/<slug>/   Données d'une collection à gabarit (Moto : chapitres, articles, modèles, fiches, photos)
-assets/img/           Images (temple, intérieur, logos) ; assets/img/moto/ : photos Wikimedia Commons et bandeau bas
+assets/img/           Images (temple, intérieur, logos) ; assets/img/moto/ : photos Wikimedia Commons ; assets/img/pieds/ : logo du bandeau bas de chaque collection
 assets/fonts/         Cinzel et Inter (auto-hébergées, licence OFL)
 themes/               Feuilles de style propres à chaque catégorie (voir themes/README.md)
 tests/                Tests de la logique (données, recherche, livre, filtres, jauges, fiches)

@@ -1,26 +1,80 @@
 /* ==========================================================================
    OMNIS · Moto — direction artistique de la collection Moto
-   Beau livre, photographie réaliste. Palette : bleu nuit #101923, or antique #C5A16B,
+   Beau livre sombre, photographie réaliste. Palette : bleu nuit #101923, or antique #C5A16B,
    ivoire #F2EBDD, bordeaux #6B1F26 (data.js) ; noir graphite et gris métallique ici.
+   Page sombre : colonnes latérales bleu nuit (papier #0b0f14, data.js), zone centrale
+   graphite d'un ton plus claire, texte ivoire, titres et étiquettes or.
    ========================================================================== */
 
 body[data-category="moto"] {
   --enc-sombre: #17191C; /* noir graphite : fonds des photos, encadrés */
   --enc-gris: #777B80;   /* gris métallique : filets et repères secondaires */
+  color: rgba(242, 235, 221, .86);
+  color-scheme: dark;
 }
 
-/* Filet métallique sous le grand titre, comme une gravure sur un réservoir. */
-body[data-category="moto"] .enc-entete h1 {
-  background: linear-gradient(180deg, var(--cat-encre) 62%, #2b3440);
+body[data-category="moto"] .enc {
+  --enc-texte: rgba(242, 235, 221, .86);
+  --enc-texte-doux: rgba(242, 235, 221, .74);
+  --enc-texte-pale: rgba(242, 235, 221, .58);
+  --enc-titre: #F2EBDD;
+  --enc-libelle: #C5A16B;
+  --enc-accent: #e3c792;
+  --enc-filet: rgba(197, 161, 107, .18);
+  --enc-filet-fort: rgba(197, 161, 107, .38);
+  --enc-carte: #23272d;
+  --enc-panneau: #12171e;
+  --enc-voile: rgba(242, 235, 221, .06);
+  --enc-reflet: rgba(242, 235, 221, .12);
+  --enc-piste: rgba(242, 235, 221, .12);
+  --enc-jauge: #C5A16B;
+  --enc-inverse-fond: #C5A16B;
+  --enc-inverse-texte: #101923;
+  --enc-encart: #3b161b;
+  color: var(--enc-texte);
+}
+
+/* Zone centrale : surface graphite posée entre les deux colonnes nuit. */
+body[data-category="moto"] .enc-contenu {
+  background: #1b1e23;
+  border: 1px solid var(--enc-filet);
+  border-radius: 4px;
+  padding: clamp(1.2rem, 3vw, 2.4rem);
+  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .9);
+}
+/* Colonnes latérales : sommaire et filtres en panneaux nuit. */
+body[data-category="moto"] .enc-sommaire__boite {
+  background: var(--enc-panneau);
+  border: 1px solid var(--enc-filet);
+  border-radius: 4px;
+  padding: 1rem .8rem 1rem 1.1rem;
+}
+body[data-category="moto"] .enc-sommaire__accueil::before,
+body[data-category="moto"] .enc-chap::before { left: calc(-1.1rem + 1px); }
+
+/* Fil d'Ariane, badge démo, voisines : lisibles sur fond sombre. */
+body[data-category="moto"] main .fil-ariane li,
+body[data-category="moto"] main .fil-ariane a { color: var(--enc-texte-doux); }
+body[data-category="moto"] main .fil-ariane a:hover { color: var(--enc-titre); }
+body[data-category="moto"] main .fil-ariane [aria-current='page'] { color: var(--enc-libelle); }
+body[data-category="moto"] main .fil-ariane li + li::before { border-color: var(--enc-libelle); }
+body[data-category="moto"] .enc-demo { border-color: rgba(197, 161, 107, .5); background: rgba(197, 161, 107, .08); }
+body[data-category="moto"] .cat-voisine { background: var(--enc-panneau); border-color: var(--enc-filet); }
+body[data-category="moto"] .cat-voisine:hover { background: #1b1e23; border-color: var(--enc-libelle); }
+body[data-category="moto"] .cat-voisine small { color: var(--enc-libelle); }
+body[data-category="moto"] .cat-voisine strong { color: var(--enc-titre); }
+
+/* Grand titre ivoire qui se dore vers le bas, comme une gravure sur un réservoir. */
+body[data-category="moto"] .enc-entete h1,
+body[data-category="moto"] .cat-fam__nom {
+  background: linear-gradient(180deg, #F2EBDD 55%, #C5A16B);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 body[data-category="moto"] .enc-carte__photo,
 body[data-category="moto"] .enc-entete__photo-cadre,
-body[data-category="moto"] .enc-chapitre__photo-cadre { border-bottom: 2px solid var(--enc-gris); }
-
-/* Catalogue : photos posées sur un fond graphite, filet métallique comme sous les photos. */
+body[data-category="moto"] .enc-chapitre__photo-cadre,
 body[data-category="moto"] .gal__scene { border-bottom: 2px solid var(--enc-gris); }
-body[data-category="moto"] .cat-fam__nom {
-  background: linear-gradient(180deg, var(--cat-encre) 62%, #2b3440);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+
+@media (max-width: 760px) {
+  body[data-category="moto"] .enc-contenu { padding: 1rem .9rem; border-radius: 3px; }
 }

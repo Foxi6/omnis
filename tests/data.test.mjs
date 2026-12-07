@@ -63,3 +63,21 @@ test('voisines donne la précédente et la suivante en boucle, dans l’ordre de
   assert.equal(precedente.slug, ordre[ordre.length - 1]);
   assert.equal(suivante.slug, ordre[1]);
 });
+
+test('chaque collection a sa propre illustration de bas de page (chouette sur son objet)', async () => {
+  const { existsSync } = await import('node:fs');
+  for (const c of CATEGORIES) {
+    assert.equal(c.pied?.illustration, `assets/img/pieds/${c.slug}.webp`, `${c.slug} : illustration`);
+    assert.ok(existsSync(new URL(`../${c.pied.illustration}`, import.meta.url)), `${c.slug} : fichier présent`);
+  }
+});
+
+test('le thème Moto est sombre, y compris son papier (pas de flash clair à l’arrivée)', () => {
+  const moto = CATEGORIES.find(c => c.slug === 'moto');
+  const lum = hex => {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  assert.ok(lum(moto.theme.papier) < 0.02, `papier ${moto.theme.papier} trop clair`);
+  assert.equal(moto.theme.feuille, 'themes/moto.css');
+});
