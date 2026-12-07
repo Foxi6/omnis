@@ -48,7 +48,7 @@ export const CATEGORIES = [
     icone: 'moto',
     etagere: 1,
     ordre: 1,
-    theme: theme('#6b1f26'),
+    theme: { ...theme('#6b1f26'), feuille: 'themes/moto.css' },
     // Collection à interface dédiée : chapitres, articles et catalogue dans assets/data/moto/.
     gabarit: 'encyclopedie',
     pied: { illustration: 'assets/img/moto/pied-chouette-moto.svg' },

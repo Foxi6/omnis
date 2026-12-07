@@ -32,6 +32,8 @@ export function validerCollection(collection, { fiches = {}, photos = {} } = {},
 
   const photoConnue = (cle, ref) => { if (cle && !Object.hasOwn(photos, cle)) erreurs.push(`${ref} : photo inconnue « ${cle} »`); };
 
+  photoConnue(collection.entete?.photo, 'en-tête de la collection');
+
   chapitres.forEach(c => {
     if (!c.titre) erreurs.push(`chapitre « ${c.id} » : titre manquant`);
     photoConnue(c.photo, `chapitre « ${c.id} »`);
@@ -89,6 +91,20 @@ export function sectionsDepuisCollection({ chapitres = [], articles = [] }) {
         .filter(a => a.chapitre === c.id)
         .map(a => ({ id: a.id, titre: a.titre, resume: a.description, type: 'Article', duree: a.duree })),
     }));
+}
+
+/**
+ * Rubriques d'un chapitre pour le sommaire : la n-ième rubrique mène au n-ième article du
+ * chapitre (une fiche par rubrique), celles du catalogue au catalogue, les autres au chapitre.
+ */
+export function rubriquesDuChapitre({ chapitres = [], articles = [] }, idChapitre) {
+  const c = chapitres.find(x => x.id === idChapitre);
+  if (!c) return [];
+  const siens = articles.filter(a => a.chapitre === c.id);
+  return (c.rubriques ?? []).map((titre, i) => ({
+    titre,
+    ancre: c.vue === 'catalogue' ? c.id : siens[i]?.id ?? `chapitre-${c.id}`,
+  }));
 }
 
 /** Entrées de recherche des modèles : chacune ouvre la fiche du modèle dans le catalogue. */

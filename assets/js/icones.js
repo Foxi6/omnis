@@ -37,6 +37,23 @@ function laurier() {
   return `<g>${g}</g><g transform="matrix(-1 0 0 1 64 0)">${g}</g>`;
 }
 
+// Moto de profil, réutilisée par les icônes de chapitre de la collection Moto.
+const MOTO = `<circle cx="14" cy="43" r="9"/><circle cx="50" cy="43" r="9"/>
+        <circle cx="14" cy="43" r="5" stroke-width="1.1"/><circle cx="50" cy="43" r="5" stroke-width="1.1"/>
+        <circle cx="14" cy="43" r="1.8" fill="currentColor" stroke="none"/><circle cx="50" cy="43" r="1.8" fill="currentColor" stroke="none"/>
+        <path d="M4.5 38a10.5 10.5 0 0 1 13-7.5" stroke-width="1.6"/>
+        <path d="M41 36.5a10.5 10.5 0 0 1 13-3" stroke-width="1.6"/>
+        <path d="M14 43l8.5-12.5H30"/>
+        <path d="M18 28.5c3.6-1.9 8.4-1.9 12 0"/>
+        <path d="M29.5 31.5c.8-4.6 10.5-5.6 13.5-1.4l-1.4 3.4H30z" fill="currentColor" stroke="none"/>
+        <path d="M50 43l-7.5-22.5"/>
+        <path d="M38.5 20.5h6.5c1.6 0 2.6-1 2.8-2.4"/>
+        <circle cx="46.5" cy="26" r="2.3" fill="currentColor" stroke="none"/>
+        <path d="M27.5 35h11.5v8H27.5z" fill="currentColor" stroke="none"/>
+        <path d="M30 37.6h6.5M30 40.4h6.5" stroke="#000" stroke-opacity=".45" stroke-width="1.1"/>
+        <path d="M39 38.5l6-9.5"/>
+        <path d="M23.5 47h13l2.5-2.5" stroke-width="1.6"/>`;
+
 const ICONES = {
   sablier: {
     d: `<path d="M15 8h34M15 56h34"/><path d="M18 8v48M46 8v48" stroke-width="1.4"/>
@@ -66,22 +83,27 @@ const ICONES = {
         <path d="M27 21v28M32 21v28M37 21v28" stroke-width="1.3"/>`,
   },
   engrenage: { d: engrenage() },
-  moto: {
-    d: `<circle cx="14" cy="43" r="9"/><circle cx="50" cy="43" r="9"/>
-        <circle cx="14" cy="43" r="5" stroke-width="1.1"/><circle cx="50" cy="43" r="5" stroke-width="1.1"/>
-        <circle cx="14" cy="43" r="1.8" fill="currentColor" stroke="none"/><circle cx="50" cy="43" r="1.8" fill="currentColor" stroke="none"/>
-        <path d="M4.5 38a10.5 10.5 0 0 1 13-7.5" stroke-width="1.6"/>
-        <path d="M41 36.5a10.5 10.5 0 0 1 13-3" stroke-width="1.6"/>
-        <path d="M14 43l8.5-12.5H30"/>
-        <path d="M18 28.5c3.6-1.9 8.4-1.9 12 0"/>
-        <path d="M29.5 31.5c.8-4.6 10.5-5.6 13.5-1.4l-1.4 3.4H30z" fill="currentColor" stroke="none"/>
-        <path d="M50 43l-7.5-22.5"/>
-        <path d="M38.5 20.5h6.5c1.6 0 2.6-1 2.8-2.4"/>
-        <circle cx="46.5" cy="26" r="2.3" fill="currentColor" stroke="none"/>
-        <path d="M27.5 35h11.5v8H27.5z" fill="currentColor" stroke="none"/>
-        <path d="M30 37.6h6.5M30 40.4h6.5" stroke="#000" stroke-opacity=".45" stroke-width="1.1"/>
-        <path d="M39 38.5l6-9.5"/>
-        <path d="M23.5 47h13l2.5-2.5" stroke-width="1.6"/>`,
+  moto: { d: MOTO },
+  // Chapitres de la collection Moto
+  'moto-question': {
+    d: `<g transform="translate(7.4 17.4) scale(.78)">${MOTO}</g>
+        <path d="M25.5 10.5c0-3.9 2.9-6.5 6.5-6.5s6.5 2.6 6.5 6.5c0 5-6.5 5.4-6.5 10.6"/>
+        <circle cx="32" cy="25.6" r="1.7" fill="currentColor" stroke="none"/>`,
+  },
+  route: {
+    d: `<path d="M9 58L27 9M55 58L37 9"/>
+        <path d="M18 9h28" stroke-width="1.2"/>
+        <path d="M32 57v-7M32 45v-5.5M32 35.5v-4.2M32 27.5v-3.2M32 20.5v-2.4M32 15v-1.6" stroke-width="2.4"/>
+        <path d="M49 40l4-1.5 1 8.5-4 1z" stroke-width="1.3"/>`,
+  },
+  drapeau: {
+    d: `<path d="M14 7v51"/><circle cx="14" cy="5.5" r="2" fill="currentColor" stroke="none"/>
+        <path d="M14 9h38v24H14"/>
+        <path d="M14 9h9.5v8H14zM33 9h9.5v8H33zM23.5 17H33v8h-9.5zM42.5 17H52v8h-9.5zM14 25h9.5v8H14zM33 25h9.5v8H33z" fill="currentColor" stroke="none"/>`,
+  },
+  motos: {
+    d: `<g transform="translate(2 4.4) scale(.55)" opacity=".6">${MOTO}</g>
+        <g transform="translate(11.2 20.6) scale(.72)">${MOTO}</g>`,
   },
   avion: {
     d: `<path d="M32 5c2.3 0 3.3 3.2 3.3 6.4V23l19.2 11.2v5.2l-19.2-5.4v11.4l6.2 4.6v3.6L32 51l-9.5 2.6V50l6.2-4.6V34L9.5 39.4v-5.2L28.7 23V11.4C28.7 8.2 29.7 5 32 5z"/>

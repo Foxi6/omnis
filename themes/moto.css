@@ -1,0 +1,19 @@
+/* ==========================================================================
+   OMNIS · Moto — direction artistique de la collection Moto
+   Beau livre, photographie réaliste. Palette : bleu nuit #101923, or antique #C5A16B,
+   ivoire #F2EBDD, bordeaux #6B1F26 (data.js) ; noir graphite et gris métallique ici.
+   ========================================================================== */
+
+body[data-category="moto"] {
+  --enc-sombre: #17191C; /* noir graphite : fonds des photos, encadrés */
+  --enc-gris: #777B80;   /* gris métallique : filets et repères secondaires */
+}
+
+/* Filet métallique sous le grand titre, comme une gravure sur un réservoir. */
+body[data-category="moto"] .enc-entete h1 {
+  background: linear-gradient(180deg, var(--cat-encre) 62%, #2b3440);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+body[data-category="moto"] .enc-carte__photo,
+body[data-category="moto"] .enc-entete__photo-cadre,
+body[data-category="moto"] .enc-chapitre__photo-cadre { border-bottom: 2px solid var(--enc-gris); }

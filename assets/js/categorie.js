@@ -6,9 +6,10 @@
  * central à assets/js/gabarits/<nom>.js ; les bandeaux haut et bas restent ceux de la page.
  */
 import { initSite } from './site.js';
-import { CATEGORIES, CONTENUS_EXEMPLES, getCategorie, voisines, categoriesOrdonnees } from './data.js';
+import { CATEGORIES, CONTENUS_EXEMPLES, getCategorie, categoriesOrdonnees } from './data.js';
 import { icone } from './icones.js';
 import { creerDos, brancherLivres, ajusterTitres } from './livre.js';
+import { remplirVoisines } from './composants/voisines.js';
 
 initSite();
 
@@ -119,15 +120,7 @@ function afficherClassique(c) {
   });
 
   // Précédente / suivante
-  const { precedente, suivante } = voisines(c.slug);
-  const lienVoisin = (v, sens) => v ? `
-    <a class="cat-voisine cat-voisine--${sens}" href="categorie.html?c=${encodeURIComponent(v.slug)}" style="--cuir:${v.couleur}">
-      <span class="cat-voisine__cuir">${icone(v.icone)}</span>
-      <span><small>${sens === 'prec' ? 'Collection précédente' : 'Collection suivante'}</small><strong></strong></span>
-    </a>` : '';
-  const nav = $('[data-voisines]');
-  nav.innerHTML = lienVoisin(precedente, 'prec') + lienVoisin(suivante, 'suiv');
-  nav.querySelectorAll('.cat-voisine strong').forEach((el, i) => { el.textContent = [precedente, suivante][i].titre; });
+  remplirVoisines($('[data-voisines]'), c.slug);
 
   // Autres collections (mini-livres)
   const autres = $('[data-autres]');

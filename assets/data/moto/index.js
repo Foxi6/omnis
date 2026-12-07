@@ -9,7 +9,13 @@ import { CONSTRUCTEURS } from './constructeurs.js';
 import { TYPES } from './types.js';
 import { MODELES } from './modeles.js';
 
-export const COLLECTION_MOTO = { chapitres: CHAPITRES, articles: ARTICLES, constructeurs: CONSTRUCTEURS, types: TYPES, modeles: MODELES };
+/** En-tête de la collection : grande photo (clé de photos.js). Titre et présentation : data.js. */
+const ENTETE = { photo: 'ambiance-entete' };
+
+export const COLLECTION_MOTO = { entete: ENTETE, chapitres: CHAPITRES, articles: ARTICLES, constructeurs: CONSTRUCTEURS, types: TYPES, modeles: MODELES };
+
+/** Nom générique lu par le gabarit « encyclopédie » (assets/data/<slug>/index.js). */
+export const COLLECTION = COLLECTION_MOTO;
 
 export async function chargerDetails() {
   const [{ FICHES }, { PHOTOS }] = await Promise.all([import('./fiches-techniques.js'), import('./photos.js')]);

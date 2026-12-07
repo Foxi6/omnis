@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { COLLECTION_MOTO, chargerDetails } from '../assets/data/moto/index.js';
-import { validerCollection, sectionsDepuisCollection, entreesRechercheModeles } from '../assets/js/collection.js';
+import { validerCollection, sectionsDepuisCollection, entreesRechercheModeles, rubriquesDuChapitre } from '../assets/js/collection.js';
+import { NOMS_ICONES } from '../assets/js/icones.js';
 
 /* ---------- Mini-collection de référence (valide) ---------- */
 const mini = () => ({
@@ -108,4 +109,32 @@ test('une entrée de recherche par modèle, qui ouvre sa fiche dans le catalogue
     assert.equal(e[i].titre, m.nom);
     assert.ok(e[i].contexte.startsWith('Moto · Famille des motos'));
   });
+});
+
+test('validerCollection détecte une photo d’en-tête inconnue', () => {
+  const c = mini(); c.entete = { photo: 'p404' };
+  assert.ok(validerCollection(c, miniDetails()).some(e => e.includes('en-tête') && e.includes('photo inconnue')));
+});
+
+test('la collection Moto a une photo d’en-tête', () => {
+  assert.equal(COLLECTION_MOTO.entete?.photo, 'ambiance-entete');
+});
+
+test('chaque chapitre de la collection Moto a une icône dessinée', () => {
+  COLLECTION_MOTO.chapitres.forEach(c => assert.ok(NOMS_ICONES.includes(c.icone), `${c.id} : icône « ${c.icone} »`));
+});
+
+test('rubriquesDuChapitre : chaque rubrique mène à l’article correspondant, dans l’ordre', () => {
+  assert.deepEqual(rubriquesDuChapitre(COLLECTION_MOTO, 'histoire'), [
+    { titre: 'Les origines', ancre: 'histoire-origines' },
+    { titre: 'Les grandes périodes', ancre: 'histoire-periodes' },
+    { titre: "L'évolution des motocyclettes", ancre: 'histoire-evolution' },
+  ]);
+});
+
+test('rubriquesDuChapitre : les rubriques du catalogue mènent au catalogue ; sans article, au chapitre', () => {
+  assert.ok(rubriquesDuChapitre(COLLECTION_MOTO, 'famille').every(r => r.ancre === 'famille'));
+  const c = mini(); c.chapitres[0].rubriques = ['x', 'y'];
+  assert.deepEqual(rubriquesDuChapitre(c, 'a'), [{ titre: 'x', ancre: 'art' }, { titre: 'y', ancre: 'chapitre-a' }]);
+  assert.deepEqual(rubriquesDuChapitre(c, 'inconnu'), []);
 });
