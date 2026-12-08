@@ -55,7 +55,7 @@ signalé et sera sourcé au relevé de sa gamme (fiches : Moto-Planète et Wikip
 | RT | bmw-r-1250-rt | R 1250 RT | boxer ShiftCam | 2018–2024 | gt | [de](https://de.wikipedia.org/wiki/BMW_R_1250_RT) |
 | RT | bmw-r-1200-rt-k52 | R 1200 RT | K52 · refroidissement liquide | 2014–2018 | gt | [de](https://de.wikipedia.org/wiki/BMW_R_1200_RT_K52) · [en](https://en.wikipedia.org/wiki/BMW_R1200RT) |
 | RT | bmw-r-1200-rt-k26 | R 1200 RT | K26 · air et huile | 2005–2013 | gt | [de](https://de.wikipedia.org/wiki/BMW_R_1200_RT) · [en](https://en.wikipedia.org/wiki/BMW_R1200RT) |
-| RT | bmw-r-1150-rt | R 1150 RT | boxer air et huile | 2001–2004 | gt | [de](https://de.wikipedia.org/wiki/BMW_R_1150_RT) · [en](https://en.wikipedia.org/wiki/BMW_R1150RT) — en : 2001–2005 |
+| RT | bmw-r-1150-rt | R 1150 RT | boxer air et huile | 2001–2004 | gt | [de](https://de.wikipedia.org/wiki/BMW_R_1150_RT) · [en](https://en.wikipedia.org/wiki/BMW_R1150RT) — en : 2001–2005 ; dernière année au catalogue Moto-Planète : 2004 |
 | RT | bmw-r-1100-rt | R 1100 RT | boxer air et huile | 1995–2001 | gt | [de](https://de.wikipedia.org/wiki/BMW_R_1100_RT) · [en](https://en.wikipedia.org/wiki/BMW_R1100RT) |
 | K | bmw-k-1600-grand-america | K 1600 Grand America | 6 cylindres 1 649 cm³ | 2018– | gt | [de](https://de.wikipedia.org/wiki/BMW_K_1600_GT) · [en](https://en.wikipedia.org/wiki/BMW_K1600) — présentée en novembre 2017 |
 | K | bmw-k-1600-b | K 1600 B | 6 cylindres 1 649 cm³ | 2017– | gt | [de](https://de.wikipedia.org/wiki/BMW_K_1600_GT) · [en](https://en.wikipedia.org/wiki/BMW_K1600) — présentée en mars 2017 |

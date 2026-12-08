@@ -11,5 +11,6 @@
  */
 import { MODELES_GS } from './modeles/gs.js';
 import { MODELES_R } from './modeles/r.js';
+import { MODELES_RT } from './modeles/rt.js';
 
-export const MODELES = [...MODELES_GS, ...MODELES_R];
+export const MODELES = [...MODELES_GS, ...MODELES_R, ...MODELES_RT];

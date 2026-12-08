@@ -17,5 +17,6 @@
  */
 import { FICHES_GS } from './fiches/gs.js';
 import { FICHES_R } from './fiches/r.js';
+import { FICHES_RT } from './fiches/rt.js';
 
-export const FICHES = { ...FICHES_GS, ...FICHES_R };
+export const FICHES = { ...FICHES_GS, ...FICHES_R, ...FICHES_RT };

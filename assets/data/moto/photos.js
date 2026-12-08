@@ -13,5 +13,6 @@
  */
 import { PHOTOS_GS } from './photos/gs.js';
 import { PHOTOS_R } from './photos/r.js';
+import { PHOTOS_RT } from './photos/rt.js';
 
-export const PHOTOS = { ...PHOTOS_GS, ...PHOTOS_R };
+export const PHOTOS = { ...PHOTOS_GS, ...PHOTOS_R, ...PHOTOS_RT };
