@@ -128,6 +128,25 @@
 .enc figcaption a, .enc-credits a { color: inherit; text-underline-offset: 2px; }
 .enc figcaption a:hover, .enc-credits a:hover { color: var(--enc-titre); }
 
+/* ---------- Emplacement sans photo : cadre graphite et icône discrète ---------- */
+.enc-sans-photo {
+  display: grid; place-items: center; align-content: center; gap: .6rem; width: 100%; height: 100%;
+  background: radial-gradient(circle at 30% 25%, #2a2d32, var(--enc-sombre-c)); color: var(--enc-libelle);
+}
+.enc-sans-photo .icone { width: clamp(28px, 16%, 88px); height: auto; aspect-ratio: 1; opacity: .5; display: block; }
+.enc-entete__photo-cadre.enc-sans-photo { aspect-ratio: 16 / 9; }
+.enc-chapitre__photo-cadre.enc-sans-photo { aspect-ratio: 21 / 9; }
+.gal__sans-photo { aspect-ratio: 3 / 2; border-radius: 3px; }
+.gal__sans-photo p { margin: 0; font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--enc-texte-pale); }
+.cat-fam__preparation {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(120px, 220px) minmax(0, 1fr); align-items: center; gap: 1.6rem;
+  padding: 1.4rem; background: var(--enc-panneau); border: 1px solid var(--enc-filet); border-radius: 3px;
+}
+.cat-fam__preparation .enc-sans-photo { aspect-ratio: 4 / 3; border-radius: 2px; }
+.cat-fam__preparation h2 { margin: 0 0 .4rem; font-size: 1.3rem; color: var(--enc-titre); }
+.cat-fam__preparation p { margin: 0; color: var(--enc-texte-doux); }
+@media (max-width: 560px) { .cat-fam__preparation { grid-template-columns: 1fr; } }
+
 /* ---------- Accueil : en-tête ---------- */
 .enc-entete { padding-bottom: clamp(2rem, 4vw, 3rem); }
 .enc-entete h1 {
@@ -347,7 +366,6 @@
 .gal__miniature:hover, .gal__miniature[aria-current] { opacity: 1; }
 .gal__miniature[aria-current] { outline: 2px solid var(--cat-accent); outline-offset: 1px; }
 .gal__miniature:focus-visible { outline: 2px solid var(--enc-accent); outline-offset: 2px; }
-.gal__vide { margin: 0; padding: 3rem 1rem; text-align: center; font-size: .9rem; color: var(--enc-texte-pale); background: var(--enc-carte); border: 1px dashed var(--enc-filet-fort); border-radius: 3px; }
 
 /* Fiche technique */
 .fiche-tech { padding: 1.3rem 1.35rem 1.1rem; background: var(--enc-panneau); border: 1px solid var(--enc-filet); border-top: 3px solid var(--cat-couleur); border-radius: 3px; }

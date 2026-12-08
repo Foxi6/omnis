@@ -82,7 +82,7 @@ export function rendreCatalogue(collection, details, route, { chapitre, demo = t
   const liste = el('ol', { class: 'cat-fam__liste' }, modeles.map(m => {
     const p = photos[m.miniature];
     const a = el('a', { class: 'cat-fam__modele', href: ancreDe({ vue: 'catalogue', chapitre: chapitre.id, modele: m.id }) },
-      el('span', { class: 'cat-fam__vignette' }, p ? Object.assign(creerImage(p, { sizes: '88px' }), { alt: '' }) : null),
+      el('span', { class: 'cat-fam__vignette' }, p ? Object.assign(creerImage(p, { sizes: '88px' }), { alt: '' }) : el('span', { class: 'enc-sans-photo', html: icone('moto') })),
       el('span', { class: 'cat-fam__modele-texte' },
         el('span', { class: 'cat-fam__modele-nom', text: m.nom }),
         el('span', { class: 'cat-fam__modele-gen', text: `${m.generation} · ${periode(m.annees)}` })));
@@ -216,6 +216,16 @@ export function rendreCatalogue(collection, details, route, { chapitre, demo = t
     if (!choisi) return;
     if (choisi.id !== selection) afficherModele(choisi);
     remplacerAncre(choisi);
+  }
+
+  // Catalogue encore vide : un message à la place des filtres, de la moto et de la fiche.
+  if (!modeles.length) {
+    element.querySelector('.cat-fam__grille').replaceChildren(el('div', { class: 'cat-fam__preparation' },
+      el('span', { class: 'enc-sans-photo', 'aria-hidden': 'true', html: icone('motos') }),
+      el('div', {},
+        el('h2', { text: 'Catalogue en préparation' }),
+        el('p', { text: 'Les fiches des motos arrivent gamme par gamme, avec leurs chiffres et leurs sources.' }))));
+    return { element, aller() {} };
   }
 
   majFiltres(filtrerModeles(modeles, criteres));

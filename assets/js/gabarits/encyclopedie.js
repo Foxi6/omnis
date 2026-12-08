@@ -228,9 +228,14 @@ class Encyclopedie {
         : el('a', { href: e.href, text: e.texte })))));
   }
 
-  figure(cle, { classe, tailles, prioritaire = false }) {
+  /** Photo et sa légende ; sans photo, un cadre graphite avec l'icône `nomIcone` (décoratif). */
+  figure(cle, { classe, tailles, prioritaire = false, nomIcone }) {
     const p = this.photos[cle];
-    if (!p) return null;
+    if (!p) {
+      if (!nomIcone) return null;
+      return el('div', { class: classe, 'aria-hidden': 'true' },
+        el('div', { class: `${classe}-cadre enc-sans-photo`, html: icone(nomIcone) }));
+    }
     return el('figure', { class: classe },
       el('div', { class: `${classe}-cadre` }, creerImage(p, { sizes: tailles, prioritaire })),
       el('figcaption', {}, creerCredit(p)));
@@ -247,7 +252,7 @@ class Encyclopedie {
       const p = this.photos[c.photo];
       const catalogue = c.vue === 'catalogue';
       return el('li', { class: `enc-carte${catalogue ? ' enc-carte--catalogue' : ''}` },
-        el('div', { class: 'enc-carte__photo' }, p ? creerImage(p, { sizes: TAILLES_CARTE }) : null),
+        el('div', { class: 'enc-carte__photo' }, p ? creerImage(p, { sizes: TAILLES_CARTE }) : el('span', { class: 'enc-sans-photo', 'aria-hidden': 'true', html: icone(c.icone) })),
         el('div', { class: 'enc-carte__corps' },
           el('p', { class: 'enc-carte__num' }, el('span', { html: icone(c.icone) }), `Chapitre ${num(c.numero)}`),
           el('h3', { class: 'enc-carte__titre' }, el('a', { href: ancreDe({ vue: 'chapitre', chapitre: c.id }), text: c.titre })),
@@ -262,7 +267,7 @@ class Encyclopedie {
         el('h1', { tabindex: '-1', text: this.cat.titre }),
         el('p', { class: 'enc-entete__sous-titre', text: this.cat.sousTitre ?? '' }),
         el('p', { class: 'enc-entete__presentation', text: this.cat.description ?? '' }),
-        this.figure(entete?.photo, { classe: 'enc-entete__photo', tailles: TAILLES_ENTETE, prioritaire: true })),
+        this.figure(entete?.photo, { classe: 'enc-entete__photo', tailles: TAILLES_ENTETE, prioritaire: true, nomIcone: this.cat.icone })),
       el('section', { class: 'enc-chapitres', 'aria-labelledby': 'enc-chapitres-titre' },
         el('h2', { id: 'enc-chapitres-titre', class: 'enc-titre-section', text: 'Les chapitres' }),
         cartes));
@@ -279,7 +284,7 @@ class Encyclopedie {
         el('p', { class: 'enc-chapitre__intro', text: c.introduction }),
         premier ? el('p', { class: 'enc-chapitre__commencer' },
           el('a', { class: 'enc-bouton', href: `#${premier.id}` }, 'Commencer la lecture', el('span', { html: icone('fleche') }))) : null),
-      this.figure(c.photo, { classe: 'enc-chapitre__photo', tailles: TAILLES_ENTETE }),
+      this.figure(c.photo, { classe: 'enc-chapitre__photo', tailles: TAILLES_ENTETE, nomIcone: c.icone }),
       this.suiteChapitres(c));
   }
 

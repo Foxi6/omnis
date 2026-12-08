@@ -35,7 +35,8 @@ export function creerGalerie(conteneur, vues, photos, { nom = '' } = {}) {
   conteneur.replaceChildren(racine);
 
   if (!liste.length) {
-    racine.innerHTML = '<p class="gal__vide">Aucune photo disponible pour ce modèle.</p>';
+    // Aucune photo libre trouvée pour ce modèle : silhouette à la place de la galerie.
+    racine.innerHTML = `<div class="gal__sans-photo enc-sans-photo">${icone('moto')}<p>Photo à venir</p></div>`;
     return { aller() {} };
   }
 
