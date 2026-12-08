@@ -33,8 +33,10 @@ test('un contenu renvoie vers sa catégorie avec une ancre', () => {
 });
 
 test('un modèle de moto se trouve par la recherche et ouvre sa fiche', () => {
-  const r = rechercher(index, 'tracer');
-  assert.ok(r.some(x => x.href.endsWith('#famille/yamaha-tracer-9-gt')), JSON.stringify(r));
+  const moto = CATEGORIES.find(c => c.slug === 'moto');
+  const extra = [{ titre: 'BMW R 1300 GS', contexte: 'Moto · Famille des motos · Trail', ancre: 'famille/bmw-r-1300-gs', texte: 'BMW R 1300 GS BMW Trail Moto' }];
+  const r = rechercher(construireIndex([{ ...moto, extraRecherche: extra }]), '1300 gs');
+  assert.ok(r.some(x => x.href.endsWith('#famille/bmw-r-1300-gs')), JSON.stringify(r));
 });
 
 test('les catégories passent avant les contenus et la limite est respectée', () => {

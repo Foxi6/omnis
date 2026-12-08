@@ -13,7 +13,7 @@ export const VUES = ['profil-gauche', 'profil-droit', 'avant', 'arriere', 'trois
 /** Liste des erreurs d'une collection (tableau vide si tout est cohérent). */
 export function validerCollection(collection, { fiches = {}, photos = {} } = {}, anneeCourante = new Date().getFullYear()) {
   const erreurs = [];
-  const { chapitres = [], articles = [], constructeurs = [], types = [], modeles = [] } = collection;
+  const { chapitres = [], articles = [], constructeurs = [], types = [], gammes = [], modeles = [] } = collection;
 
   const ids = (liste, nom) => {
     const vus = new Set();
@@ -28,6 +28,7 @@ export function validerCollection(collection, { fiches = {}, photos = {} } = {},
   ids(articles, 'article');
   const idsConstructeurs = ids(constructeurs, 'constructeur');
   const idsTypes = ids(types, 'type');
+  const idsGammes = ids(gammes, 'gamme');
   ids(modeles, 'modèle');
 
   const photoConnue = (cle, ref) => { if (cle && !Object.hasOwn(photos, cle)) erreurs.push(`${ref} : photo inconnue « ${cle} »`); };
@@ -47,10 +48,10 @@ export function validerCollection(collection, { fiches = {}, photos = {} } = {},
     const ref = `modèle « ${m.id} »`;
     if (!idsConstructeurs.has(m.constructeur)) erreurs.push(`${ref} : constructeur inconnu « ${m.constructeur} »`);
     if (!idsTypes.has(m.type)) erreurs.push(`${ref} : type inconnu « ${m.type} »`);
+    if (!idsGammes.has(m.gamme)) erreurs.push(`${ref} : gamme inconnue « ${m.gamme} »`);
     const { debut, fin } = m.annees ?? {};
     const finOk = fin === null || (Number.isInteger(fin) && fin >= debut && fin <= anneeCourante);
     if (!Number.isInteger(debut) || debut < 2000 || debut > anneeCourante || !finOk) erreurs.push(`${ref} : années invalides (de 2000 à ${anneeCourante}, fin ≥ début ou null)`);
-    if (!m.miniature) erreurs.push(`${ref} : miniature manquante`);
     photoConnue(m.miniature, ref);
     Object.entries(m.vues ?? {}).forEach(([vue, cle]) => {
       if (!VUES.includes(vue)) erreurs.push(`${ref} : vue inconnue « ${vue} »`);

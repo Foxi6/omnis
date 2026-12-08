@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { COLLECTION_MOTO } from '../assets/data/moto/index.js';
 import { lireRoute, ancreDe } from '../assets/js/gabarits/routage.js';
 
-const c = COLLECTION_MOTO;
+/* Collection Moto avec un modèle de test : le routage ne dépend pas du contenu du catalogue. */
+const c = { ...COLLECTION_MOTO, modeles: [{ id: 'modele-test' }] };
 
 test('sans ancre : accueil de la collection', () => {
   assert.deepEqual(lireRoute('', c), { vue: 'accueil' });
@@ -24,7 +25,9 @@ test('#famille ouvre le catalogue sans modèle choisi', () => {
 });
 
 test('#famille/<modèle> sélectionne le modèle ; un modèle inconnu est ignoré', () => {
-  assert.deepEqual(lireRoute('#famille/honda-cb650r', c), { vue: 'catalogue', chapitre: 'famille', modele: 'honda-cb650r' });
+  assert.deepEqual(lireRoute('#famille/modele-test', c), { vue: 'catalogue', chapitre: 'famille', modele: 'modele-test' });
+  // Ancien lien de partage vers une moto retirée : le catalogue s'ouvre sans modèle choisi.
+  assert.deepEqual(lireRoute('#famille/honda-cb650r', c), { vue: 'catalogue', chapitre: 'famille' });
   assert.deepEqual(lireRoute('#famille/inexistant', c), { vue: 'catalogue', chapitre: 'famille' });
 });
 
@@ -39,7 +42,7 @@ test('une ancre mal encodée ou inconnue ramène à l’accueil sans exception',
 });
 
 test('ancreDe(lireRoute(h)) redonne h pour les ancres valides', () => {
-  ['', '#chapitre-histoire', '#famille', '#famille/honda-cb650r', '#histoire-origines'].forEach(h => {
+  ['', '#chapitre-histoire', '#famille', '#famille/modele-test', '#histoire-origines'].forEach(h => {
     assert.equal(ancreDe(lireRoute(h, c)), h);
   });
 });

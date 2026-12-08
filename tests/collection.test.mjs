@@ -11,7 +11,8 @@ const mini = () => ({
   articles: [{ id: 'art', chapitre: 'a', titre: 'T', description: 'D', duree: '5 min', demo: true }],
   constructeurs: [{ id: 'honda', nom: 'Honda', pays: 'Japon' }],
   types: [{ id: 'roadster', nom: 'Roadster', description: 'd' }],
-  modeles: [{ id: 'm', nom: 'M', constructeur: 'honda', type: 'roadster', generation: 'g', annees: { debut: 2019, fin: null }, miniature: 'p1', vues: { 'profil-gauche': 'p1' } }],
+  gammes: [{ id: 'gs', nom: 'GS', description: 'd' }],
+  modeles: [{ id: 'm', nom: 'M', constructeur: 'honda', type: 'roadster', gamme: 'gs', generation: 'g', annees: { debut: 2019, fin: null }, miniature: 'p1', vues: { 'profil-gauche': 'p1' } }],
 });
 const miniDetails = () => ({
   fiches: { m: { aRetenir: ['x'], sources: [{ titre: 's', url: 'https://exemple.org/fiche' }], releve: '2026-12-07' } },
@@ -33,6 +34,16 @@ test('validerCollection détecte un constructeur, un type ou une photo inconnus'
   assert.ok(e.some(x => x.includes('constructeur inconnu')));
   assert.ok(e.some(x => x.includes('type inconnu')));
   assert.ok(e.some(x => x.includes('photo inconnue')));
+});
+
+test('validerCollection détecte une gamme inconnue', () => {
+  const c = mini(); c.modeles[0].gamme = 'zzz';
+  assert.ok(validerCollection(c, miniDetails()).some(e => e.includes('modèle « m » : gamme inconnue « zzz »')));
+});
+
+test('un modèle sans aucune photo libre reste valide (silhouette « Photo à venir »)', () => {
+  const c = mini(); delete c.modeles[0].miniature; c.modeles[0].vues = {};
+  assert.deepEqual(validerCollection(c, miniDetails()), []);
 });
 
 test('validerCollection exige l’auteur, la licence et la source de chaque photo', () => {
@@ -63,13 +74,20 @@ test('cinq chapitres dans l’ordre du parcours, le dernier ouvre le catalogue',
   assert.equal(COLLECTION_MOTO.chapitres.at(-1).vue, 'catalogue');
 });
 
-test('la collection Moto couvre les neuf marques et les sept types demandés', () => {
-  const marques = COLLECTION_MOTO.constructeurs.map(c => c.id);
-  ['bmw', 'yamaha', 'honda', 'kawasaki', 'suzuki', 'ducati', 'triumph', 'aprilia', 'ktm'].forEach(m => assert.ok(marques.includes(m), m));
+test('la collection Moto ne contient que des BMW, rangées dans les gammes BMW', () => {
+  assert.deepEqual(COLLECTION_MOTO.constructeurs.map(c => c.id), ['bmw']);
+  assert.deepEqual(COLLECTION_MOTO.gammes.map(g => g.id), ['gs', 'r', 'rs', 'rt', 'k', 's-m', 'f', 'g', 'heritage']);
+  COLLECTION_MOTO.gammes.forEach(g => assert.ok(g.nom && g.description, g.id));
   const types = COLLECTION_MOTO.types.map(t => t.id);
-  ['sportive', 'roadster', 'trail', 'gt', 'custom', 'supermotard', 'neo-retro'].forEach(t => assert.ok(types.includes(t), t));
-  const representes = new Set(COLLECTION_MOTO.modeles.map(m => m.constructeur));
-  assert.equal(representes.size, 9, 'chaque marque a au moins un modèle');
+  ['routiere', 'enduro'].forEach(t => assert.ok(types.includes(t), t));
+  COLLECTION_MOTO.modeles.forEach(m => assert.equal(m.constructeur, 'bmw', m.id));
+});
+
+test('les photos de démonstration sont retirées du disque et des données', async () => {
+  const { photos } = await chargerDetails();
+  assert.ok(!existsSync(new URL('../assets/img/moto/ambiance', import.meta.url)), 'dossier ambiance retiré');
+  assert.ok(!Object.keys(photos).some(k => k.startsWith('ambiance-')), 'plus de photo d’ambiance');
+  assert.ok(!COLLECTION_MOTO.modeles.some(m => /yamaha|honda|kawasaki|suzuki|ducati|triumph|aprilia|ktm/.test(m.id)));
 });
 
 test('la collection Moto est valide avec ses photos et ses fiches', async () => {
@@ -83,11 +101,6 @@ test('chaque photo de la collection Moto existe sur le disque dans chacune de se
     .flatMap(p => p.largeurs.map(l => `${p.fichier}-${l}.webp`))
     .filter(chemin => !existsSync(new URL(chemin, racine)));
   assert.deepEqual(manquants, []);
-  assert.ok(Object.keys(photos).length > 0);
-});
-
-test('chaque modèle a au moins deux vues photographiques', () => {
-  COLLECTION_MOTO.modeles.forEach(m => assert.ok(Object.keys(m.vues).length >= 2, m.id));
 });
 
 test('sections dérivées : un chapitre par rubrique documentaire, le catalogue exclu', () => {
@@ -116,8 +129,9 @@ test('validerCollection détecte une photo d’en-tête inconnue', () => {
   assert.ok(validerCollection(c, miniDetails()).some(e => e.includes('en-tête') && e.includes('photo inconnue')));
 });
 
-test('la collection Moto a une photo d’en-tête', () => {
-  assert.equal(COLLECTION_MOTO.entete?.photo, 'ambiance-entete');
+test('ni l’en-tête ni les chapitres n’ont de photo tant qu’aucune photo libre n’est choisie', () => {
+  assert.equal(COLLECTION_MOTO.entete?.photo, undefined);
+  COLLECTION_MOTO.chapitres.forEach(c => assert.equal(c.photo, undefined, c.id));
 });
 
 test('chaque chapitre de la collection Moto a une icône dessinée', () => {
