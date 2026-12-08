@@ -81,9 +81,9 @@ qui est propre à une collection vit dans ses données et sa feuille de thème.
 | Classe | Rôle |
 |---|---|
 | `.enc-sommaire` | sommaire des chapitres (repliable sur mobile) |
+| `.enc-lecture` | colonne de lecture à droite : « Par où commencer », « Dans ce chapitre » (sous le contenu en dessous de 1 200 px) |
 | `.enc-entete` | en-tête de la collection (titre, présentation, grande photo) |
 | `.enc-carte` | carte de chapitre sur l'accueil de la collection |
-| `.enc-fiche` | fiche d'article dans un chapitre |
 | `.enc-article` | vue d'un article |
 | `.cat-fam` | catalogue : `.cat-fam__gauche` (filtres, modèles), `.cat-fam__moto`, `.cat-fam__fiche` |
 | `.gal` | galerie photo (flèches, miniatures, légende et crédit) |

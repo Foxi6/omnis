@@ -15,7 +15,7 @@ categorie.html        Gabarit commun des catégories (?c=<slug>)
 404.html              Page introuvable
 assets/css/           omnis.css (identité commune) + une feuille par page ; encyclopedie.css (gabarit de collection)
 assets/js/            data.js (collections), livre.js (livres), mouvement.js (animation d'ouverture), pages.js (texte imprimé des livres), site.js (navigation, recherche)…
-assets/js/gabarits/   Gabarits de collection : encyclopedie.js (sommaire, chapitres, articles), catalogue.js, routage.js (ancres)
+assets/js/gabarits/   Gabarits de collection : encyclopedie.js (trois colonnes : sommaire, contenu, lecture), lecture.js (colonne de droite), catalogue.js, routage.js (ancres)
 assets/js/composants/ Briques des gabarits : galerie, fiche technique, filtres, jauges, photos, collections voisines
 assets/data/<slug>/   Données d'une collection à gabarit (Moto : chapitres, articles, modèles, fiches, photos)
 assets/img/           Images (temple, intérieur, logos) ; assets/img/moto/ : photos Wikimedia Commons ; assets/img/pieds/ : logo du bandeau bas de chaque collection
