@@ -45,7 +45,7 @@ signalé et sera sourcé au relevé de sa gamme (fiches : Moto-Planète et Wikip
 | RS · S · ST | bmw-r-1300-rs | R 1300 RS | boxer ShiftCam 1 300 cm³ | 2025– | routiere | [de](https://de.wikipedia.org/wiki/BMW_R_1300_RT) |
 | RS · S · ST | bmw-r-1250-rs | R 1250 RS | boxer ShiftCam | 2018–2024 | routiere | [de](https://de.wikipedia.org/wiki/BMW_R_1250_RS) · [en](https://en.wikipedia.org/wiki/BMW_R1250RS) — en : 2018–2023 |
 | RS · S · ST | bmw-r-1200-rs | R 1200 RS | K54 · refroidissement liquide | 2015–2018 | routiere | [de](https://de.wikipedia.org/wiki/BMW_R_1200_RS) · [en](https://en.wikipedia.org/wiki/BMW_R1200RS) |
-| RS · S · ST | bmw-hp2-sport | HP2 Sport | boxer 1 170 cm³ double ACT | 2007–2010 | sportive | [de](https://de.wikipedia.org/wiki/BMW_HP2_Sport) · [en](https://en.wikipedia.org/wiki/BMW_HP2_Sport) — en : 2008–2010 |
+| RS · S · ST | bmw-hp2-sport | HP2 Sport | boxer 1 170 cm³ double ACT | 2008–2010 | sportive | [de](https://de.wikipedia.org/wiki/BMW_HP2_Sport) · [en](https://en.wikipedia.org/wiki/BMW_HP2_Sport) — de : 2007–2010 ; 2008 retenu (en, et première année au catalogue Moto-Planète) |
 | RS · S · ST | bmw-r-1200-s | R 1200 S | boxer air et huile | 2006–2008 | sportive | [de](https://de.wikipedia.org/wiki/BMW_R_1200_S) · [en](https://en.wikipedia.org/wiki/BMW_R1200S) — en : 2006–2007 |
 | RS · S · ST | bmw-r-1200-st | R 1200 ST | boxer air et huile | 2005–2007 | routiere | [de](https://de.wikipedia.org/wiki/BMW_R_1200_ST) · [en](https://en.wikipedia.org/wiki/BMW_R1200ST) |
 | RS · S · ST | bmw-r-1150-rs | R 1150 RS | boxer air et huile | 2001–2005 | routiere | [de](https://de.wikipedia.org/wiki/BMW_R_1150_RS) |

@@ -124,7 +124,7 @@ function versionsDeLaListe(nomGamme) {
 }
 
 /* Gammes déjà relevées : [nom dans la liste, id de gamme, nombre de versions]. */
-const GAMMES_RELEVEES = [['GS', 'gs', 12], ['R', 'r', 9], ['RT', 'rt', 6]];
+const GAMMES_RELEVEES = [['GS', 'gs', 12], ['R', 'r', 9], ['RT', 'rt', 6], ['RS · S · ST', 'rs', 9]];
 for (const [nomGamme, idGamme, nombre] of GAMMES_RELEVEES) {
   test(`chaque version ${nomGamme} de la liste validée a son modèle, rangé dans la gamme ${nomGamme}, et sa fiche`, async () => {
     const ids = versionsDeLaListe(nomGamme);
