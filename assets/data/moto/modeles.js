@@ -10,5 +10,6 @@
  * 'arriere', 'trois-quarts' ; sans photo libre, une silhouette « Photo à venir » s'affiche).
  */
 import { MODELES_GS } from './modeles/gs.js';
+import { MODELES_R } from './modeles/r.js';
 
-export const MODELES = [...MODELES_GS];
+export const MODELES = [...MODELES_GS, ...MODELES_R];

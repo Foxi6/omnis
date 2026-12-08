@@ -1,10 +1,7 @@
 /** OMNIS · Moto — gamme GS : modèles (voir ../modeles.js pour les champs). */
+import { modelesBmw } from './communs.js';
 
-/** Modèle BMW de la gamme GS ; `vues` : vues photographiées (clés `<id>-<vue>` de photos/gs.js), la première sert de miniature. */
-const bmw = (id, nom, generation, debut, fin, vues = [], type = 'trail') => ({
-  id, nom, constructeur: 'bmw', type, gamme: 'gs', generation, annees: { debut, fin },
-  ...(vues.length ? { miniature: `${id}-${vues[0]}`, vues: Object.fromEntries(vues.map(v => [v, `${id}-${v}`])) } : {}),
-});
+const bmw = modelesBmw('gs', 'trail');
 
 export const MODELES_GS = [
   bmw('bmw-r-1300-gs-adventure', 'BMW R 1300 GS Adventure', 'Boxer ShiftCam 1300 cm³', 2024, null, ['profil-droit', 'trois-quarts']),

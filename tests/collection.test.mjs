@@ -123,15 +123,19 @@ function versionsDeLaListe(nomGamme) {
     .map(c => c[2]);
 }
 
-test('chaque version GS de la liste validée a son modèle, rangé dans la gamme GS, et sa fiche', async () => {
-  const ids = versionsDeLaListe('GS');
-  assert.equal(ids.length, 12);
-  const { fiches } = await chargerDetails();
-  const manquants = ids.filter(id => !COLLECTION_MOTO.modeles.some(m => m.id === id));
-  assert.deepEqual(manquants, [], 'modèles manquants');
-  assert.deepEqual(ids.filter(id => COLLECTION_MOTO.modeles.find(m => m.id === id).gamme !== 'gs'), [], 'gamme GS');
-  assert.deepEqual(ids.filter(id => !fiches[id]), [], 'fiches manquantes');
-});
+/* Gammes déjà relevées : [nom dans la liste, id de gamme, nombre de versions]. */
+const GAMMES_RELEVEES = [['GS', 'gs', 12], ['R', 'r', 9]];
+for (const [nomGamme, idGamme, nombre] of GAMMES_RELEVEES) {
+  test(`chaque version ${nomGamme} de la liste validée a son modèle, rangé dans la gamme ${nomGamme}, et sa fiche`, async () => {
+    const ids = versionsDeLaListe(nomGamme);
+    assert.equal(ids.length, nombre);
+    const { fiches } = await chargerDetails();
+    const manquants = ids.filter(id => !COLLECTION_MOTO.modeles.some(m => m.id === id));
+    assert.deepEqual(manquants, [], 'modèles manquants');
+    assert.deepEqual(ids.filter(id => COLLECTION_MOTO.modeles.find(m => m.id === id).gamme !== idGamme), [], `gamme ${nomGamme}`);
+    assert.deepEqual(ids.filter(id => !fiches[id]), [], 'fiches manquantes');
+  });
+}
 
 test('chaque fiche du catalogue cite au moins une source https et sa date de relevé', async () => {
   const { fiches } = await chargerDetails();

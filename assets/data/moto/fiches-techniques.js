@@ -16,5 +16,6 @@
  *   aRetenir [texte] · sources [{ titre, url }] · releve 'AAAA-MM-JJ'
  */
 import { FICHES_GS } from './fiches/gs.js';
+import { FICHES_R } from './fiches/r.js';
 
-export const FICHES = { ...FICHES_GS };
+export const FICHES = { ...FICHES_GS, ...FICHES_R };

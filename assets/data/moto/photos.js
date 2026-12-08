@@ -12,5 +12,6 @@
  * Photos converties en WebP (sans métadonnées), non retouchées.
  */
 import { PHOTOS_GS } from './photos/gs.js';
+import { PHOTOS_R } from './photos/r.js';
 
-export const PHOTOS = { ...PHOTOS_GS };
+export const PHOTOS = { ...PHOTOS_GS, ...PHOTOS_R };
