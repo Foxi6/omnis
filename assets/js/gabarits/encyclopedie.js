@@ -323,7 +323,6 @@ class Encyclopedie {
   vueCatalogue(route) {
     this.catalogue = rendreCatalogue(this.collection, this.details, route, {
       chapitre: this.chapitre(route.chapitre),
-      demo: CONTENUS_EXEMPLES,
       titrer: m => { this.modeleCourant = m; this.majTitre(); },
     });
     return this.catalogue.element;

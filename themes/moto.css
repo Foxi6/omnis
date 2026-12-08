@@ -82,6 +82,10 @@ body[data-category="moto"] .enc-entete__photo-cadre,
 body[data-category="moto"] .enc-chapitre__photo-cadre,
 body[data-category="moto"] .gal__scene { border-bottom: 2px solid var(--enc-gris); }
 
+/* Catalogue sur grand écran : marges internes réduites pour élargir la colonne centrale. */
+@media (min-width: 1200px) {
+  body[data-category="moto"] .enc[data-vue='catalogue'] .enc-contenu { padding-inline: clamp(1rem, 1.4vw, 1.8rem); }
+}
 @media (max-width: 760px) {
   body[data-category="moto"] .enc-contenu { padding: 1rem .9rem; border-radius: 3px; }
 }

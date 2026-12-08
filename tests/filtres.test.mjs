@@ -46,3 +46,36 @@ test('années proposées : de l’année en cours jusqu’à 2000', () => {
   assert.equal(a[0], 2026);
   assert.equal(a.at(-1), 2000);
 });
+
+/* ---------- Recherche et gammes (catalogue de plus de 100 versions) ---------- */
+import { correspondTexte, grouperParGamme } from '../assets/js/composants/filtres.js';
+
+test('recherche tolérante : sans majuscules, accents ni espaces', () => {
+  const nom = 'BMW R 1300 GS Adventure';
+  ['r1300gs', '1300 gs', 'ADVENTURE', 'r 1300', 'bmw  r1300', ''].forEach(q => assert.ok(correspondTexte(nom, q), q));
+  assert.ok(!correspondTexte(nom, '1250'));
+  assert.ok(correspondTexte('BMW R 1200 C Édition', 'edition'));
+});
+
+test('filtrer combine gamme, type, année et texte', () => {
+  const liste = modeles.map(m => ({ ...m, nom: m.id.replace('-', ' ') }));
+  assert.deepEqual(ids(filtrerModeles(liste, { gamme: 'r' }, 2026)), ['a-roadster', 'b-roadster']);
+  assert.deepEqual(ids(filtrerModeles(liste, { gamme: 'r', texte: 'b' }, 2026)), ['b-roadster']);
+  assert.deepEqual(ids(filtrerModeles(liste, { gamme: 'r', annee: 2020, texte: 'roadster' }, 2026)), ['a-roadster']);
+});
+
+test('le compteur de gamme ignore la gamme choisie mais applique la recherche', () => {
+  const liste = modeles.map(m => ({ ...m, nom: m.id.replace('-', ' ') }));
+  const n = compterParOption(liste, { gamme: 'gs', texte: 'roadster' }, 'gamme', 2026);
+  assert.equal(n.get('r'), 2);
+  assert.equal(n.get('gs'), 0);
+});
+
+test('grouper par gamme : ordre des gammes, gammes vides omises, du plus récent au plus ancien', () => {
+  const gammes = [{ id: 'gs' }, { id: 'vide' }, { id: 'r' }, { id: 's-m' }];
+  const groupes = grouperParGamme(modeles, gammes);
+  assert.deepEqual(groupes.map(g => g.gamme.id), ['gs', 'r', 's-m']);
+  assert.deepEqual(ids(groupes[1].modeles), ['a-roadster', 'b-roadster']);
+  const memeAnnee = [{ id: 'y', nom: 'Y', gamme: 'r', annees: { debut: 2010 } }, { id: 'x', nom: 'X', gamme: 'r', annees: { debut: 2010 } }];
+  assert.deepEqual(ids(grouperParGamme(memeAnnee, gammes)[0].modeles), ['x', 'y']);
+});

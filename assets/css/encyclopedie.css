@@ -254,7 +254,7 @@
 .enc-article__suite { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; padding-top: 1.4rem; border-top: 1px solid var(--enc-filet); }
 .enc-article__suite .enc-bouton { white-space: normal; }
 
-/* ---------- Catalogue : filtres et modèles | moto et galerie | fiche technique ---------- */
+/* ---------- Catalogue : recherche, filtres et modèles | moto et galerie | fiche technique ---------- */
 .enc-retour--sommaire { margin-bottom: 1.4rem; }
 .enc[data-vue='catalogue'] .enc-grille { width: min(1400px, 100% - 2 * var(--marge)); }
 .cat-fam h1 { font-size: clamp(1.9rem, 3.8vw, 2.7rem); }
@@ -267,6 +267,18 @@
 .cat-fam__gauche { grid-area: gauche; min-width: 0; }
 .cat-fam__moto { grid-area: moto; min-width: 0; }
 .cat-fam__fiche { grid-area: fiche; min-width: 0; }
+
+/* Recherche */
+.cat-fam__recherche { margin-bottom: 1rem; }
+.cat-fam__recherche-boite { position: relative; display: block; }
+.cat-fam__recherche-icone { position: absolute; left: .75rem; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); color: var(--enc-libelle); pointer-events: none; }
+.cat-fam__recherche-icone .icone { display: block; width: 100%; height: 100%; }
+.cat-fam__recherche-champ {
+  width: 100%; padding: .62rem .8rem .62rem 2.35rem; font: inherit; font-size: .92rem; color: var(--enc-titre);
+  background: var(--enc-panneau); border: 1px solid var(--enc-filet-fort); border-radius: 3px;
+}
+.cat-fam__recherche-champ::placeholder { color: var(--enc-texte-pale); opacity: 1; }
+.cat-fam__recherche-champ:focus-visible { outline: 2px solid var(--cat-accent); outline-offset: 2px; }
 
 /* Filtres */
 .cat-fam__bascule { display: none; }
@@ -294,6 +306,15 @@
   background-position: calc(100% - 17px) 55%, calc(100% - 12px) 55%; background-size: 5px 5px;
 }
 .cat-fam__aide { font-size: .74rem; color: var(--enc-texte-pale); margin: .4rem 0 0; }
+.cat-fam__affiner-bascule {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem; width: 100%; margin: 0 0 .9rem; padding: .45rem 0;
+  font: inherit; font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--enc-libelle);
+  background: none; border: 0; border-top: 1px solid var(--enc-filet); cursor: pointer;
+}
+.cat-fam__affiner-bascule::after { content: ''; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .25s; }
+.cat-fam__affiner-bascule[aria-expanded='true']::after { transform: translateY(1px) rotate(-135deg); }
+.cat-fam__affiner-bascule:hover { color: var(--enc-titre); }
+.cat-fam__affiner-bascule:focus-visible { outline: 2px solid var(--cat-accent); outline-offset: 2px; }
 .cat-fam__bilan { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding-top: .8rem; border-top: 1px solid var(--enc-filet); }
 .cat-fam__resultat { margin: 0; font-size: .82rem; color: var(--enc-texte-doux); }
 .cat-fam__reinit { padding: .2rem 0; font: inherit; font-size: .8rem; color: var(--enc-libelle); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -305,8 +326,14 @@
   display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin: 0 0 .7rem;
   font-family: var(--f-texte); font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--enc-libelle);
 }
-.cat-fam__liste-titre .enc-demo { font-size: .6rem; letter-spacing: .1em; }
 .cat-fam__liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+/* Intertitre de gamme (« GS · 10 ») ; écarté du précédent seulement s'il en suit un visible */
+.cat-fam__liste > li:not([hidden]) ~ .cat-fam__intertitre { margin-top: .9rem; }
+.cat-fam__gamme {
+  margin: 0; padding: 0 .5rem .35rem; font-family: var(--f-texte); font-size: .74rem; font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--enc-accent); border-bottom: 1px solid var(--enc-filet);
+}
+.cat-fam__gamme-nb { font-weight: 400; letter-spacing: .05em; color: var(--enc-texte-pale); }
 .cat-fam__modele {
   position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: .75rem;
   padding: .4rem .5rem .4rem .4rem; color: var(--enc-titre); text-decoration: none; border: 1px solid transparent; border-radius: 3px;
@@ -399,6 +426,26 @@
 .fiche-tech__sources a { color: inherit; text-underline-offset: 2px; }
 .fiche-tech__sources a:hover { color: var(--enc-titre); }
 
+/* Grand écran : colonnes écartées, centre élargi ; la colonne de gauche reste en vue
+   et la liste défile dans sa colonne (si l'écran est assez haut). */
+@media (min-width: 1200px) {
+  .enc[data-vue='catalogue'] .enc-grille { width: min(100% - 2 * clamp(1rem, 1.6vw, 2rem), 2200px); }
+  .cat-fam__grille {
+    grid-template-columns: clamp(250px, 18vw, 330px) minmax(0, 1fr) clamp(290px, 21vw, 390px);
+    column-gap: clamp(1.4rem, 2.2vw, 3rem);
+  }
+}
+/* Hors mobile, la liste défile dans sa colonne au lieu d'allonger la page. */
+@media (min-width: 768px) {
+  .cat-fam__liste { max-height: max(18rem, 100vh - 140px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 3px .4rem 3px 3px; }
+}
+@media (min-width: 1200px) and (min-height: 700px) {
+  .cat-fam__gauche { position: sticky; top: 92px; max-height: calc(100vh - 110px); display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: thin; }
+  .cat-fam__recherche, .cat-fam__filtres { flex: none; }
+  .cat-fam__liste-boite { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .cat-fam__liste { flex: 1 1 auto; min-height: 12rem; max-height: none; }
+}
+
 /* Tablette et petits écrans larges : filtres à gauche, moto puis fiche à droite */
 @media (max-width: 1199px) and (min-width: 768px) {
   .cat-fam__grille { grid-template-columns: clamp(210px, 28vw, 250px) minmax(0, 1fr); grid-template-areas: 'gauche moto' 'gauche fiche'; }
@@ -422,7 +469,7 @@
 @keyframes enc-fondu { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) {
   .enc-carte, .enc-carte__photo img, .enc-chap::before, .enc-sommaire__accueil::before, .enc-lecture__entree::before,
-  .puce, .cat-fam__modele, .gal__fleche, .gal__miniature { transition: none; }
+  .puce, .cat-fam__modele, .gal__fleche, .gal__miniature, .cat-fam__affiner-bascule::after { transition: none; }
   .enc-carte:hover { transform: none; }
   .enc-carte:hover .enc-carte__photo img { transform: none; }
 }
@@ -478,6 +525,7 @@
   .cat-fam__liste-boite { margin-top: 1.1rem; }
   .cat-fam__liste { display: flex; gap: .55rem; overflow-x: auto; padding: 2px 2px .5rem; scroll-snap-type: x proximity; }
   .cat-fam__liste li { flex: 0 0 128px; scroll-snap-align: start; }
+  .cat-fam__liste .cat-fam__intertitre { display: none; }
   .cat-fam__modele { grid-template-columns: 1fr; gap: .4rem; padding: .35rem; height: 100%; align-content: start; border-color: var(--enc-filet); background: var(--enc-voile); }
   .cat-fam__modele[aria-current] { border-color: var(--cat-couleur); }
   .cat-fam__modele[aria-current]::before { display: none; }
