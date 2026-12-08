@@ -16,3 +16,6 @@ export const BOXER_HUILE = 'Bicylindre à plat (boxer), refroidi par air et huil
 export const CARDAN_6 = 'Boîte à 6 rapports, transmission par cardan';
 export const CARDAN_5 = 'Boîte à 5 rapports, transmission par cardan';
 export const CHAINE_6 = 'Boîte à 6 rapports, transmission par chaîne';
+export const CHAINE_5 = 'Boîte à 5 rapports, transmission par chaîne';
+export const COURROIE_6 = 'Boîte à 6 rapports, transmission par courroie';
+export const COURROIE_5 = 'Boîte à 5 rapports, transmission par courroie';

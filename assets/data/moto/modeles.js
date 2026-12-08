@@ -15,5 +15,6 @@ import { MODELES_RT } from './modeles/rt.js';
 import { MODELES_RS } from './modeles/rs.js';
 import { MODELES_K } from './modeles/k.js';
 import { MODELES_SM } from './modeles/s-m.js';
+import { MODELES_F } from './modeles/f.js';
 
-export const MODELES = [...MODELES_GS, ...MODELES_R, ...MODELES_RT, ...MODELES_RS, ...MODELES_K, ...MODELES_SM];
+export const MODELES = [...MODELES_GS, ...MODELES_R, ...MODELES_RT, ...MODELES_RS, ...MODELES_K, ...MODELES_SM, ...MODELES_F];
