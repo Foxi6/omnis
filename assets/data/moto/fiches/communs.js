@@ -10,6 +10,7 @@ const wiki = langue => (page, titre = page.replaceAll('_', ' ')) =>
   ({ titre: `Wikipédia (${langue}) — ${titre}`, url: `https://${langue}.wikipedia.org/wiki/${page}` });
 export const de = wiki('de');
 export const en = wiki('en');
+export const fr = wiki('fr');
 
 export const BOXER_LIQUIDE = 'Bicylindre à plat (boxer), refroidi par air et liquide';
 export const BOXER_HUILE = 'Bicylindre à plat (boxer), refroidi par air et huile';

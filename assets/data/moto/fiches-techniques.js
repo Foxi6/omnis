@@ -23,5 +23,6 @@ import { FICHES_K } from './fiches/k.js';
 import { FICHES_SM } from './fiches/s-m.js';
 import { FICHES_F } from './fiches/f.js';
 import { FICHES_G } from './fiches/g.js';
+import { FICHES_HERITAGE } from './fiches/heritage.js';
 
-export const FICHES = { ...FICHES_GS, ...FICHES_R, ...FICHES_RT, ...FICHES_RS, ...FICHES_K, ...FICHES_SM, ...FICHES_F, ...FICHES_G };
+export const FICHES = { ...FICHES_GS, ...FICHES_R, ...FICHES_RT, ...FICHES_RS, ...FICHES_K, ...FICHES_SM, ...FICHES_F, ...FICHES_G, ...FICHES_HERITAGE };

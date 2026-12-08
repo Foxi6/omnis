@@ -17,5 +17,6 @@ import { MODELES_K } from './modeles/k.js';
 import { MODELES_SM } from './modeles/s-m.js';
 import { MODELES_F } from './modeles/f.js';
 import { MODELES_G } from './modeles/g.js';
+import { MODELES_HERITAGE } from './modeles/heritage.js';
 
-export const MODELES = [...MODELES_GS, ...MODELES_R, ...MODELES_RT, ...MODELES_RS, ...MODELES_K, ...MODELES_SM, ...MODELES_F, ...MODELES_G];
+export const MODELES = [...MODELES_GS, ...MODELES_R, ...MODELES_RT, ...MODELES_RS, ...MODELES_K, ...MODELES_SM, ...MODELES_F, ...MODELES_G, ...MODELES_HERITAGE];
