@@ -56,20 +56,30 @@ Les fichiers de `assets/data/moto/` documentent chacun leurs champs en tête.
 
 - **Chapitre ou article** : `chapitres.js` et `articles.js`. Un article garde
   `demo: true` tant qu'il n'est pas rédigé (marqué « démo » sur la page).
+- **Catalogue BMW** : la liste validée des versions (2000 à aujourd'hui, une fiche par
+  version et par génération) est dans [`docs/moto/bmw-versions.md`](docs/moto/bmw-versions.md).
+  Les données sont rangées **un fichier par gamme** : `modeles/<gamme>.js`,
+  `fiches/<gamme>.js` et `photos/<gamme>.js` (ex. `modeles/gs.js`), regroupés par
+  `modeles.js`, `fiches-techniques.js` et `photos.js`.
 - **Ajouter un modèle** au catalogue « Famille des motos » :
-  1. `modeles.js` : un objet `{ id, nom, constructeur, type, generation, annees: { debut, fin },
-     miniature, vues }` (`fin: null` si la moto est toujours produite). Le constructeur et
-     le type doivent exister dans `constructeurs.js` et `types.js` (les filtres se
-     mettent à jour seuls).
-  2. Ses photos dans `photos.js` (ci-dessous), une clé par vue : `profil-gauche`,
+  1. `modeles/<gamme>.js` : un objet `{ id, nom, constructeur, type, gamme, generation,
+     annees: { debut, fin }, miniature, vues }` (`fin: null` si la moto est toujours
+     produite ; une version lancée avant 2000 est acceptée si elle était encore vendue en
+     2000). Le constructeur, le type et la gamme doivent exister dans `constructeurs.js`,
+     `types.js` et `gammes.js` (les filtres se mettent à jour seuls).
+  2. Ses photos dans `photos/<gamme>.js` (ci-dessous), une clé par vue : `profil-gauche`,
      `profil-droit`, `avant`, `arriere`, `trois-quarts`. Seules les vues fournies sont
-     affichées ; deux vues suffisent.
-  3. Sa fiche dans `fiches-techniques.js`, sous le même `id`.
+     affichées ; sans photo libre, une silhouette « Photo à venir » s'affiche.
+  3. Sa fiche dans `fiches/<gamme>.js`, sous le même `id`.
   4. `npm test` : `validerCollection` signale un identifiant inconnu, une photo non déclarée, une fiche ou une source manquante.
+- **Ajouter une gamme** : la déclarer dans `gammes.js` (`id`, `nom`, `description`), créer
+  ses trois fichiers `modeles/`, `fiches/` et `photos/<gamme>.js`, puis les importer dans
+  `modeles.js`, `fiches-techniques.js` et `photos.js`. Pour une **autre marque**, ajouter
+  aussi le constructeur dans `constructeurs.js`.
 - **Ajouter une photo** : choisir une photo sous licence libre (Wikimedia Commons), l'exporter
   en WebP sans métadonnées à 400, 800 et 1600 px de large, nommées
   `<fichier>-<largeur>.webp` (ex. `assets/img/moto/modeles/<id>/profil-gauche-800.webp`),
-  puis la déclarer dans `photos.js` avec `fichier`, `largeurs`, `alt`, `auteur`,
+  puis la déclarer dans `photos/<gamme>.js` avec `fichier`, `largeurs`, `alt`, `auteur`,
   `licence`, `licenceUrl` et `source` (page Commons). Auteur et licence sont affichés
   sur la page « Sources et crédits » (lien discret en bas de la collection) : ils sont obligatoires.
 - **Ajouter une fiche technique** : aucune valeur inventée. Chaque valeur vient d'une
@@ -77,6 +87,8 @@ Les fichiers de `assets/data/moto/` documentent chacun leurs champs en tête.
   omise et s'affiche « Non renseigné ». Les jauges situent chaque valeur entre la plus
   petite et la plus grande du catalogue ; les poids ne sont comparés qu'entre motos pesées
   de la même façon (`mesure`). « À retenir » (`aRetenir`) résume la moto en quelques phrases.
+  Les sites cités apparaissent d'eux-mêmes sur la page « Sources et crédits », un par nom
+  de domaine ; pour un nouveau site, ajouter son nom lisible dans `NOMS_SITES` (`credits.js`).
 
 ## Personnaliser une catégorie
 

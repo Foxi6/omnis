@@ -1,8 +1,8 @@
 # BMW : toutes les versions de 2000 à aujourd'hui
 
 Liste de travail du catalogue Moto (une fiche par version). Relevé du 8 décembre 2026,
-à partir de Wikipédia (de, en) par l'API, complété par le BMW Group PressClub quand
-Wikipédia ne couvre pas un modèle.
+à partir de Wikipédia (de, en) par l'API ; un modèle que Wikipédia ne couvre pas encore est
+signalé et sera sourcé au relevé de sa gamme (fiches : Moto-Planète et Wikipédia).
 
 **Règles.**
 
@@ -113,7 +113,7 @@ Wikipédia ne couvre pas un modèle.
 | G | bmw-g-650-xcountry | G 650 Xcountry | monocylindre 652 cm³ | 2006–2009 | trail | [de](https://de.wikipedia.org/wiki/BMW_G_650_X) · [en](https://en.wikipedia.org/wiki/BMW_G650X_series) |
 | G | bmw-g-650-xchallenge | G 650 Xchallenge | monocylindre 652 cm³ | 2006–2009 | enduro | [de](https://de.wikipedia.org/wiki/BMW_G_650_X) · [en](https://en.wikipedia.org/wiki/BMW_G650X_series) |
 | Heritage | bmw-r-12-g-s | R 12 G/S | boxer air et huile 1 170 cm³ | 2025– | neo-retro | [de](https://de.wikipedia.org/wiki/BMW_GS) |
-| Heritage | bmw-r-12-s | R 12 S | boxer air et huile 1 170 cm³ | 2025– | neo-retro | [PressClub](https://www.press.bmwgroup.com/usa/article/detail/T0446576EN_US/the-new-2025-bmw-r-12-s) — pas encore d’article Wikipédia |
+| Heritage | bmw-r-12-s | R 12 S | boxer air et huile 1 170 cm³ | 2025– | neo-retro | pas encore d’article Wikipédia ; l’ancien lien PressClub ne mène plus à l’article : source à relever avec la gamme Heritage |
 | Heritage | bmw-r-12-ninet | R 12 nineT | boxer air et huile 1 170 cm³ | 2023– | neo-retro | [en](https://en.wikipedia.org/wiki/BMW_R12_(2024)) — présentée fin novembre 2023 |
 | Heritage | bmw-r-12 | R 12 | boxer air et huile 1 170 cm³ | 2023– | custom | [en](https://en.wikipedia.org/wiki/BMW_R12_(2024)) — présentée fin novembre 2023 |
 | Heritage | bmw-r-18-roctane | R 18 Roctane | boxer 1 802 cm³ | 2023– | custom | [de](https://de.wikipedia.org/wiki/BMW_R_18) |
@@ -122,8 +122,8 @@ Wikipédia ne couvre pas un modèle.
 | Heritage | bmw-r-18-classic | R 18 Classic | boxer 1 802 cm³ | 2021– | custom | [de](https://de.wikipedia.org/wiki/BMW_R_18) |
 | Heritage | bmw-r-18 | R 18 | boxer 1 802 cm³ | 2020– | custom | [de](https://de.wikipedia.org/wiki/BMW_R_18) · [en](https://en.wikipedia.org/wiki/BMW_R18) |
 | Heritage | bmw-r-ninet-urban-gs | R nineT Urban G/S | boxer air et huile 1 170 cm³ | 2017–2023 | neo-retro | [de](https://de.wikipedia.org/wiki/BMW_R_nineT_Urban_G/S) — liste GS de : depuis 2018 |
-| Heritage | bmw-r-ninet-racer | R nineT Racer | boxer air et huile 1 170 cm³ | 2017–2019 | neo-retro | [PressClub](https://www.press.bmwgroup.com/global/article/detail/T0263754EN/the-new-bmw-r-ninet-racer-and-r-ninet-pure) — fin à confirmer |
-| Heritage | bmw-r-ninet-pure | R nineT Pure | boxer air et huile 1 170 cm³ | 2017–2023 | neo-retro | [PressClub](https://www.press.bmwgroup.com/global/article/detail/T0263754EN/the-new-bmw-r-ninet-racer-and-r-ninet-pure) · [de](https://de.wikipedia.org/wiki/BMW_R_nineT) — fin à confirmer |
+| Heritage | bmw-r-ninet-racer | R nineT Racer | boxer air et huile 1 170 cm³ | 2017–2019 | neo-retro | [de](https://de.wikipedia.org/wiki/BMW_R_nineT) · [en](https://en.wikipedia.org/wiki/BMW_R_nineT) — fin à confirmer |
+| Heritage | bmw-r-ninet-pure | R nineT Pure | boxer air et huile 1 170 cm³ | 2017–2023 | neo-retro | [de](https://de.wikipedia.org/wiki/BMW_R_nineT) · [en](https://en.wikipedia.org/wiki/BMW_R_nineT) — fin à confirmer |
 | Heritage | bmw-r-ninet-scrambler | R nineT Scrambler | boxer air et huile 1 170 cm³ | 2016–2023 | neo-retro | [de](https://de.wikipedia.org/wiki/BMW_R_nineT_Scrambler) |
 | Heritage | bmw-r-ninet | R nineT | boxer air et huile 1 170 cm³ | 2014–2023 | neo-retro | [de](https://de.wikipedia.org/wiki/BMW_R_nineT) · [en](https://en.wikipedia.org/wiki/BMW_R_nineT) |
 | Heritage | bmw-r-1200-cl | R 1200 CL | boxer air et huile 1 170 cm³ | 2002–2005 | custom | [de](https://de.wikipedia.org/wiki/BMW_R_1200_C) · [en](https://en.wikipedia.org/wiki/BMW_R1200C) — années à confirmer |

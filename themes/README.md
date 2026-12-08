@@ -53,9 +53,12 @@ qui est propre à une collection vit dans ses données et sa feuille de thème.
 
 1. **Données** : créer `assets/data/<slug>/index.js` sur le modèle de `assets/data/moto/`.
    Il exporte `COLLECTION` (`entete: { photo }`, `chapitres`, `articles` ; pour un
-   catalogue, `constructeurs`, `types`, `modeles`) et `chargerDetails()`, qui renvoie
-   `{ fiches, photos }` (chargés à la demande). Un chapitre avec `vue: 'catalogue'` ouvre
-   le catalogue ; les autres listent leurs articles.
+   catalogue, `constructeurs`, `types`, `gammes`, `modeles`) et `chargerDetails()`, qui
+   renvoie `{ fiches, photos }` (chargés à la demande). Un chapitre avec `vue: 'catalogue'`
+   ouvre le catalogue, groupé par gamme et doté d'une recherche ; les autres listent leurs
+   articles. Pour un grand catalogue, ranger modèles, fiches et photos un fichier par
+   gamme, comme Moto. La page `sources.html?c=<slug>` liste ensuite d'elle-même les
+   sites cités par les fiches et les auteurs des photos.
 2. **`assets/js/data.js`**, dans le bloc de la collection :
 
    ```js
