@@ -74,13 +74,13 @@ signalé et sera sourcé au relevé de sa gamme (fiches : Moto-Planète et Wikip
 | S · M | bmw-m-1000-xr | M 1000 XR | 4 cylindres 999 cm³ | 2024– | routiere | [de](https://de.wikipedia.org/wiki/BMW_M_1000_XR) |
 | S · M | bmw-m-1000-r | M 1000 R | 4 cylindres 999 cm³ | 2022– | roadster | [de](https://de.wikipedia.org/wiki/BMW_S_1000_R) — lancée à l’automne 2022 |
 | S · M | bmw-m-1000-rr | M 1000 RR | K66 · 4 cylindres 999 cm³ | 2021– | sportive | [de](https://de.wikipedia.org/wiki/BMW_S_1000_RR) · [en](https://en.wikipedia.org/wiki/BMW_S1000RR) |
-| S · M | bmw-s-1000-r-k63 | S 1000 R | K63 | 2021– | roadster | [de](https://de.wikipedia.org/wiki/BMW_S_1000_R) · [en](https://en.wikipedia.org/wiki/BMW_S1000R) |
-| S · M | bmw-s-1000-xr-k69 | S 1000 XR | 2e génération | 2020– | routiere | [de](https://de.wikipedia.org/wiki/BMW_S_1000_XR) · [en](https://en.wikipedia.org/wiki/BMW_S1000XR) |
+| S · M | bmw-s-1000-r-k63 | S 1000 R | K63 · 2e génération | 2021– | roadster | [de](https://de.wikipedia.org/wiki/BMW_S_1000_R) · [en](https://en.wikipedia.org/wiki/BMW_S1000R) |
+| S · M | bmw-s-1000-xr-k69 | S 1000 XR | K69 · 2e génération | 2020– | routiere | [de](https://de.wikipedia.org/wiki/BMW_S_1000_XR) · [en](https://en.wikipedia.org/wiki/BMW_S1000XR) |
 | S · M | bmw-s-1000-rr-k67 | S 1000 RR | K67 · 3e génération | 2019– | sportive | [de](https://de.wikipedia.org/wiki/BMW_S_1000_RR) · [en](https://en.wikipedia.org/wiki/BMW_S1000RR) |
 | S · M | bmw-s-1000-xr-k49 | S 1000 XR | 1re génération | 2015–2019 | routiere | [de](https://de.wikipedia.org/wiki/BMW_S_1000_XR) · [en](https://en.wikipedia.org/wiki/BMW_S1000XR) |
 | S · M | bmw-s-1000-rr-k46-2015 | S 1000 RR | K46 · 2e génération | 2015–2018 | sportive | [de](https://de.wikipedia.org/wiki/BMW_S_1000_RR) · [en](https://en.wikipedia.org/wiki/BMW_S1000RR) |
-| S · M | bmw-s-1000-r-k47 | S 1000 R | K47 | 2013–2020 | roadster | [de](https://de.wikipedia.org/wiki/BMW_S_1000_R) · [en](https://en.wikipedia.org/wiki/BMW_S1000R) — en : à partir de 2014 |
-| S · M | bmw-hp4 | HP4 | K42 · 4 cylindres 999 cm³ | 2012–2014 | sportive | [de](https://de.wikipedia.org/wiki/BMW_HP4) · [en](https://en.wikipedia.org/wiki/BMW_S1000RR) |
+| S · M | bmw-s-1000-r-k47 | S 1000 R | K47 · 1re génération | 2013–2020 | roadster | [de](https://de.wikipedia.org/wiki/BMW_S_1000_R) · [en](https://en.wikipedia.org/wiki/BMW_S1000R) — en : à partir de 2014 |
+| S · M | bmw-hp4 | HP4 | K42 · 4 cylindres 999 cm³ | 2012–2014 | sportive | [de](https://de.wikipedia.org/wiki/BMW_HP4) · [en](https://en.wikipedia.org/wiki/BMW_S1000RR) — Moto-Planète : « S 1000 RR HP4 » au catalogue de 2013 à 2015 ; 2012–2014 retenu (de : présentée en juillet 2012, produite jusqu’en 2014). La page en « BMW HP4 » renvoie à la HP4 Race, une autre moto |
 | S · M | bmw-s-1000-rr-k46 | S 1000 RR | K46 · 1re génération | 2009–2014 | sportive | [de](https://de.wikipedia.org/wiki/BMW_S_1000_RR) · [en](https://en.wikipedia.org/wiki/BMW_S1000RR) |
 | F | bmw-f-450-gs | F 450 GS | bicylindre 420 cm³ | 2025– | trail | [de](https://de.wikipedia.org/wiki/BMW_F_450_GS) · [en](https://en.wikipedia.org/wiki/BMW_F450GS) |
 | F | bmw-f-900-gs-adventure | F 900 GS Adventure | bicylindre 895 cm³ | 2023– | trail | [de](https://de.wikipedia.org/wiki/BMW_F_900_GS) · [en](https://en.wikipedia.org/wiki/BMW_F900GS) — en : 2024– |
