@@ -1,14 +1,14 @@
 /**
  * OMNIS — gabarit « encyclopédie » : une collection présentée comme un beau livre.
- * Sommaire de chapitres à gauche, zone centrale qui change sans quitter la page :
- * accueil (en-tête + cartes des chapitres), chapitre (articles), article, catalogue.
+ * Trois colonnes : sommaire des chapitres à gauche, zone centrale qui change sans quitter
+ * la page (accueil, chapitre, article, catalogue), colonne de lecture à droite (lecture.js).
  * Les vues suivent l'ancre d'URL (voir routage.js) : le bouton Retour fonctionne.
  *
  * Données : assets/data/<slug>/index.js exporte COLLECTION et chargerDetails().
  * Point d'entrée appelé par categorie.js : afficher(cat, main).
  */
 import { lireRoute, ancreDe } from './routage.js';
-import { rubriquesDuChapitre } from '../collection.js';
+import { colonneLecture } from './lecture.js';
 import { CONTENUS_EXEMPLES } from '../data.js';
 import { icone } from '../icones.js';
 import { remplirVoisines } from '../composants/voisines.js';
@@ -16,7 +16,7 @@ import { creerImage, creerCredit } from '../composants/photos.js';
 import { rendreCatalogue } from './catalogue.js';
 
 const FEUILLE = 'assets/css/encyclopedie.css';
-const TAILLES_ENTETE = '(min-width: 1024px) 860px, 100vw';
+const TAILLES_ENTETE = '(min-width: 1024px) 960px, 100vw';
 const TAILLES_CARTE = '(min-width: 1024px) 300px, (min-width: 560px) 50vw, 100vw';
 
 /** Rend la collection `cat` dans `main` (remplace le contenu commun de la page catégorie). */
@@ -77,7 +77,7 @@ class Encyclopedie {
     window.addEventListener('hashchange', () => this.aller(lireRoute(location.hash, this.collection), { navigation: true }));
   }
 
-  /* ---------- Squelette permanent : sommaire, zone centrale, voisines, crédits ---------- */
+  /* ---------- Squelette permanent : sommaire, zone centrale, colonne de lecture, voisines, crédits ---------- */
   construireSquelette() {
     const { chapitres } = this.collection;
     this.liensChapitres = new Map();
@@ -115,12 +115,13 @@ class Encyclopedie {
     this.sommaire.addEventListener('click', e => { if (e.target.closest('a')) this.ouvrirSommaire(false); });
 
     this.zone = el('div', { class: 'enc-contenu' });
+    this.lecture = el('aside', { class: 'enc-lecture', 'aria-labelledby': 'enc-lecture-titre' });
     this.voisines = el('nav', { class: 'cat-voisines conteneur', 'aria-label': 'Collections voisines' });
     remplirVoisines(this.voisines, this.cat.slug);
     this.credits = el('section', { class: 'enc-credits conteneur', 'aria-label': 'Crédits photographiques' });
 
     this.racine = el('div', { class: 'enc' },
-      el('div', { class: 'enc-grille conteneur' }, this.sommaire, this.zone),
+      el('div', { class: 'enc-grille' }, this.sommaire, this.zone, this.lecture),
       this.voisines,
       this.credits);
     this.main.replaceChildren(this.racine);
@@ -142,6 +143,7 @@ class Encyclopedie {
     this.route = route;
     this.racine.dataset.vue = route.vue;
     this.majSommaire();
+    this.majLecture();
 
     // D'un modèle à l'autre dans le catalogue : seules la moto et sa fiche changent.
     if (route.vue === 'catalogue' && precedente?.vue === 'catalogue' && this.catalogue) {
@@ -184,22 +186,34 @@ class Encyclopedie {
   }
 
   majSommaire() {
-    const { vue, chapitre: actif, article } = this.route;
+    const { vue, chapitre: actif } = this.route;
     const surAccueil = vue === 'accueil';
     if (surAccueil) this.lienAccueil.setAttribute('aria-current', 'true');
     else this.lienAccueil.removeAttribute('aria-current');
 
-    for (const [id, { li, a }] of this.liensChapitres) {
-      li.querySelector('.enc-sommaire__rubriques')?.remove();
-      if (id !== actif) { a.removeAttribute('aria-current'); continue; }
-      a.setAttribute('aria-current', 'true');
-      const rubriques = rubriquesDuChapitre(this.collection, id);
-      if (!rubriques.length) continue;
-      li.append(el('ol', { class: 'enc-sommaire__rubriques' },
-        rubriques.map(r => el('li', {}, el('a', { href: `#${r.ancre}`, 'aria-current': article && r.ancre === article ? 'true' : null, text: r.titre })))));
+    for (const [id, { a }] of this.liensChapitres) {
+      if (id === actif) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
     }
     const c = this.chapitre(actif);
     this.bascule.querySelector('.enc-sommaire__actuel').textContent = c ? `${num(c.numero)} · ${c.titre}` : 'Présentation';
+  }
+
+  /** Colonne de droite : quoi lire ensuite (masquée quand il n'y a rien à proposer). */
+  majLecture() {
+    const contenu = colonneLecture(this.collection, this.route);
+    this.lecture.hidden = !contenu;
+    if (!contenu) { this.lecture.replaceChildren(); return; }
+    this.lecture.replaceChildren(
+      el('div', { class: 'enc-lecture__tete' },
+        el('h2', { class: 'enc-lecture__titre', id: 'enc-lecture-titre', text: contenu.titre }),
+        contenu.demo ? this.marqueDemo() : null),
+      el('ol', { class: 'enc-lecture__liste' }, contenu.entrees.map(e => el('li', {},
+        el('a', { class: 'enc-lecture__entree', href: e.href, 'aria-current': e.courant ? 'page' : null },
+          e.surtitre ? el('small', { class: 'enc-lecture__surtitre', text: e.surtitre }) : null,
+          el('span', { class: 'enc-lecture__nom', text: e.titre }),
+          e.description ? el('span', { class: 'enc-lecture__description', text: e.description }) : null,
+          e.duree ? el('span', { class: 'enc-fiche__duree enc-lecture__duree', text: e.duree }) : null)))));
   }
 
   /* ---------- Éléments communs des vues ---------- */
@@ -256,32 +270,16 @@ class Encyclopedie {
 
   /* ---------- Vue : chapitre ---------- */
   vueChapitre(c) {
-    const articles = this.collection.articles.filter(a => a.chapitre === c.id);
-    const demo = articles.some(a => a.demo);
-    const liste = el('ol', { class: 'enc-articles' }, articles.map(a => {
-      const p = a.photo ? this.photos[a.photo] : null;
-      return el('li', { class: 'enc-fiche' },
-        el('div', { class: 'enc-fiche__illu' }, p ? creerImage(p, { sizes: '120px' }) : el('span', { html: icone(c.icone) })),
-        el('div', { class: 'enc-fiche__texte' },
-          el('h3', { class: 'enc-fiche__titre', text: a.titre }),
-          el('p', { class: 'enc-fiche__description', text: a.description }),
-          el('p', { class: 'enc-fiche__meta' },
-            a.duree ? el('span', { class: 'enc-fiche__duree', text: `${a.duree} de lecture` }) : null,
-            a.demo ? this.marqueDemo() : null)),
-        el('a', { class: 'enc-bouton', href: `#${a.id}`, 'aria-label': `Consulter : ${a.titre}` }, 'Consulter', el('span', { html: icone('fleche') })));
-    }));
-
+    const premier = this.collection.articles.find(a => a.chapitre === c.id);
     return el('article', { class: 'enc-vue enc-chapitre' },
       this.filAriane([{ texte: this.cat.titre, href: '#' }, { texte: `Chapitre ${num(c.numero)}` }]),
       el('header', { class: 'enc-chapitre__entete' },
         el('p', { class: 'enc-chapitre__num' }, el('span', { html: icone(c.icone) }), `Chapitre ${num(c.numero)}`),
         el('h1', { tabindex: '-1', text: c.titre }),
-        el('p', { class: 'enc-chapitre__intro', text: c.introduction })),
+        el('p', { class: 'enc-chapitre__intro', text: c.introduction }),
+        premier ? el('p', { class: 'enc-chapitre__commencer' },
+          el('a', { class: 'enc-bouton', href: `#${premier.id}` }, 'Commencer la lecture', el('span', { html: icone('fleche') }))) : null),
       this.figure(c.photo, { classe: 'enc-chapitre__photo', tailles: TAILLES_ENTETE }),
-      el('section', { class: 'enc-chapitre__articles', 'aria-labelledby': 'enc-articles-titre' },
-        el('h2', { id: 'enc-articles-titre', class: 'enc-titre-section', text: 'Les articles' }),
-        demo ? el('p', { class: 'enc-note' }, this.marqueDemo(), ' Articles de démonstration : titres, descriptions et durées de lecture provisoires.') : null,
-        liste),
       this.suiteChapitres(c));
   }
 
