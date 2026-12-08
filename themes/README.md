@@ -88,4 +88,4 @@ qui est propre à une collection vit dans ses données et sa feuille de thème.
 | `.cat-fam` | catalogue : `.cat-fam__gauche` (filtres, modèles), `.cat-fam__moto`, `.cat-fam__fiche` |
 | `.gal` | galerie photo (flèches, miniatures, légende et crédit) |
 | `.fiche-tech`, `.jauge` | fiche technique et jauges |
-| `.enc-credits` | crédits photographiques repliables |
+| `.enc-sources` | lien discret « Sources et crédits » en bas de la collection |

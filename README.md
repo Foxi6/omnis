@@ -12,9 +12,10 @@ animation d'ouverture des livres, gabarit de page catégorie.
 index.html            Accueil (le Parthénon) + transition des portes
 bibliotheque.html     Bibliothèque principale (rayonnages)
 categorie.html        Gabarit commun des catégories (?c=<slug>)
+sources.html          Sources et crédits d'une collection (?c=<slug>) : sites consultés, auteurs des photos
 404.html              Page introuvable
 assets/css/           omnis.css (identité commune) + une feuille par page ; encyclopedie.css (gabarit de collection)
-assets/js/            data.js (collections), livre.js (livres), mouvement.js (animation d'ouverture), pages.js (texte imprimé des livres), site.js (navigation, recherche)…
+assets/js/            data.js (collections), livre.js (livres), mouvement.js (animation d'ouverture), pages.js (texte imprimé des livres), site.js (navigation, recherche), credits.js + sources.js (page Sources et crédits)…
 assets/js/gabarits/   Gabarits de collection : encyclopedie.js (trois colonnes : sommaire, contenu, lecture), lecture.js (colonne de droite), catalogue.js, routage.js (ancres)
 assets/js/composants/ Briques des gabarits : galerie, fiche technique, filtres, jauges, photos, collections voisines
 assets/data/<slug>/   Données d'une collection à gabarit (Moto : chapitres, articles, modèles, fiches, photos)
@@ -70,7 +71,7 @@ Les fichiers de `assets/data/moto/` documentent chacun leurs champs en tête.
   `<fichier>-<largeur>.webp` (ex. `assets/img/moto/modeles/<id>/profil-gauche-800.webp`),
   puis la déclarer dans `photos.js` avec `fichier`, `largeurs`, `alt`, `auteur`,
   `licence`, `licenceUrl` et `source` (page Commons). Auteur et licence sont affichés
-  dans la légende et les crédits : ils sont obligatoires.
+  sur la page « Sources et crédits » (lien discret en bas de la collection) : ils sont obligatoires.
 - **Ajouter une fiche technique** : aucune valeur inventée. Chaque valeur vient d'une
   source citée (`sources`, avec la date du relevé `releve`) ; une valeur introuvable est
   omise et s'affiche « Non renseigné ». Les jauges situent chaque valeur entre la plus

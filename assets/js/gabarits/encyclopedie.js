@@ -12,7 +12,7 @@ import { colonneLecture } from './lecture.js';
 import { CONTENUS_EXEMPLES } from '../data.js';
 import { icone } from '../icones.js';
 import { remplirVoisines } from '../composants/voisines.js';
-import { creerImage, creerCredit } from '../composants/photos.js';
+import { creerImage } from '../composants/photos.js';
 import { rendreCatalogue } from './catalogue.js';
 
 const FEUILLE = 'assets/css/encyclopedie.css';
@@ -118,12 +118,14 @@ class Encyclopedie {
     this.lecture = el('aside', { class: 'enc-lecture', 'aria-labelledby': 'enc-lecture-titre' });
     this.voisines = el('nav', { class: 'cat-voisines conteneur', 'aria-label': 'Collections voisines' });
     remplirVoisines(this.voisines, this.cat.slug);
-    this.credits = el('section', { class: 'enc-credits conteneur', 'aria-label': 'Crédits photographiques' });
+    // Sources et crédits photo : sur une page à part, signalée discrètement en bas.
+    const sources = el('p', { class: 'enc-sources' },
+      el('a', { href: `sources.html?c=${encodeURIComponent(this.cat.slug)}`, text: 'Sources et crédits' }));
 
     this.racine = el('div', { class: 'enc' },
       el('div', { class: 'enc-grille' }, this.sommaire, this.zone, this.lecture),
       this.voisines,
-      this.credits);
+      sources);
     this.main.replaceChildren(this.racine);
   }
 
@@ -159,7 +161,6 @@ class Encyclopedie {
     else vue = this.vueAccueil();
 
     this.voisines.hidden = route.vue === 'catalogue';
-    this.majCredits(route.vue === 'catalogue' ? this.clesPhotosCatalogue() : this.clesPhotosCollection());
     if (!reduitMouvement()) vue.classList.add('enc-vue--fondu');
     this.zone.replaceChildren(vue);
     this.majTitre();
@@ -228,7 +229,7 @@ class Encyclopedie {
         : el('a', { href: e.href, text: e.texte })))));
   }
 
-  /** Photo et sa légende ; sans photo, un cadre graphite avec l'icône `nomIcone` (décoratif). */
+  /** Photo (crédit sur la page « Sources et crédits ») ; sans photo, un cadre graphite avec l'icône `nomIcone` (décoratif). */
   figure(cle, { classe, tailles, prioritaire = false, nomIcone }) {
     const p = this.photos[cle];
     if (!p) {
@@ -237,8 +238,7 @@ class Encyclopedie {
         el('div', { class: `${classe}-cadre enc-sans-photo`, html: icone(nomIcone) }));
     }
     return el('figure', { class: classe },
-      el('div', { class: `${classe}-cadre` }, creerImage(p, { sizes: tailles, prioritaire })),
-      el('figcaption', {}, creerCredit(p)));
+      el('div', { class: `${classe}-cadre` }, creerImage(p, { sizes: tailles, prioritaire })));
   }
 
   marqueDemo(texte = 'démo') {
@@ -326,24 +326,5 @@ class Encyclopedie {
       titrer: m => { this.modeleCourant = m; this.majTitre(); },
     });
     return this.catalogue.element;
-  }
-
-  /* ---------- Crédits photographiques (repliables) ---------- */
-  clesPhotosCollection() {
-    const { entete, chapitres, articles } = this.collection;
-    return [entete?.photo, ...chapitres.map(c => c.photo), ...articles.map(a => a.photo)].filter(Boolean);
-  }
-
-  clesPhotosCatalogue() {
-    return [...new Set(this.collection.modeles.flatMap(m => [m.miniature, ...Object.values(m.vues ?? {})]))];
-  }
-
-  majCredits(cles) {
-    const photos = [...new Set(cles)].map(k => this.photos[k]).filter(Boolean);
-    this.credits.hidden = !photos.length;
-    this.credits.replaceChildren(el('details', { class: 'enc-credits__boite' },
-      el('summary', {}, 'Crédits photographiques', el('span', { class: 'enc-credits__nombre', text: ` (${photos.length})` })),
-      el('p', { class: 'enc-credits__intro', text: 'Photographies issues de Wikimedia Commons, réutilisées selon leur licence.' }),
-      el('ul', {}, photos.map(p => el('li', {}, el('span', { class: 'enc-credits__sujet', text: p.alt }), creerCredit(p))))));
   }
 }

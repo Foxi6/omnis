@@ -124,9 +124,6 @@
 }
 .enc-entete__photo img, .enc-chapitre__photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .enc-chapitre__photo img { aspect-ratio: 21 / 9; }
-.enc figcaption, .enc-credits li p { font-size: .76rem; color: var(--enc-texte-pale); margin: .55rem 0 0; }
-.enc figcaption a, .enc-credits a { color: inherit; text-underline-offset: 2px; }
-.enc figcaption a:hover, .enc-credits a:hover { color: var(--enc-titre); }
 
 /* ---------- Emplacement sans photo : cadre graphite et icône discrète ---------- */
 .enc-sans-photo {
@@ -381,9 +378,6 @@
 .gal__fleche:focus-visible { outline: 2px solid var(--cat-accent); outline-offset: 2px; }
 .gal__legende { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .6rem; }
 .gal__vue { margin: 0; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--enc-libelle); }
-.gal__credit p { margin: 0; font-size: .74rem; color: var(--enc-texte-pale); }
-.gal__credit a { color: inherit; text-underline-offset: 2px; }
-.gal__credit a:hover { color: var(--enc-titre); }
 .gal__miniatures { list-style: none; margin: .7rem 0 0; padding: 2px; display: flex; gap: .5rem; overflow-x: auto; }
 .gal__miniature {
   display: block; width: 84px; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; background: var(--enc-sombre-c);
@@ -451,17 +445,11 @@
   .cat-fam__grille { grid-template-columns: clamp(210px, 28vw, 250px) minmax(0, 1fr); grid-template-areas: 'gauche moto' 'gauche fiche'; }
 }
 
-/* ---------- Crédits photographiques ---------- */
-.enc-credits { padding-bottom: clamp(2.5rem, 6vw, 4rem); }
-.enc-credits__boite { border-top: 1px solid var(--enc-filet); padding-top: 1rem; }
-.enc-credits summary { cursor: pointer; width: fit-content; font-size: .78rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--enc-libelle); }
-.enc-credits summary:hover { color: var(--enc-titre); }
-.enc-credits__nombre { letter-spacing: .05em; font-weight: 400; }
-.enc-credits__intro { font-size: .84rem; color: var(--enc-texte-doux); margin: .9rem 0 .6rem; }
-.enc-credits ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
-.enc-credits li { font-size: .84rem; color: var(--enc-texte-doux); }
-.enc-credits li p { margin-top: .15rem; }
-.enc-credits__sujet { display: block; }
+/* ---------- Lien discret « Sources et crédits » (page sources.html) ---------- */
+.enc-sources { margin: 0; padding: .4rem var(--marge) clamp(1.8rem, 4vw, 2.6rem); text-align: center; font-size: .78rem; letter-spacing: .04em; }
+.enc-sources a { color: var(--enc-texte-pale); text-decoration: none; }
+.enc-sources a:hover { color: var(--enc-titre); text-decoration: underline; text-underline-offset: 3px; }
+.enc-sources a:focus-visible { outline: 2px solid var(--cat-accent); outline-offset: 3px; }
 .enc + .cat-voisines, .enc .cat-voisines { padding-bottom: clamp(1.6rem, 4vw, 2.4rem); }
 
 /* ---------- Transition entre vues ---------- */

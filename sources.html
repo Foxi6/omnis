@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Sources et crédits — OMNIS</title>
+  <meta name="description" content="Sources des informations et crédits photographiques d'une collection OMNIS.">
+  <meta name="theme-color" content="#101923">
+  <script src="assets/js/arrivee.js"></script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/omnis.css">
+  <link rel="stylesheet" href="assets/css/categorie.css">
+  <link rel="stylesheet" href="assets/css/sources.css">
+  <script type="module" src="assets/js/sources.js"></script>
+</head>
+<body class="page-categorie">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="nav nav--opaque" data-nav>
+    <div class="nav__barre">
+      <a class="nav__logo" href="index.html" aria-label="OMNIS — accueil">
+        <img src="assets/img/logo-chouette-or.webp" alt="" width="264" height="240">
+        <span>OMNIS</span>
+      </a>
+      <nav class="nav__liens" id="menu-principal" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="index.html#concept">Le concept</a></li>
+          <li><a href="index.html#collections">Les collections</a></li>
+          <li><a href="index.html#apropos">À propos</a></li>
+        </ul>
+        <a class="btn-or btn-or--petit" href="bibliotheque.html">La bibliothèque
+          <svg class="icone" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 18c-6-4-14-5-22-4v32c8-1 16 0 22 4 6-4 14-5 22-4V14c-8-1-16 0-22 4z"/><path d="M32 18v32"/></svg></a>
+      </nav>
+      <button class="nav__outil" type="button" data-ouvrir-recherche aria-label="Rechercher (Ctrl+K)" title="Rechercher (Ctrl+K)">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      </button>
+      <button class="nav__outil nav__burger" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu" class="sources" data-sources>
+    <header class="cat-entete">
+      <div class="cat-entete__bandeau" aria-hidden="true"></div>
+      <div class="conteneur">
+        <nav class="fil-ariane" aria-label="Fil d'Ariane">
+          <ol>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="bibliotheque.html">Bibliothèque</a></li>
+            <li><a href="bibliotheque.html" data-sources-collection>Collection</a></li>
+            <li><span aria-current="page">Sources et crédits</span></li>
+          </ol>
+        </nav>
+        <div class="sources__entete">
+          <p class="surtitre" data-sources-surtitre>Collection</p>
+          <h1>Sources et crédits</h1>
+          <p class="sources__intro" data-sources-intro>Les sites d'où viennent les informations de la collection, et les auteurs des photographies.</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="conteneur sources__corps" data-sources-corps>
+      <noscript><p>Cette page a besoin de JavaScript pour afficher les sources. <a href="bibliotheque.html">Retour à la bibliothèque</a>.</p></noscript>
+    </div>
+  </main>
+
+  <div class="arrivee-voile" aria-hidden="true"></div>
+
+  <footer class="pied">
+    <div class="frise" aria-hidden="true"></div>
+    <div class="conteneur pied__grille">
+      <div class="pied__marque">
+        <img src="assets/img/logo-complet-or.webp" alt="OMNIS" width="344" height="360" loading="lazy" decoding="async">
+        <p class="pied__devise">« Omnis, une bibliothèque pour tous les savoirs. »</p>
+      </div>
+      <nav aria-label="Explorer">
+        <h2>Explorer</h2>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="bibliotheque.html">La bibliothèque</a></li>
+          <li><a href="bibliotheque.html#index-collections">Index des collections</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="OMNIS">
+        <h2>OMNIS</h2>
+        <ul>
+          <li><a href="index.html#concept">Le concept</a></li>
+          <li><a href="index.html#apropos">À propos</a></li>
+          <li><a href="#" data-ouvrir-recherche>Rechercher</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="conteneur pied__bas"><p>© <span data-annee>2026</span> OMNIS · Site en construction.</p></div>
+  </footer>
+</body>
+</html>

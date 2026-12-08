@@ -1,0 +1,27 @@
+/* OMNIS — page « Sources et crédits » (sources.html) : sites consultés et crédits photo. */
+.sources__entete { margin-top: clamp(1.6rem, 4vw, 2.6rem); }
+.sources__entete h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); color: var(--cat-encre); letter-spacing: .04em; margin-bottom: .5rem; }
+.sources__entete .surtitre { color: var(--bronze); margin-bottom: .7rem; }
+.sources__intro { max-width: 62ch; font-size: 1.02rem; color: #3a414b; }
+.sources__corps { padding-block: clamp(2rem, 5vw, 3.4rem) clamp(3rem, 7vw, 5rem); display: grid; gap: clamp(2.2rem, 5vw, 3.2rem); }
+.sources__section h2 {
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem); color: var(--cat-encre); letter-spacing: .03em;
+  padding-bottom: .6rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(122, 90, 46, .25);
+}
+.sources__texte { color: #3a414b; max-width: 68ch; margin: 0 0 1rem; }
+.sources__sites { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.sources__sites a {
+  display: inline-block; padding: .4rem .85rem; font-size: .92rem; color: var(--cat-encre); text-decoration: none;
+  background: rgba(255, 255, 255, .5); border: 1px solid rgba(122, 90, 46, .3); border-radius: 999px;
+}
+.sources__sites a:hover { border-color: var(--cat-couleur); }
+.sources__groupe + .sources__groupe { margin-top: 1.4rem; }
+.sources__groupe h3 { font-size: 1.05rem; color: var(--cat-encre); letter-spacing: .03em; margin: 0 0 .6rem; }
+.sources__photos { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.sources__photos li { font-size: .86rem; color: #4a4f57; }
+.sources__photos p { margin: .15rem 0 0; }
+.sources__photos a, .sources__texte a { color: #6a4c22; }
+.sources__sujet { display: block; color: var(--cat-encre); }
+.sources__vide { display: grid; justify-items: start; gap: 1.2rem; }
+.sources__vide p { margin: 0; color: #3a414b; }
+.sources a:focus-visible { outline: 2px solid var(--cat-couleur); outline-offset: 2px; }

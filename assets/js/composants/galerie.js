@@ -3,7 +3,7 @@
  * légende avec le crédit. Seules les vues disponibles sont affichées.
  */
 import { VUES } from '../collection.js';
-import { creerImage, creerCredit } from './photos.js';
+import { creerImage } from './photos.js';
 import { icone } from '../icones.js';
 
 export const LIBELLES_VUES = {
@@ -51,9 +51,7 @@ export function creerGalerie(conteneur, vues, photos, { nom = '' } = {}) {
   const libelle = document.createElement('p');
   libelle.className = 'gal__vue';
   libelle.setAttribute('aria-live', 'polite');
-  const credit = document.createElement('div');
-  credit.className = 'gal__credit';
-  legende.append(libelle, credit);
+  legende.append(libelle);
 
   const plusieurs = liste.length > 1;
   const miniatures = [];
@@ -69,7 +67,6 @@ export function creerGalerie(conteneur, vues, photos, { nom = '' } = {}) {
     img.className = 'gal__image';
     cadre.replaceChildren(img);
     libelle.textContent = plusieurs ? `${LIBELLES_VUES[vue]} · ${n + 1} / ${liste.length}` : LIBELLES_VUES[vue];
-    credit.replaceChildren(creerCredit(p));
     miniatures.forEach((b, j) => (j === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
   };
 
