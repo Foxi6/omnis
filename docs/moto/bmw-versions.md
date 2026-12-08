@@ -61,10 +61,10 @@ signalé et sera sourcé au relevé de sa gamme (fiches : Moto-Planète et Wikip
 | K | bmw-k-1600-b | K 1600 B | 6 cylindres 1 649 cm³ | 2017– | gt | [de](https://de.wikipedia.org/wiki/BMW_K_1600_GT) · [en](https://en.wikipedia.org/wiki/BMW_K1600) — présentée en mars 2017 |
 | K | bmw-k-1600-gtl | K 1600 GTL | 6 cylindres 1 649 cm³ | 2011– | gt | [de](https://de.wikipedia.org/wiki/BMW_K_1600_GT) · [en](https://en.wikipedia.org/wiki/BMW_K1600) |
 | K | bmw-k-1600-gt | K 1600 GT | 6 cylindres 1 649 cm³ | 2011– | gt | [de](https://de.wikipedia.org/wiki/BMW_K_1600_GT) · [en](https://en.wikipedia.org/wiki/BMW_K1600) |
-| K | bmw-k-1300-gt | K 1300 GT | 4 cylindres 1 293 cm³ | 2009–2011 | routiere | [de](https://de.wikipedia.org/wiki/BMW_K_1300_GT) · [en](https://en.wikipedia.org/wiki/BMW_K1200GT) |
+| K | bmw-k-1300-gt | K 1300 GT | 4 cylindres 1 293 cm³ | 2009–2011 | routiere | [de](https://de.wikipedia.org/wiki/BMW_K_1300_GT) · [en](https://en.wikipedia.org/wiki/BMW_K1200GT) — absente du catalogue Moto-Planète 2011 ; 2011 retenu (de) |
 | K | bmw-k-1300-r | K 1300 R | 4 cylindres 1 293 cm³ | 2009–2016 | roadster | [de](https://de.wikipedia.org/wiki/BMW_K_1300_R) · [en](https://en.wikipedia.org/wiki/BMW_K1300R) — en : 2009–2015 |
 | K | bmw-k-1300-s | K 1300 S | 4 cylindres 1 293 cm³ | 2008–2015 | sportive | [de](https://de.wikipedia.org/wiki/BMW_K_1300_S) · [en](https://en.wikipedia.org/wiki/BMW_K1300S) — en : 2008–2016 |
-| K | bmw-k-1200-r-sport | K 1200 R Sport | 4 cylindres 1 157 cm³ | 2007–2008 | routiere | [de](https://de.wikipedia.org/wiki/BMW_K_1200_R_Sport) |
+| K | bmw-k-1200-r-sport | K 1200 R Sport | 4 cylindres 1 157 cm³ | 2007–2008 | routiere | [de](https://de.wikipedia.org/wiki/BMW_K_1200_R_Sport) — encore au catalogue Moto-Planète en 2009 ; 2007–2008 retenu (de) |
 | K | bmw-k-1200-gt-k44 | K 1200 GT | K44 · 4 cylindres transversal | 2006–2008 | routiere | [de](https://de.wikipedia.org/wiki/BMW_K_1200_GT) · [en](https://en.wikipedia.org/wiki/BMW_K1200GT) |
 | K | bmw-k-1200-r | K 1200 R | 4 cylindres 1 157 cm³ | 2005–2008 | roadster | [de](https://de.wikipedia.org/wiki/BMW_K_1200_R) · [en](https://en.wikipedia.org/wiki/BMW_K1200R) |
 | K | bmw-k-1200-s | K 1200 S | 4 cylindres 1 157 cm³ | 2004–2008 | sportive | [de](https://de.wikipedia.org/wiki/BMW_K_1200_S) |
