@@ -18,5 +18,6 @@ import { PHOTOS_RS } from './photos/rs.js';
 import { PHOTOS_K } from './photos/k.js';
 import { PHOTOS_SM } from './photos/s-m.js';
 import { PHOTOS_F } from './photos/f.js';
+import { PHOTOS_G } from './photos/g.js';
 
-export const PHOTOS = { ...PHOTOS_GS, ...PHOTOS_R, ...PHOTOS_RT, ...PHOTOS_RS, ...PHOTOS_K, ...PHOTOS_SM, ...PHOTOS_F };
+export const PHOTOS = { ...PHOTOS_GS, ...PHOTOS_R, ...PHOTOS_RT, ...PHOTOS_RS, ...PHOTOS_K, ...PHOTOS_SM, ...PHOTOS_F, ...PHOTOS_G };

@@ -22,5 +22,6 @@ import { FICHES_RS } from './fiches/rs.js';
 import { FICHES_K } from './fiches/k.js';
 import { FICHES_SM } from './fiches/s-m.js';
 import { FICHES_F } from './fiches/f.js';
+import { FICHES_G } from './fiches/g.js';
 
-export const FICHES = { ...FICHES_GS, ...FICHES_R, ...FICHES_RT, ...FICHES_RS, ...FICHES_K, ...FICHES_SM, ...FICHES_F };
+export const FICHES = { ...FICHES_GS, ...FICHES_R, ...FICHES_RT, ...FICHES_RS, ...FICHES_K, ...FICHES_SM, ...FICHES_F, ...FICHES_G };
