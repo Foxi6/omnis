@@ -3,7 +3,8 @@
  * page « Sources et crédits » (sources.html?c=<slug>) plutôt que sous chaque photo.
  *
  *  - photos : les photos réellement utilisées, groupées par modèle (titre = nom du
- *    modèle) puis « Collection » (en-tête, chapitres, articles) ; chacune une seule fois.
+ *    modèle, suivi de sa génération si un autre modèle porte le même nom) puis
+ *    « Collection » (en-tête, chapitres, articles) ; chacune une seule fois.
  *  - sites : les sites d'où viennent les informations des fiches, un par nom de domaine,
  *    triés par nom.
  */
@@ -16,6 +17,7 @@ const NOMS_SITES = {
   'www.moto-journal.fr': 'Moto Journal',
   'www.motomag.com': 'Moto Magazine',
   'www.moto-planete.com': 'Moto-Planète',
+  'www.motoplanete.com': 'Moto-Planète',
 };
 const LANGUES = { fr: 'français', en: 'anglais', de: 'allemand', it: 'italien', es: 'espagnol' };
 
@@ -32,8 +34,10 @@ export function creditsDeCollection(collection, { photos = {}, fiches = {} } = {
     .filter(k => k && photos[k] && !dejaCitees.has(k))
     .map(k => { dejaCitees.add(k); return photos[k]; });
 
-  const groupes = (collection.modeles ?? []).map(m => ({
-    titre: m.nom ?? m.id,
+  const modeles = collection.modeles ?? [];
+  const homonyme = m => m.generation && modeles.some(n => n !== m && n.nom === m.nom);
+  const groupes = modeles.map(m => ({
+    titre: homonyme(m) ? `${m.nom} (${m.generation})` : (m.nom ?? m.id),
     photos: garder([m.miniature, ...Object.values(m.vues ?? {})]),
   }));
   const { entete, chapitres = [], articles = [] } = collection;

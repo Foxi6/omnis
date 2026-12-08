@@ -50,8 +50,9 @@ export function validerCollection(collection, { fiches = {}, photos = {} } = {},
     if (!idsTypes.has(m.type)) erreurs.push(`${ref} : type inconnu « ${m.type} »`);
     if (!idsGammes.has(m.gamme)) erreurs.push(`${ref} : gamme inconnue « ${m.gamme} »`);
     const { debut, fin } = m.annees ?? {};
-    const finOk = fin === null || (Number.isInteger(fin) && fin >= debut && fin <= anneeCourante);
-    if (!Number.isInteger(debut) || debut < 2000 || debut > anneeCourante || !finOk) erreurs.push(`${ref} : années invalides (de 2000 à ${anneeCourante}, fin ≥ début ou null)`);
+    // Une version lancée avant 2000 compte si elle était encore vendue en 2000.
+    const finOk = fin === null || (Number.isInteger(fin) && fin >= debut && fin >= 2000 && fin <= anneeCourante);
+    if (!Number.isInteger(debut) || debut > anneeCourante || !finOk) erreurs.push(`${ref} : années invalides (vendue entre 2000 et ${anneeCourante}, fin ≥ début ou null)`);
     photoConnue(m.miniature, ref);
     Object.entries(m.vues ?? {}).forEach(([vue, cle]) => {
       if (!VUES.includes(vue)) erreurs.push(`${ref} : vue inconnue « ${vue} »`);

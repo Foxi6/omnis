@@ -50,3 +50,17 @@ test('creditsDeCollection : une collection sans photo ni fiche donne des listes 
   const c = { chapitres: [{ id: 'a' }], articles: [], modeles: [{ id: 'm', nom: 'M' }] };
   assert.deepEqual(creditsDeCollection(c, { photos: {}, fiches: {} }), { photos: [], sites: [] });
 });
+
+test('creditsDeCollection nomme Moto-Planète (motoplanete.com)', () => {
+  const f = { m: { sources: [{ titre: 'mp', url: 'https://www.motoplanete.com/bmw/646/R-1200-GS-2004/contact.html' }] } };
+  assert.deepEqual(creditsDeCollection({ modeles: [] }, { fiches: f }).sites, [{ nom: 'Moto-Planète', url: 'https://www.motoplanete.com/' }]);
+});
+
+test('creditsDeCollection distingue par leur génération deux modèles du même nom', () => {
+  const c = { modeles: [
+    { id: 'k50', nom: 'R 1200 GS', generation: 'K50', miniature: 'p-gs1' },
+    { id: 'k25', nom: 'R 1200 GS', generation: 'K25', miniature: 'p-gs2' },
+    { id: 'gs', nom: 'R 1300 GS', generation: 'Boxer', miniature: 'p-chap' },
+  ] };
+  assert.deepEqual(creditsDeCollection(c, { photos }).photos.map(g => g.titre), ['R 1200 GS (K50)', 'R 1200 GS (K25)', 'R 1300 GS']);
+});

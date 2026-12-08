@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { COLLECTION_MOTO, chargerDetails } from '../assets/data/moto/index.js';
 import { validerCollection, sectionsDepuisCollection, entreesRechercheModeles, rubriquesDuChapitre } from '../assets/js/collection.js';
 import { NOMS_ICONES } from '../assets/js/icones.js';
@@ -61,10 +61,19 @@ test('validerCollection exige une source https et une date de relevé pour chaqu
 });
 
 test('validerCollection refuse les années hors 2000 – aujourd’hui ou inversées', () => {
-  const c = mini(); c.modeles[0].annees = { debut: 1998, fin: null };
+  const c = mini(); c.modeles[0].annees = { debut: 1994, fin: 1999 };
   assert.ok(validerCollection(c, miniDetails()).some(x => x.includes('années invalides')));
   c.modeles[0].annees = { debut: 2020, fin: 2018 };
   assert.ok(validerCollection(c, miniDetails()).some(x => x.includes('années invalides')));
+  c.modeles[0].annees = { debut: 2027, fin: null };
+  assert.ok(validerCollection(c, miniDetails(), 2026).some(x => x.includes('années invalides')));
+});
+
+test('une version lancée avant 2000 et encore vendue en 2000 reste valide', () => {
+  const c = mini(); c.modeles[0].annees = { debut: 1998, fin: 2000 };
+  assert.deepEqual(validerCollection(c, miniDetails()), []);
+  c.modeles[0].annees = { debut: 1999, fin: 2004 };
+  assert.deepEqual(validerCollection(c, miniDetails()), []);
 });
 
 /* ---------- Collection Moto ---------- */
@@ -101,6 +110,35 @@ test('chaque photo de la collection Moto existe sur le disque dans chacune de se
     .flatMap(p => p.largeurs.map(l => `${p.fichier}-${l}.webp`))
     .filter(chemin => !existsSync(new URL(chemin, racine)));
   assert.deepEqual(manquants, []);
+});
+
+/* ---------- Catalogue BMW : versions validées (docs/moto/bmw-versions.md) ---------- */
+/** Identifiants des versions d'une gamme (colonne « id » du tableau, gamme telle qu'affichée). */
+function versionsDeLaListe(nomGamme) {
+  const md = readFileSync(new URL('../docs/moto/bmw-versions.md', import.meta.url), 'utf8');
+  return md.split('\n')
+    .filter(l => l.startsWith('| '))
+    .map(l => l.split('|').map(c => c.trim()))
+    .filter(c => c[1] === nomGamme && /^bmw-/.test(c[2]))
+    .map(c => c[2]);
+}
+
+test('chaque version GS de la liste validée a son modèle, rangé dans la gamme GS, et sa fiche', async () => {
+  const ids = versionsDeLaListe('GS');
+  assert.equal(ids.length, 12);
+  const { fiches } = await chargerDetails();
+  const manquants = ids.filter(id => !COLLECTION_MOTO.modeles.some(m => m.id === id));
+  assert.deepEqual(manquants, [], 'modèles manquants');
+  assert.deepEqual(ids.filter(id => COLLECTION_MOTO.modeles.find(m => m.id === id).gamme !== 'gs'), [], 'gamme GS');
+  assert.deepEqual(ids.filter(id => !fiches[id]), [], 'fiches manquantes');
+});
+
+test('chaque fiche du catalogue cite au moins une source https et sa date de relevé', async () => {
+  const { fiches } = await chargerDetails();
+  const fautives = Object.entries(fiches)
+    .filter(([, f]) => !f.sources?.some(s => /^https:\/\//.test(s.url)) || !/^\d{4}-\d{2}-\d{2}$/.test(f.releve ?? ''))
+    .map(([id]) => id);
+  assert.deepEqual(fautives, []);
 });
 
 test('sections dérivées : un chapitre par rubrique documentaire, le catalogue exclu', () => {
